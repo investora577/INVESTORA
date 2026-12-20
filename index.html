@@ -174,6 +174,41 @@
     #profile-view .section-title{color:#765bd0}
     .bottom{box-shadow:0 -8px 28px #173d570c}
     .nav-item.active{color:#168fc5}
+
+    /* INVESTORA profile page */
+    .profile-page{padding-bottom:28px}
+    .profile-hero-card{padding:18px;border-radius:22px;background:linear-gradient(135deg,#ffffff 0%,#effaff 100%);border:1px solid #dceef7;box-shadow:0 12px 30px #167fae12}
+    .profile-hero-top{display:flex;align-items:center;gap:14px}
+    .profile-avatar-wrap{width:76px;height:76px;flex:0 0 76px;padding:3px;border-radius:24px;background:linear-gradient(140deg,#159bd0,#49bde8,#efc51b)}
+    .profile-large-avatar{width:100%;height:100%;border-radius:21px;object-fit:cover;background:#e9f6fb;display:block}
+    .profile-hero-details{min-width:0;display:grid;gap:5px}
+    .profile-hero-name{font-size:17px;font-weight:900;color:var(--navy);overflow-wrap:anywhere}
+    .profile-hero-username{font-size:12px;color:var(--muted)}
+    .profile-connected{display:inline-flex;align-items:center;gap:6px;width:max-content;padding:5px 9px;border-radius:20px;background:#e9f8f1;color:#17845e;font-size:10px;font-weight:850}
+    .profile-connected i{width:6px;height:6px;border-radius:50%;background:#20ad78}
+    .profile-id-strip{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding:11px 12px;border-radius:12px;background:#f4faff;border:1px solid #e3f0f7}
+    .profile-id-strip span{font-size:9px;letter-spacing:.08em;font-weight:850;color:#7b98a9}
+    .profile-id-strip b{font-size:11px;color:#31566e;overflow-wrap:anywhere;text-align:right}
+    .profile-section-heading{margin:20px 2px 9px;font-size:12px;font-weight:900;color:var(--navy)}
+    .profile-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .profile-info-tile{display:flex;align-items:center;gap:9px;padding:13px 10px;border:1px solid #e4eff5;border-radius:15px;background:#fff;min-width:0}
+    .profile-tile-icon,.profile-menu-icon{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:12px;background:#eaf7fc;color:#138fbe;font-size:19px;font-weight:900}
+    .profile-info-tile div,.profile-menu-copy{min-width:0;display:grid;gap:4px}
+    .profile-info-tile small{font-size:9px;color:var(--muted)}
+    .profile-info-tile b{font-size:10px;color:#31566e;overflow-wrap:anywhere}
+    .profile-menu-card{display:flex;align-items:center;gap:11px;padding:13px;margin-bottom:8px;border:1px solid #e5eff5;border-radius:15px;background:#fff}
+    .profile-menu-copy{flex:1}
+    .profile-menu-copy b{font-size:12px;color:var(--navy)}
+    .profile-menu-copy small{font-size:10px;line-height:1.45;color:var(--muted)}
+    .profile-menu-arrow{color:#159bd0;text-decoration:none;font-size:20px;font-weight:900;padding:5px}
+    .referral-icon{background:#fff7df;color:#bd9411}
+    .profile-copy-row{display:flex;gap:6px;margin-top:5px;min-width:0}
+    .profile-copy-row input{flex:1;min-width:0;width:0;border:1px solid #e1edf4;border-radius:9px;padding:9px 8px;font-size:10px;color:#426176;background:#f8fcfe}
+    .profile-copy-row button{border:0;border-radius:9px;padding:0 12px;background:#159bd0;color:#fff;font-size:10px;font-weight:850}
+    .profile-disclaimer{display:grid;gap:5px;margin-top:17px;padding:13px;border-radius:14px;background:#fff9e8;border:1px solid #f5e9bd;color:#786321;font-size:10px;line-height:1.55}
+    .profile-disclaimer b{font-size:11px}
+    @media(max-width:360px){.profile-info-grid{grid-template-columns:1fr}.profile-hero-name{font-size:15px}}
+
     @media(max-width:360px){.dashboard-plans{gap:7px}.dashboard-plan{padding:11px 9px}.dashboard-plan .dp-principal{font-size:19px}}
 
     @media(max-width:360px){.page{padding-left:12px;padding-right:12px}.actions{gap:6px}.action span{font-size:9px}.hero-balance{font-size:30px}}
@@ -301,7 +336,24 @@
 
     <section id="history-view" class="view"><div class="section-head"><div><div class="section-kicker">Account records</div><div class="section-title">Financial History</div></div><span class="plan-tag">USDT</span></div><div class="panel"><div class="small-muted" style="margin-bottom:10px">Your staking, daily profit, referral and account activity records.</div><div class="feed-filters"><select id="history-filter" aria-label="Filter history"><option value="all">All activity</option><option value="deposit">Deposit</option><option value="withdraw">Withdraw</option><option value="stake">Stake</option><option value="referral">Referral</option><option value="other">Other</option></select></div><div id="history-feed" class="feed-list"><div class="empty-state">Loading history…</div></div></div></section>
 
-    <section id="profile-view" class="view"><div class="section-head"><div><div class="section-kicker">Personal account</div><div class="section-title">Account Profile</div></div></div><div class="profile-card"><img id="profile-avatar-view" class="avatar" alt="Profile photo"><div class="profile-details"><div id="profile-name-view" class="profile-name">INVESTORA Member</div><div id="profile-username-view" class="profile-meta">Telegram user</div><div id="profile-id-view" class="profile-meta">Telegram ID: —</div></div></div></section>
+    <section id="profile-view" class="view profile-page">
+      <div class="section-head"><div><div class="section-kicker">Personal account</div><div class="section-title">My Profile</div></div><span class="plan-tag">ACCOUNT</span></div>
+      <div class="profile-hero-card">
+        <div class="profile-hero-top"><div class="profile-avatar-wrap"><img id="profile-avatar-view" class="profile-large-avatar" alt="Profile photo"></div><div class="profile-hero-details"><div id="profile-name-view" class="profile-hero-name">INVESTORA Member</div><div id="profile-username-view" class="profile-hero-username">Telegram user</div><span class="profile-connected"><i></i> Telegram connected</span></div></div>
+        <div class="profile-id-strip"><span>TELEGRAM USER ID</span><b id="profile-id-view">—</b></div>
+      </div>
+      <div class="profile-section-heading">Account overview</div>
+      <div class="profile-info-grid">
+        <div class="profile-info-tile"><span class="profile-tile-icon">◎</span><div><small>Account platform</small><b>Telegram Mini App</b></div></div>
+        <div class="profile-info-tile"><span class="profile-tile-icon">✓</span><div><small>Connection status</small><b>Authenticated</b></div></div>
+      </div>
+      <div class="profile-section-heading">Your referral</div>
+      <div class="profile-menu-card profile-ref-card"><div class="profile-menu-icon referral-icon">↗</div><div class="profile-menu-copy"><b>Personal referral link</b><small>Share your link and invite new members.</small><div class="profile-copy-row"><input id="profile-referral-link" readonly value="Loading referral link…" aria-label="Personal referral link"><button id="profile-copy-referral" type="button">Copy</button></div></div></div>
+      <div class="profile-section-heading">Help & information</div>
+      <div class="profile-menu-card"><div class="profile-menu-icon">◉</div><div class="profile-menu-copy"><b>Official Telegram channel</b><small>News and official platform announcements.</small></div><a class="profile-menu-arrow" href="https://t.me/InvestoraTG" target="_blank" rel="noopener" aria-label="Open official channel">↗</a></div>
+      <div class="profile-menu-card"><div class="profile-menu-icon">ⓘ</div><div class="profile-menu-copy"><b>Account & security</b><small>Your account is authenticated through Telegram. Password and two-step settings are managed in your Telegram account.</small></div></div>
+      <div class="profile-disclaimer"><b>Important notice</b><span>INVESTORA displays internal USDT account records. Profile details are supplied by Telegram. Investment calculations are not guaranteed payments or a guarantee against loss.</span></div>
+    </section>
   </main>
 
   <div id="stake-modal-backdrop" class="modal-backdrop"><div class="modal"><h3 id="stake-modal-title">Stake in plan</h3><p id="stake-modal-copy">Review the plan terms before continuing.</p><label class="small-muted" for="stake-source">Funding source</label><select id="stake-source" class="field"><option value="main">Main USDT balance</option><option value="referral_stake">Referral staking allocation (50%)</option></select><label class="small-muted" for="stake-amount">Stake amount (USDT)</label><input id="stake-amount" class="field" type="number" min="0" step="0.01" placeholder="Enter amount"><div class="risk-note">Staking is recorded in the internal USDT accounting ledger only. It does not transfer funds from the company treasury. Returns are not guaranteed.</div><div class="modal-actions"><button id="stake-cancel" class="outline-btn">Cancel</button><button id="stake-confirm" class="full-btn">Continue</button></div></div></div>
@@ -502,7 +554,8 @@
         $("referral-link").value=link;
       }
       const originalRenderProfile=renderProfile;
-      renderProfile=function(profile){originalRenderProfile(profile);$("profile-name-view").textContent=profile.full_name||"INVESTORA Member";$("profile-username-view").textContent=profile.username?"@"+profile.username:"Telegram user";$("profile-id-view").textContent="Telegram ID: "+profile.telegram_id;setImage($("profile-avatar-view"),profile.photo_url,profile.full_name);setReferralIdentity(profile);};
+      renderProfile=function(profile){originalRenderProfile(profile);$("profile-name-view").textContent=profile.full_name||"INVESTORA Member";$("profile-username-view").textContent=profile.username?"@"+profile.username:"Telegram user";$("profile-id-view").textContent=String(profile.telegram_id||"—");setImage($("profile-avatar-view"),profile.photo_url,profile.full_name);setReferralIdentity(profile);if($("profile-referral-link"))$("profile-referral-link").value=$("referral-link").value;};
+      $("profile-copy-referral").addEventListener("click",async()=>{const value=$("profile-referral-link").value;try{await navigator.clipboard.writeText(value);tg.showAlert("Referral link copied.");}catch(e){$("profile-referral-link").select();tg.showAlert("Select and copy your referral link.");}});
     })();
   </script>
 </body>
