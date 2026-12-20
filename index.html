@@ -122,6 +122,60 @@
     .modal-actions{display:flex;gap:8px;margin-top:10px}.modal-actions button{flex:1}
     .small-muted{font-size:10px;color:#8ba2b2;line-height:1.5}
 
+
+    /* INVESTORA visual refresh */
+    .hero{border:1px solid #ffffff40}
+    .stats .stat{position:relative;overflow:hidden;border-radius:20px;min-height:104px}
+    .stats .stat:first-child{background:linear-gradient(145deg,#fff 0%,#f0fff8 100%);border-color:#d5f4e5}
+    .stats .stat:last-child{background:linear-gradient(145deg,#fff 0%,#f1f5ff 100%);border-color:#dce5ff}
+    .stats .stat:first-child .stat-value{color:#11966d}
+    .stats .stat:last-child .stat-value{color:#526bd2}
+    .actions .action:nth-child(1) .action-icon{background:#e4f8ee;color:#149b69}
+    .actions .action:nth-child(2) .action-icon{background:#fff0e8;color:#e77b3c}
+    .actions .action:nth-child(3) .action-icon{background:#eeeaff;color:#7862d9}
+    .actions .action:nth-child(4) .action-icon{background:#e5f2ff;color:#347ed0}
+    .dashboard-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .dashboard-plan{position:relative;overflow:hidden;padding:13px 12px 12px;border-radius:18px;background:#fff;border:1px solid var(--plan-border);box-shadow:0 8px 20px #183b5710}
+    .dashboard-plan:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--plan-color)}
+    .dashboard-plan .dp-name{font-size:12px;font-weight:900;color:#183e60}
+    .dashboard-plan .dp-principal{font-size:21px;font-weight:950;color:var(--plan-color);margin:8px 0 2px}
+    .dashboard-plan .dp-meta{font-size:9px;color:#8198a8;line-height:1.5}
+    .dashboard-plan .dp-daily{display:inline-flex;margin-top:8px;padding:5px 7px;border-radius:8px;background:var(--plan-tint);color:var(--plan-color);font-size:9px;font-weight:850}
+    .dashboard-plan .dp-open{display:block;width:100%;margin-top:10px;padding:8px 5px;border:0;border-radius:10px;background:var(--plan-tint);color:var(--plan-color);font-size:10px;font-weight:900}
+    .section-kicker{font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:#88a0b1;font-weight:900;margin-bottom:5px}
+    #plans-view{--section-accent:#168fc5}
+    #plans-view .section-head .section-title{color:#087eae}
+    #plans-view .stake-plan{position:relative;overflow:hidden;border-color:#dcecf6;background:linear-gradient(145deg,#fff 0%,#f7fcff 100%)}
+    #plans-view .stake-plan:nth-child(6n+1){--plan-color:#168fc5;--plan-tint:#e7f7ff}
+    #plans-view .stake-plan:nth-child(6n+2){--plan-color:#19a47b;--plan-tint:#e8faf3}
+    #plans-view .stake-plan:nth-child(6n+3){--plan-color:#8064d8;--plan-tint:#f0ecff}
+    #plans-view .stake-plan:nth-child(6n+4){--plan-color:#e28b36;--plan-tint:#fff3e6}
+    #plans-view .stake-plan:nth-child(6n+5){--plan-color:#d35e87;--plan-tint:#fff0f5}
+    #plans-view .stake-plan:nth-child(6n+6){--plan-color:#3984bf;--plan-tint:#eaf4ff}
+    #plans-view .stake-plan:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--plan-color)}
+    #plans-view .plan-tag{background:var(--plan-tint);color:var(--plan-color)}
+    #plans-view .metric{background:var(--plan-tint)}
+    #plans-view .metric b{color:var(--plan-color)}
+    #plans-view .outline-btn{background:var(--plan-tint);border-color:transparent;color:var(--plan-color)}
+    #referral-view .section-head .section-title{color:#16865e}
+    #referral-view .panel{border-color:#d9f0e5;background:linear-gradient(145deg,#fff 0%,#f7fffb 100%)}
+    #referral-view .panel:first-of-type{border-top:3px solid #20a879}
+    #referral-view .stats .stat:first-child{background:linear-gradient(145deg,#effcf5,#fff);border-color:#d5f2e3}
+    #referral-view .stats .stat:last-child{background:linear-gradient(145deg,#f4f0ff,#fff);border-color:#e4dcff}
+    #referral-view .stats .stat:first-child .stat-value{color:#15966c}
+    #referral-view .stats .stat:last-child .stat-value{color:#765bd0}
+    #referral-view .level-row:nth-child(2) .level-rate{color:#15966c}
+    #referral-view .level-row:nth-child(3) .level-rate{color:#8064d8}
+    #referral-view .level-row:nth-child(4) .level-rate{color:#e18a37}
+    #referral-view .level-row:nth-child(2) .level-title:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#15966c;margin-right:7px}
+    #referral-view .level-row:nth-child(3) .level-title:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#8064d8;margin-right:7px}
+    #referral-view .level-row:nth-child(4) .level-title:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e18a37;margin-right:7px}
+    #profile-view .profile-card{border-color:#e3dcff;background:linear-gradient(135deg,#faf8ff,#fff)}
+    #profile-view .section-title{color:#765bd0}
+    .bottom{box-shadow:0 -8px 28px #173d570c}
+    .nav-item.active{color:#168fc5}
+    @media(max-width:360px){.dashboard-plans{gap:7px}.dashboard-plan{padding:11px 9px}.dashboard-plan .dp-principal{font-size:19px}}
+
     @media(max-width:360px){.page{padding-left:12px;padding-right:12px}.actions{gap:6px}.action span{font-size:9px}.hero-balance{font-size:30px}}
   </style>
 </head>
@@ -196,12 +250,9 @@
       <button class="action" data-action="Referral"><div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1m2-9a3 3 0 1 0 0-6m1 9a5 5 0 0 1 3 5"/></svg></div><span>Referral</span></button>
     </section>
 
-    <div class="section-head"><div class="section-title">Investment Plans</div><button class="section-link" id="plans-info">View details</button></div>
-    <section class="plan-card">
-      <div class="plan-title">USDT Investment Plans</div>
-      <div class="plan-desc">Plan terms, risks, eligibility and verified return information will be displayed here once the investment product has been independently reviewed and configured.</div>
-      <span class="plan-status">Plan information coming soon</span>
-    </section>
+    <div class="section-head"><div><div class="section-kicker">Explore opportunities</div><div class="section-title">Investment Plans</div></div><button class="section-link" id="plans-info">All plans →</button></div>
+    <section id="dashboard-plans" class="dashboard-plans" aria-label="Available investment plan previews"></section>
+    <div class="small-muted" style="margin:10px 2px 0">USDT accounting estimates only. Daily figures are calculated by the system and are not guaranteed payments or treasury transfers.</div>
 
     <div class="section-head"><div class="section-title">Account Profile</div></div>
     <section class="profile-card">
@@ -215,34 +266,34 @@
     <div class="notice"><strong>Important Information</strong>Investment activity involves risk, including possible loss of principal. Plan details are informational until approved and enabled by the platform.</div>
 
     <section id="plans-view" class="view">
-      <div class="section-head"><div class="section-title">Staking Plans</div><span class="plan-tag">USDT</span></div>
-      <p class="small-muted">Choose a plan to review its terms. You may create multiple separate stakes in the same plan when staking is enabled.</p>
+      <div class="section-head"><div><div class="section-kicker">Build your portfolio</div><div class="section-title">Staking Plans</div></div><span class="plan-tag">USDT</span></div>
+      <p class="small-muted">Choose a plan to review its terms. Multiple separate stakes in the same plan are supported. Staking requires sufficient recorded USDT account balance.</p>
       <div id="staking-plans" class="plan-grid"></div>
       <div class="section-head"><div class="section-title">My Stakes</div></div>
-      <div class="panel"><div class="empty-state" id="my-stakes-empty">Your stake records will appear here after the secure staking service is activated.</div></div>
+      <div class="panel"><div class="empty-state" id="my-stakes-empty">Your USDT staking records will appear here after loading your account.</div></div>
       <div class="risk-note"><b>Risk disclosure:</b> Trading and investment outcomes can be positive or negative. Returns are not guaranteed; the value of your principal may decrease or be lost.</div>
     </section>
 
     <section id="referral-view" class="view">
-      <div class="section-head"><div class="section-title">Referral Program</div><span class="plan-tag">3 LEVELS</span></div>
+      <div class="section-head"><div><div class="section-kicker">Invite · Connect · Earn</div><div class="section-title">Referral Program</div></div><span class="plan-tag">3 LEVELS</span></div>
       <div class="panel"><div class="panel-label">YOUR REFERRAL LINK</div><div class="copy-row" style="margin-top:9px"><input id="referral-link" class="field" readonly value="Loading referral link…"><button id="copy-referral" class="outline-btn">Copy</button></div><div class="small-muted">Invite friends using your personal Telegram referral link.</div></div>
       <div class="stats" style="margin-top:10px">
-        <div class="stat"><div class="stat-label">Total Referrals</div><div class="stat-value" id="ref-total">—</div><div class="stat-foot">All 3 levels</div></div>
+        <div class="stat"><div class="stat-label">Total Referrals</div><div class="stat-value" id="ref-total">—</div><div class="stat-foot">Direct invites</div></div>
         <div class="stat"><div class="stat-label">Referral Earnings</div><div class="stat-value" id="ref-earnings">—</div><div class="stat-foot">USDT · Recorded only</div></div>
       </div>
       <div class="panel"><div class="section-title" style="font-size:13px;margin-bottom:4px">Commission Levels</div>
-        <div class="level-row"><div><div class="level-title">Level 1</div><div class="level-sub"><span id="l1-count">—</span> referrals · <span id="l1-active">—</span> active</div></div><div class="level-rate">8%</div></div>
-        <div class="level-row"><div><div class="level-title">Level 2</div><div class="level-sub"><span id="l2-count">—</span> referrals · <span id="l2-active">—</span> active</div></div><div class="level-rate">2%</div></div>
-        <div class="level-row"><div><div class="level-title">Level 3</div><div class="level-sub"><span id="l3-count">—</span> referrals · <span id="l3-active">—</span> active</div></div><div class="level-rate">1%</div></div>
+        <div class="level-row"><div><div class="level-title">Level 1</div><div class="level-sub"><span id="l1-count">—</span> staked members</div></div><div class="level-rate">8%</div></div>
+        <div class="level-row"><div><div class="level-title">Level 2</div><div class="level-sub"><span id="l2-count">—</span> staked members</div></div><div class="level-rate">2%</div></div>
+        <div class="level-row"><div><div class="level-title">Level 3</div><div class="level-sub"><span id="l3-count">—</span> staked members</div></div><div class="level-rate">1%</div></div>
       </div>
-      <div class="panel"><div class="section-title" style="font-size:13px">Referral Balance Allocation</div><div class="level-row"><div><div class="level-title">Staking Allocation</div><div class="level-sub">50% · usable in main staking plans</div></div><b id="ref-stake-balance">— USDT</b></div><div class="level-row"><div><div class="level-title">Available Balance</div><div class="level-sub">50% · withdrawable when enabled</div></div><b id="ref-free-balance">— USDT</b></div></div>
-      <div class="risk-note">Commissions are calculated from the referred member’s approved stake principal, not from trading profit. Referral credits are not available until reviewed, funded and enabled by the platform. No earnings are guaranteed.</div>
+      <div class="panel"><div class="section-title" style="font-size:13px">Referral Balance Allocation</div><div class="level-row"><div><div class="level-title">Staking Allocation</div><div class="level-sub">50% · calculated staking allocation only</div></div><b id="ref-stake-balance">— USDT</b></div><div class="level-row"><div><div class="level-title">Available Balance</div><div class="level-sub">50% · calculated available allocation only</div></div><b id="ref-free-balance">— USDT</b></div></div>
+      <div class="risk-note">Commissions are calculated from the referred member’s stake principal. The 50/50 allocations are USDT accounting figures only and do not move funds from the company treasury. No earnings are guaranteed.</div>
     </section>
 
-    <section id="profile-view" class="view"><div class="section-head"><div class="section-title">Account Profile</div></div><div class="profile-card"><img id="profile-avatar-view" class="avatar" alt="Profile photo"><div class="profile-details"><div id="profile-name-view" class="profile-name">INVESTORA Member</div><div id="profile-username-view" class="profile-meta">Telegram user</div><div id="profile-id-view" class="profile-meta">Telegram ID: —</div></div></div></section>
+    <section id="profile-view" class="view"><div class="section-head"><div><div class="section-kicker">Personal account</div><div class="section-title">Account Profile</div></div></div><div class="profile-card"><img id="profile-avatar-view" class="avatar" alt="Profile photo"><div class="profile-details"><div id="profile-name-view" class="profile-name">INVESTORA Member</div><div id="profile-username-view" class="profile-meta">Telegram user</div><div id="profile-id-view" class="profile-meta">Telegram ID: —</div></div></div></section>
   </main>
 
-  <div id="stake-modal-backdrop" class="modal-backdrop"><div class="modal"><h3 id="stake-modal-title">Stake in plan</h3><p id="stake-modal-copy">Review the plan terms before continuing.</p><label class="small-muted" for="stake-amount">Stake amount (USDT)</label><input id="stake-amount" class="field" type="number" min="0" step="0.01" placeholder="Enter amount"><div class="risk-note">Staking requests are currently in preview mode. No funds will be deducted or locked.</div><div class="modal-actions"><button id="stake-cancel" class="outline-btn">Cancel</button><button id="stake-confirm" class="full-btn">Continue</button></div></div></div>
+  <div id="stake-modal-backdrop" class="modal-backdrop"><div class="modal"><h3 id="stake-modal-title">Stake in plan</h3><p id="stake-modal-copy">Review the plan terms before continuing.</p><label class="small-muted" for="stake-amount">Stake amount (USDT)</label><input id="stake-amount" class="field" type="number" min="0" step="0.01" placeholder="Enter amount"><div class="risk-note">Staking is recorded in the internal USDT accounting ledger only. It does not transfer funds from the company treasury. Returns are not guaranteed.</div><div class="modal-actions"><button id="stake-cancel" class="outline-btn">Cancel</button><button id="stake-confirm" class="full-btn">Continue</button></div></div></div>
 
   <nav id="bottom-nav" class="bottom hidden">
     <button class="nav-item active" data-tab="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
@@ -275,7 +326,7 @@
         const response = await fetch(FUNCTION_URL, {
           method: "POST",
           headers: { "Content-Type":"application/json", "apikey":SUPABASE_PUBLISHABLE_KEY },
-          body: JSON.stringify({ action, initData })
+          body: JSON.stringify({ action, initData, referralStartParam: new URLSearchParams(window.location.search).get("startapp") || "" })
         });
         const data = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(data.error || "AUTHENTICATION_FAILED");
@@ -306,6 +357,7 @@
           if (!data.authenticated || !data.profile) throw new Error("ACCOUNT_VERIFICATION_FAILED");
           renderProfile(data.profile);
           show("dashboard");
+          await refreshFinancialViews();
         } catch (error) {
           show("membership-gate");
           showError("Unable to verify your account: " + error.message + ". Please try again or contact support.");
@@ -330,6 +382,7 @@
           if (data.is_member && data.authenticated && data.profile) {
             renderProfile(data.profile);
             show("dashboard");
+            await refreshFinancialViews();
           } else {
             show("membership-gate");
             showError("We could not confirm your membership yet. Join @InvestoraTG and try again.");
@@ -352,11 +405,16 @@
         {name:"Premium Plan",principal:200,daily:33,duration:300}
       ];
       let selectedPlan = null;
+      let currentPlans = planDefinitions.map((p,i)=>({...p, id:null, plan_code:`PLAN_0${i+1}`}));
+      let currentStakingData = null;
       function renderPlans(){
-        $("staking-plans").innerHTML = planDefinitions.map((p,i)=>`<article class="stake-plan"><div class="stake-plan-top"><div class="stake-plan-name">${p.name}</div><span class="plan-tag">${p.duration} DAYS</span></div><div class="plan-metrics"><div class="metric"><b>$${p.principal}</b><span>Principal</span></div><div class="metric"><b>$${p.daily}</b><span>Indicative daily</span></div><div class="metric"><b>${p.duration}</b><span>Duration days</span></div></div><div class="small-muted">Indicative figures only. Not guaranteed and subject to independent review and approval.</div><button class="outline-btn" style="width:100%;margin-top:12px" data-plan-index="${i}">View plan & stake</button></article>`).join("");
+        const palette=[["#168fc5","#e7f7ff","#d9eff8"],["#19a47b","#e8faf3","#d6f2e5"],["#8064d8","#f0ecff","#e4dcff"],["#e28b36","#fff3e6","#f7e3cc"],["#d35e87","#fff0f5","#f5dce6"],["#3984bf","#eaf4ff","#dceafa"]];
+        $("staking-plans").innerHTML = currentPlans.map((p,i)=>`<article class="stake-plan"><div class="stake-plan-top"><div class="stake-plan-name">${p.name}</div><span class="plan-tag">${p.duration} DAYS</span></div><div class="plan-metrics"><div class="metric"><b>$${p.principal}</b><span>Principal · USDT</span></div><div class="metric"><b>$${Number(p.daily).toFixed(2)}</b><span>Calculated daily</span></div><div class="metric"><b>${p.duration}</b><span>Duration days</span></div></div><div class="small-muted">USDT accounting calculation only. Actual outcomes may differ; returns are not guaranteed.</div><button class="outline-btn" style="width:100%;margin-top:12px" data-plan-index="${i}" ${p.id?'':'disabled'}>Review & stake</button></article>`).join("");
+        $("dashboard-plans").innerHTML = currentPlans.map((p,i)=>`<article class="dashboard-plan" style="--plan-color:${palette[i][0]};--plan-tint:${palette[i][1]};--plan-border:${palette[i][2]}"><div class="dp-name">${p.name}</div><div class="dp-principal">$${p.principal} <span style="font-size:10px">USDT</span></div><div class="dp-meta">${p.duration} days duration</div><div class="dp-daily">$${Number(p.daily).toFixed(2)} calculated / day</div><button class="dp-open" data-dashboard-plan="${i}">View details</button></article>`).join("");
         document.querySelectorAll("[data-plan-index]").forEach(b=>b.addEventListener("click",()=>openStake(Number(b.dataset.planIndex))));
+        document.querySelectorAll("[data-dashboard-plan]").forEach(b=>b.addEventListener("click",()=>{switchView("Plans");openStake(Number(b.dataset.dashboardPlan));}));
       }
-      function openStake(i){selectedPlan=planDefinitions[i];$("stake-modal-title").textContent=selectedPlan.name;$("stake-modal-copy").textContent=`Principal reference: $${selectedPlan.principal} USDT · Duration: ${selectedPlan.duration} days. The plan is not active yet.`;$("stake-amount").value=selectedPlan.principal;$("stake-modal-backdrop").classList.add("open");}
+      function openStake(i){selectedPlan=currentPlans[i];if(!selectedPlan || !selectedPlan.id){tg.showAlert("The staking plan is not available from the server.");return;}$("stake-modal-title").textContent=selectedPlan.name;$("stake-modal-copy").textContent=`Stake: ${selectedPlan.principal} USDT · Calculated daily: ${Number(selectedPlan.daily).toFixed(2)} USDT · Duration: ${selectedPlan.duration} days. This is an accounting calculation, not a guaranteed payment.`;$("stake-amount").value=selectedPlan.principal;$("stake-amount").readOnly=true;$("stake-modal-backdrop").classList.add("open");}
       function switchView(tab){
         $("dashboard").classList.toggle("subview-open",tab!=="Home");
         document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));
@@ -367,6 +425,30 @@
         if(tab==="Referral")$("referral-view").scrollIntoView({behavior:"smooth",block:"start"});
         if(tab==="Profile")$("profile-view").scrollIntoView({behavior:"smooth",block:"start"});
       }
+      async function callApi(action, extra={}){const response=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({action,initData,referralStartParam:new URLSearchParams(window.location.search).get("startapp")||"",...extra})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"REQUEST_FAILED");return data;}
+      async function refreshFinancialViews(){
+        try{
+          const result=await callApi("staking_dashboard");currentStakingData=result.data;
+          currentPlans=(result.data.plans||[]).map(p=>({id:p.id,plan_code:p.plan_code,name:p.name,principal:Number(p.min_amount),daily:Number((Number(p.min_amount)*Number(p.daily_return_rate)).toFixed(8)),duration:Number(p.duration_days)}));
+          renderPlans();
+          const active=(result.data.stakes||[]).filter(x=>x.status==="active").length;
+          const profit=Number(result.data.calculated_profit_total||0);
+          document.querySelector(".hero-balance").innerHTML=`$${Number(result.data.balances?.main||0).toFixed(2)} <span style="font-size:14px;font-weight:750">USDT</span>`;
+          document.querySelector(".stats .stat:first-child .stat-value").textContent="$"+profit.toFixed(2);
+          document.querySelector(".stats .stat:last-child .stat-value").textContent=String(active);
+          const stakeRows=result.data.stakes||[];
+          $("my-stakes-empty").innerHTML=stakeRows.length?stakeRows.map(s=>{const plan=currentPlans.find(p=>p.id===s.plan_id);return `<div class="level-row"><div><b>${plan?.name||"Staking plan"}</b><div class="level-sub">${s.status} · ${new Date(s.started_at).toLocaleDateString()}</div></div><b>${Number(s.principal).toFixed(2)} USDT</b></div>`}).join(""):"No stakes recorded yet.";
+        }catch(e){console.warn("Staking dashboard:",e.message);}
+        try{
+          const result=await callApi("referral_dashboard");const d=result.data;
+          $("referral-link").value=d.referral_link||"Referral link unavailable";
+          $("ref-total").textContent=String(d.total_referrals||0);
+          $("ref-earnings").textContent=Number(d.total_commission_calculated||0).toFixed(2);
+          $("ref-stake-balance").textContent=Number(d.staking_allocation||0).toFixed(2)+" USDT";
+          $("ref-free-balance").textContent=Number(d.available_allocation||0).toFixed(2)+" USDT";
+          for(const level of d.levels||[]){$("l"+level.level+"-count").textContent=String(level.staked_members||0);}
+        }catch(e){console.warn("Referral dashboard:",e.message);}
+      }
       renderPlans();
       document.querySelectorAll("[data-action]").forEach(button=>button.addEventListener("click",()=>{
         const action=button.dataset.action;
@@ -376,7 +458,7 @@
       }));
       document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.tab)));
       $("stake-cancel").addEventListener("click",()=>$("stake-modal-backdrop").classList.remove("open"));
-      $("stake-confirm").addEventListener("click",()=>tg.showAlert("Staking is not enabled yet. No funds were deducted. The secure staking API and admin approval controls must be activated first."));
+      $("stake-confirm").addEventListener("click",async()=>{if(!selectedPlan?.id)return;const button=$("stake-confirm");button.disabled=true;button.textContent="Submitting…";try{const result=await callApi("create_stake",{planId:selectedPlan.id,sourceBucket:"main",idempotencyKey:crypto.randomUUID()});if(!result.success)throw new Error(result.error||"STAKE_FAILED");$("stake-modal-backdrop").classList.remove("open");tg.showAlert(`Stake recorded: ${Number(result.data.principal).toFixed(2)} USDT. Daily calculation: ${Number(result.data.daily_profit).toFixed(2)} USDT. No treasury transfer was made.`);await refreshFinancialViews();}catch(e){tg.showAlert(e.message==="INSUFFICIENT_USDT_BALANCE"?"Insufficient recorded USDT balance. Deposit integration will be added in the later phase.":"Unable to create stake: "+e.message);}finally{button.disabled=false;button.textContent="Continue";}});
       $("copy-referral").addEventListener("click",async()=>{const value=$("referral-link").value;try{await navigator.clipboard.writeText(value);tg.showAlert("Referral link copied.");}catch(e){$("referral-link").select();tg.showAlert("Select and copy your referral link.");}});
       $("notification-button").addEventListener("click",()=>tg.showAlert("You have no new notifications."));
       $("plans-info").addEventListener("click",()=>switchView("Plans"));
