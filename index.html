@@ -242,7 +242,7 @@
     .floating-support{position:fixed;z-index:1000;right:18px;bottom:calc(88px + env(safe-area-inset-bottom));width:76px;height:76px;border:3px solid #fff;border-radius:50%;padding:0;background:linear-gradient(145deg,#159bd0,#49bde8 62%,#efc51b);box-shadow:0 8px 25px #0c56844d,0 0 0 1px #159bd044;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;display:grid;place-items:center;overflow:visible}
     .floating-support img{width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none}
     .floating-support:after{content:'CHAT';position:absolute;right:-4px;bottom:-5px;background:#103c70;color:#fff;border:2px solid #fff;border-radius:12px;padding:3px 7px;font-size:8px;font-weight:900;letter-spacing:.5px;pointer-events:none}
-    .floating-support.dragging{cursor:grabbing;box-shadow:0 12px 32px #0c568466;transform:scale(1.04)}
+    .floating-support.is-hidden{display:none!important}.floating-support.dragging{cursor:grabbing;box-shadow:0 12px 32px #0c568466;transform:scale(1.04)}
     @media(max-width:380px){.floating-support{width:66px;height:66px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom))}}
     @media(max-width:360px){.profile-info-grid{grid-template-columns:1fr}.profile-hero-name{font-size:15px}}
 
@@ -531,7 +531,8 @@
           if (!data.authenticated || !data.profile) throw new Error("ACCOUNT_VERIFICATION_FAILED");
           currentIsAdmin = data.is_admin === true;
           currentAdminRole = data.admin_role || null;
-          if(currentIsAdmin) $("profile-open-admin")?.classList.add("visible");
+          if(currentIsAdmin) { $("profile-open-admin")?.classList.remove("hidden"); $("profile-open-admin")?.classList.add("visible"); }
+          else { $("profile-open-admin")?.classList.add("hidden"); $("profile-open-admin")?.classList.remove("visible"); }
           renderProfile(data.profile);
           show("dashboard");
           await refreshFinancialViews();
@@ -560,7 +561,8 @@
           if (data.is_member && data.authenticated && data.profile) {
             currentIsAdmin = data.is_admin === true;
           currentAdminRole = data.admin_role || null;
-          if(currentIsAdmin) $("profile-open-admin")?.classList.add("visible");
+          if(currentIsAdmin) { $("profile-open-admin")?.classList.remove("hidden"); $("profile-open-admin")?.classList.add("visible"); }
+          else { $("profile-open-admin")?.classList.add("hidden"); $("profile-open-admin")?.classList.remove("visible"); }
             renderProfile(data.profile);
             show("dashboard");
             await refreshFinancialViews();
@@ -624,6 +626,8 @@
       function renderReferralStakeActions(balance){const target=$("ref-stake-actions");if(!target)return;const affordable=currentPlans.filter(p=>p.id&&Number(balance)>=Number(p.principal));if(!affordable.length){target.innerHTML='<div class="small-muted" style="grid-column:1/-1">Your referral staking balance has not yet reached the minimum amount of an active plan. Keep accumulating it to unlock a plan.</div>';return;}target.innerHTML=affordable.map(p=>`<button type="button" data-ref-stake-plan="${p.id}">Stake ${Number(p.principal).toFixed(2)} USDT · ${p.duration}d</button>`).join("");target.querySelectorAll("[data-ref-stake-plan]").forEach(b=>b.addEventListener("click",()=>stakeReferralPlan(b.dataset.refStakePlan,b)));}
       function switchView(tab){
         if(tab==="Admin"&&!currentIsAdmin){tg.showAlert("Administrator access required.");return;}
+        const floatingSupportButton=$("floating-support");
+        if(floatingSupportButton) floatingSupportButton.classList.toggle("is-hidden",tab==="Support");
         const standalone=["Support","Admin"].includes(tab);
         $("dashboard").classList.toggle("subview-open",tab!=="Home");
         $("bottom-nav").classList.toggle("hidden",standalone);
