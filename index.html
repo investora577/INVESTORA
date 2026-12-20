@@ -564,6 +564,19 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       <div class="risk-note">Commissions are calculated from the referred member’s stake principal. The 50/50 allocations are USDT accounting figures only and do not move funds from the company treasury. No earnings are guaranteed.</div>
     </section>
 
+    <section id="deposit-view" class="view">
+      <div class="section-head"><div><div class="section-kicker">BSC NETWORK · BEP20</div><div class="section-title">USDT Deposit</div></div><span class="plan-tag">USDT</span></div>
+      <div class="panel" style="padding:18px">
+        <div class="panel-label">YOUR PERMANENT DEPOSIT ADDRESS</div>
+        <div style="font-size:13px;color:var(--muted);margin:7px 0 13px">This address is assigned to your INVESTORA account and remains the same for future deposits.</div>
+        <div id="deposit-address-value" style="font-size:13px;line-height:1.65;word-break:break-all;background:var(--surface-2,#f4f6f8);padding:13px;border-radius:12px;border:1px solid var(--line,#e5e7eb)">Loading your personal address…</div>
+        <button id="copy-deposit-address" class="outline-btn" style="width:100%;margin-top:12px" disabled>Copy Deposit Address</button>
+        <div class="level-row" style="margin-top:16px"><div><div class="level-title">Network</div><div class="level-sub">Binance Smart Chain</div></div><b>BEP20</b></div>
+        <div class="level-row"><div><div class="level-title">Asset</div><div class="level-sub">Tether USD</div></div><b>USDT</b></div>
+        <div id="deposit-state-note" class="risk-note" style="margin-top:14px">Deposit processing is still being tested. Do not send funds to this address until INVESTORA officially announces that deposits are enabled.</div>
+      </div>
+    </section>
+
     <section id="history-view" class="view"><div class="section-head"><div><div class="section-kicker">Account records</div><div class="section-title">Financial History</div></div><span class="plan-tag">USDT</span></div><div class="panel"><div class="small-muted" style="margin-bottom:10px">Your staking, daily profit, referral and account activity records.</div><div class="feed-filters"><select id="history-filter" aria-label="Filter history"><option value="all">All activity</option><option value="deposit">Deposit</option><option value="withdraw">Withdraw</option><option value="stake">Stake</option><option value="referral">Referral</option><option value="other">Other</option></select></div><div id="history-feed" class="feed-list"><div class="empty-state">Loading history…</div></div></div></section>
 
     <section id="profile-view" class="view profile-page profile-redesign">
@@ -752,6 +765,24 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
         setImage($("user-avatar"), profile.photo_url, name);
         setImage($("profile-avatar"), profile.photo_url, name);
       }
+      let currentDepositWallet = null;
+      function renderDepositWallet(wallet) {
+        currentDepositWallet = wallet || null;
+        const addressEl = $("deposit-address-value");
+        const copyBtn = $("copy-deposit-address");
+        const note = $("deposit-state-note");
+        if (!addressEl || !copyBtn || !note) return;
+        if (!wallet || !wallet.deposit_address) {
+          addressEl.textContent = "Your personal deposit address is not available yet. Please refresh or contact support.";
+          copyBtn.disabled = true;
+          return;
+        }
+        addressEl.textContent = wallet.deposit_address;
+        copyBtn.disabled = false;
+        note.textContent = wallet.deposits_enabled === true
+          ? "Only send USDT on the BSC (BEP20) network to this address. Check the network carefully before transferring."
+          : "Your permanent address has been created successfully. Deposit processing is still being tested; do not send funds until INVESTORA officially announces that deposits are enabled.";
+      }
       async function authenticate(action = "auth") {
         if (!tg || !tg.initData) { show("telegram-required"); return; }
         initData = tg.initData;
@@ -768,6 +799,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
           if(currentIsAdmin) { $("profile-open-admin")?.classList.remove("hidden"); $("profile-open-admin")?.classList.add("visible"); }
           else { $("profile-open-admin")?.classList.add("hidden"); $("profile-open-admin")?.classList.remove("visible"); }
           renderProfile(data.profile);
+          renderDepositWallet(data.deposit_address);
           show("dashboard");
           await refreshFinancialViews();
           await loadSupport();
@@ -798,6 +830,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
           if(currentIsAdmin) { $("profile-open-admin")?.classList.remove("hidden"); $("profile-open-admin")?.classList.add("visible"); }
           else { $("profile-open-admin")?.classList.add("hidden"); $("profile-open-admin")?.classList.remove("visible"); }
             renderProfile(data.profile);
+            renderDepositWallet(data.deposit_address);
             show("dashboard");
             await refreshFinancialViews();
             await loadSupport();
@@ -891,7 +924,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       }
       function switchView(tab){
         if(tab==="Admin"){enterAdminPanel();return;}
-        if(!["Home","Plans","Referral","History","Profile","Support"].includes(tab))return;
+        if(!["Home","Plans","Referral","History","Deposit","Profile","Support"].includes(tab))return;
         lastNormalTab=tab;
         const floatingSupportButton=$("floating-support");
         if(floatingSupportButton) floatingSupportButton.classList.toggle("is-hidden",tab==="Support");
@@ -978,13 +1011,20 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       renderPlans();
       document.querySelectorAll("[data-action]").forEach(button=>button.addEventListener("click",()=>{
         const action=button.dataset.action;
-        if(action==="Referral")switchView("Referral");
+        if(action==="Deposit"){switchView("Deposit");}
+        else if(action==="Referral")switchView("Referral");
         else if(action==="History"){switchView("History");loadHistory();}
         else tg.showAlert(action+" is not available in this preview.");
       }));
       document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.tab)));
       $("stake-cancel").addEventListener("click",()=>$("stake-modal-backdrop").classList.remove("open"));
       $("stake-confirm").addEventListener("click",async()=>{if(!selectedPlan?.id)return;const button=$("stake-confirm");button.disabled=true;button.textContent="Submitting…";try{const result=await callApi("create_stake",{planId:selectedPlan.id,sourceBucket:$("stake-source").value,idempotencyKey:crypto.randomUUID()});if(!result.success)throw new Error(result.error||"STAKE_FAILED");$("stake-modal-backdrop").classList.remove("open");tg.showAlert(`Stake recorded: ${Number(result.data.principal).toFixed(2)} USDT. Daily calculation: ${Number(result.data.daily_profit).toFixed(2)} USDT. No treasury transfer was made.`);await refreshFinancialViews();}catch(e){tg.showAlert(e.message==="INSUFFICIENT_USDT_BALANCE"?"Insufficient recorded USDT balance. Deposit integration will be added in the later phase.":"Unable to create stake: "+e.message);}finally{button.disabled=false;button.textContent="Continue";}});
+      $("copy-deposit-address").addEventListener("click",async()=>{
+        const address=currentDepositWallet?.deposit_address;
+        if(!address)return;
+        try{await navigator.clipboard.writeText(address);tg.showAlert("USDT deposit address copied.");}
+        catch(e){tg.showAlert("Unable to copy automatically. Press and hold the address to copy it.");}
+      });
       $("copy-referral").addEventListener("click",async()=>{const value=$("referral-link").value;try{await navigator.clipboard.writeText(value);tg.showAlert("Referral link copied.");}catch(e){$("referral-link").select();tg.showAlert("Select and copy your referral link.");}});
       $("history-filter").addEventListener("change",()=>renderFeed($("history-feed"),historyRows));
       $("notification-filter").addEventListener("change",()=>renderFeed($("notification-feed"),notificationRows,true));
