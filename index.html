@@ -653,6 +653,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
             <button class="admin-module" type="button" data-admin-module="referrals"><span class="admin-module-icon gold">♧</span><b>Referral Management</b><small>Network and commissions</small><span class="admin-module-arrow">›</span></button>
             <button class="admin-module" type="button" data-admin-module="withdrawals"><span class="admin-module-icon rose">↗</span><b>Withdrawal Requests</b><small>Review payout requests</small><span class="admin-module-arrow">›</span></button>
             <button class="admin-module" type="button" data-admin-module="features"><span class="admin-module-icon slate">⚙</span><b>Features Management</b><small>Platform configuration</small><span class="admin-module-arrow">›</span></button>
+            <button class="admin-module" type="button" data-admin-module="hd-wallet" id="hd-wallet-module" hidden><span class="admin-module-icon green">◈</span><b>HD Wallet Verification</b><small>Verify BSC USDT address derivation</small><span class="admin-module-arrow">›</span></button>
           </div>
         </section>
         <section class="admin-page" data-admin-page="users"><div class="admin-inner-head"><button class="admin-home-link" type="button" data-admin-home>‹ Dashboard</button><span class="admin-page-icon cyan">♙</span></div><h1>User Management</h1><p class="admin-page-description">Search user accounts, inspect profiles, account status, activity and restrictions.</p><div class="admin-panel-card admin-placeholder-card"><span class="admin-coming">NEXT IMPLEMENTATION PHASE</span><b>User account workspace</b><span>User search, user records, profile details, activity review and account restriction tools are not connected to a verified backend action in this version.</span></div></section>
@@ -662,6 +663,17 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
         <section class="admin-page" data-admin-page="support"><div class="admin-inner-head"><button class="admin-home-link" type="button" data-admin-home>‹ Dashboard</button><span class="admin-page-icon orange">✉</span></div><h1>Support Management</h1><p class="admin-page-description">Review customer conversations and reply through the existing support service.</p><div class="admin-panel-card"><div id="support-admin-panel" class="support-admin-panel visible"><div class="support-admin-title">ADMIN PANEL · SUPPORT Q&amp;A</div><div class="small-muted" style="margin-bottom:8px">Select a conversation to review messages and respond.</div><div id="support-admin-list" class="support-chat-list"><div class="support-admin-empty">Loading support inbox…</div></div><div id="support-admin-chat" class="support-messages"><div class="support-empty">Select a user conversation to answer.</div></div><div class="support-compose"><textarea id="support-admin-reply" maxlength="4000" placeholder="Write an official support reply…"></textarea><button id="support-admin-send" class="support-send-btn" type="button">Reply</button></div><div class="admin-support-actions"><button id="support-admin-close" class="outline-btn" type="button">Close conversation</button><button id="support-admin-reopen" class="outline-btn" type="button">Reopen</button></div></div></div></section>
         <section class="admin-page" data-admin-page="referrals"><div class="admin-inner-head"><button class="admin-home-link" type="button" data-admin-home>‹ Dashboard</button><span class="admin-page-icon gold">♧</span></div><h1>Referral Management</h1><p class="admin-page-description">Referral network, Level 1–3 commissions, allocations and qualification progress.</p><div class="admin-panel-card admin-placeholder-card"><span class="admin-coming">NEXT IMPLEMENTATION PHASE</span><b>Referral operations workspace</b><span>Referral network inspection, commission history, staking allocations, locked/unlocked commission records and qualification progress need dedicated verified admin data actions.</span></div></section>
         <section class="admin-page" data-admin-page="withdrawals"><div class="admin-inner-head"><button class="admin-home-link" type="button" data-admin-home>‹ Dashboard</button><span class="admin-page-icon rose">↗</span></div><h1>Withdrawal Requests</h1><p class="admin-page-description">Review pending, approved and rejected payout requests and payment details.</p><div class="admin-panel-card admin-placeholder-card"><span class="admin-coming">NEXT IMPLEMENTATION PHASE</span><b>Withdrawal review workspace</b><span>Withdrawal request listing, payout information and processing controls are not connected to verified admin actions here. No payout operation is enabled.</span></div></section>
+        <section class="admin-page" data-admin-page="hd-wallet" id="hd-wallet-page">
+          <div class="admin-inner-head"><button class="admin-home-link" type="button" data-admin-home>‹ Dashboard</button><span class="admin-page-icon green">◈</span></div>
+          <h1>HD Wallet Verification</h1>
+          <p class="admin-page-description">Owner-only check of the configured BSC USDT public derivation key. This test does not create deposits or move funds.</p>
+          <div class="admin-panel-card">
+            <div style="font-size:11px;line-height:1.6;color:#806b2d;background:#fff9e8;border:1px solid #f1e5c4;border-radius:12px;padding:11px;margin-bottom:13px"><b>Safety status:</b> Mainnet deposits remain disabled. This action only derives and displays the first five public addresses.</div>
+            <button id="verify-hd-wallet-button" class="primary" type="button">Verify HD Wallet</button>
+            <div id="verify-hd-wallet-status" class="small-muted" role="status" aria-live="polite" style="margin-top:12px">Ready. Tap the button to compare the server-derived addresses with your locally generated addresses.</div>
+            <div id="verify-hd-wallet-results" style="display:grid;gap:9px;margin-top:12px"></div>
+          </div>
+        </section>
         <section class="admin-page" data-admin-page="features"><div class="admin-inner-head"><button class="admin-home-link" type="button" data-admin-home>‹ Dashboard</button><span class="admin-page-icon slate">⚙</span></div><h1>Features Management</h1><p class="admin-page-description">Staking plans, referral settings, platform availability and announcements.</p><div class="admin-panel-card admin-placeholder-card"><span class="admin-coming">NEXT IMPLEMENTATION PHASE</span><b>Platform configuration workspace</b><span>Feature activation, staking configuration, referral settings, platform availability and announcement controls are not connected to verified backend actions.</span></div></section>
       </main>
       <footer class="admin-app-footer"><span>INVESTORA</span><span>SECURE MANAGEMENT ENVIRONMENT</span></footer>
@@ -750,6 +762,8 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
           if (!data.authenticated || !data.profile) throw new Error("ACCOUNT_VERIFICATION_FAILED");
           currentIsAdmin = data.is_admin === true;
           currentAdminRole = data.admin_role || null;
+          const hdWalletModule = $("hd-wallet-module");
+          if (hdWalletModule) hdWalletModule.hidden = currentAdminRole !== "owner";
           if($("admin-role-chip"))$("admin-role-chip").textContent=(currentAdminRole||"ADMIN").toUpperCase();
           if(currentIsAdmin) { $("profile-open-admin")?.classList.remove("hidden"); $("profile-open-admin")?.classList.add("visible"); }
           else { $("profile-open-admin")?.classList.add("hidden"); $("profile-open-admin")?.classList.remove("visible"); }
@@ -893,6 +907,47 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       }
       document.addEventListener("click",function(e){const btn=e.target.closest("[data-admin-module]");if(!btn)return;const key=btn.getAttribute("data-admin-module");showAdminPage(key);});
       async function callApi(action, extra={}){const response=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({action,initData,referralStartParam:new URLSearchParams(window.location.search).get("startapp")||"",...extra})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"REQUEST_FAILED");return data;}
+      const verifyHdWalletButton = $("verify-hd-wallet-button");
+      if (verifyHdWalletButton) verifyHdWalletButton.addEventListener("click", async () => {
+        if (currentAdminRole !== "owner") { tg?.showAlert("Owner access required."); return; }
+        const status = $("verify-hd-wallet-status");
+        const results = $("verify-hd-wallet-results");
+        verifyHdWalletButton.disabled = true;
+        verifyHdWalletButton.textContent = "Verifying…";
+        status.textContent = "Checking the configured public key with Supabase…";
+        results.replaceChildren();
+        try {
+          const result = await callApi("verify_deposit_xpub");
+          if (!result.success || !Array.isArray(result.addresses) || result.addresses.length !== 5) {
+            throw new Error("UNEXPECTED_VERIFICATION_RESPONSE");
+          }
+          const fragment = document.createDocumentFragment();
+          result.addresses.forEach((item) => {
+            const card = document.createElement("div");
+            card.style.cssText = "padding:11px;border:1px solid #e2edf5;border-radius:12px;background:#f8fcff;overflow-wrap:anywhere";
+            const title = document.createElement("b");
+            title.textContent = "Address index " + item.index;
+            title.style.cssText = "display:block;font-size:11px;color:#174b76;margin-bottom:5px";
+            const address = document.createElement("code");
+            address.textContent = String(item.address || "");
+            address.style.cssText = "font-size:10px;color:#31566e;word-break:break-all;white-space:normal";
+            const path = document.createElement("small");
+            path.textContent = String(item.derivation_path || "");
+            path.style.cssText = "display:block;margin-top:5px;font-size:9px;color:#8298a8";
+            card.append(title, address, path);
+            fragment.append(card);
+          });
+          results.append(fragment);
+          status.textContent = "Server derivation succeeded. Compare these five addresses with the first five addresses from your Termux output. Deposits are still disabled.";
+        } catch (error) {
+          status.textContent = "Verification failed: " + (error.message || "UNKNOWN_ERROR");
+          tg?.showAlert("HD wallet verification failed: " + (error.message || "UNKNOWN_ERROR"));
+        } finally {
+          verifyHdWalletButton.disabled = false;
+          verifyHdWalletButton.textContent = "Verify HD Wallet";
+        }
+      });
+
       async function refreshFinancialViews(){
         try{
           const result=await callApi("staking_dashboard");currentStakingData=result.data;
