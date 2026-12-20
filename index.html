@@ -317,6 +317,84 @@
     .profile-redesign .admin-entry.visible{display:flex}
     @media(max-width:360px){.profile-detail-row{gap:7px}.profile-detail-label,.profile-detail-row b{font-size:9px}.profile-service-icon{width:36px;height:36px;flex-basis:36px}}
 
+
+/* V15 PROFILE LAYOUT REPAIR — prevent horizontal compression/overflow */
+#profile-view.profile-redesign{
+  display:block!important; width:100%; max-width:100%; min-width:0;
+  box-sizing:border-box; overflow-x:hidden; padding:8px 0 34px!important;
+}
+#profile-view.profile-redesign *,
+#profile-view.profile-redesign *::before,
+#profile-view.profile-redesign *::after{box-sizing:border-box;min-width:0}
+#profile-view .profile-page-heading{margin:0 2px 17px;align-items:center}
+#profile-view .profile-page-heading .section-title{font-size:25px;line-height:1.2}
+#profile-view .profile-heading-icon{flex:0 0 44px}
+#profile-view .profile-card{width:100%;max-width:100%;min-width:0}
+#profile-view .profile-identity-card{padding:16px!important}
+#profile-view .profile-identity-inner{display:flex!important;flex-direction:row!important;align-items:center;gap:13px}
+#profile-view .profile-avatar-wrap{width:76px;height:76px;flex:0 0 76px}
+#profile-view .profile-hero-details{flex:1;min-width:0}
+#profile-view .profile-hero-name{font-size:clamp(14px,4vw,18px);line-height:1.25;overflow-wrap:anywhere;word-break:normal}
+#profile-view .profile-hero-username{overflow-wrap:anywhere}
+#profile-view .profile-id-strip{
+  display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;
+  gap:12px;margin-top:13px;padding:10px 12px
+}
+#profile-view .profile-id-strip span{flex:1}
+#profile-view .profile-id-strip b{max-width:65%;text-align:right;overflow-wrap:anywhere;word-break:break-all}
+#profile-view .profile-account-card{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:0!important;padding:5px 14px!important
+}
+#profile-view .profile-detail-row{
+  display:grid!important;grid-template-columns:30px minmax(76px,1fr) minmax(0,1.35fr)!important;
+  align-items:center;gap:9px!important;width:100%;min-height:54px;padding:8px 0
+}
+#profile-view .profile-detail-icon{width:30px;height:30px;font-size:14px}
+#profile-view .profile-detail-label{font-size:11px;line-height:1.3}
+#profile-view .profile-detail-row b{
+  display:block;min-width:0;text-align:right;font-size:11px;line-height:1.4;
+  overflow-wrap:anywhere;word-break:break-word
+}
+#profile-view .profile-referral-card{display:block!important;padding:15px!important}
+#profile-view .profile-referral-card p{font-size:12px;line-height:1.5;margin-bottom:13px}
+#profile-view .profile-referral-card label{font-size:9px;line-height:1.4}
+#profile-view .profile-copy-row{display:flex!important;flex-direction:row!important;align-items:stretch;width:100%;gap:8px}
+#profile-view .profile-copy-row input{
+  display:block;min-width:0!important;flex:1 1 auto;width:1px!important;
+  font-size:11px!important;padding:12px 10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+#profile-view .profile-copy-row button{flex:0 0 auto;min-height:42px;padding:0 14px!important;font-size:11px!important}
+#profile-view .profile-services-card{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:0!important;padding:4px 15px!important;overflow:hidden
+}
+#profile-view .profile-service-row{
+  display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;
+  width:100%!important;max-width:100%;min-height:76px;padding:12px 0!important;gap:12px!important;
+  white-space:normal!important
+}
+#profile-view .profile-service-icon{width:43px;height:43px;flex:0 0 43px;font-size:19px}
+#profile-view .profile-service-copy{display:grid!important;flex:1 1 auto!important;min-width:0!important;gap:4px}
+#profile-view .profile-service-copy b{font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+#profile-view .profile-service-copy small{font-size:10px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+#profile-view .profile-service-arrow{flex:0 0 18px}
+#profile-view .profile-info-services .profile-service-row{min-height:82px}
+#profile-view .profile-faq-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px}
+#profile-view .profile-faq{width:100%;min-width:0;padding:14px 15px}
+#profile-view .profile-faq summary{font-size:12px;line-height:1.45;padding-right:5px}
+#profile-view .profile-faq p{font-size:11px;line-height:1.65}
+#profile-view .profile-disclaimer{font-size:11px;line-height:1.6}
+#profile-view .profile-footer-brand{padding:18px 0 4px;text-align:center;font-size:10px;letter-spacing:.12em}
+@media(max-width:380px){
+ #profile-view .profile-identity-card{padding:13px!important}
+ #profile-view .profile-avatar-wrap{width:66px;height:66px;flex-basis:66px}
+ #profile-view .profile-detail-row{grid-template-columns:28px minmax(68px,.85fr) minmax(0,1.15fr)!important;gap:7px!important}
+ #profile-view .profile-detail-row b{font-size:10px}
+ #profile-view .profile-service-icon{width:39px;height:39px;flex-basis:39px}
+ #profile-view .profile-service-row{gap:10px!important}
+}
+
 </style>
 </head>
 <body>
@@ -435,7 +513,7 @@
     <section id="history-view" class="view"><div class="section-head"><div><div class="section-kicker">Account records</div><div class="section-title">Financial History</div></div><span class="plan-tag">USDT</span></div><div class="panel"><div class="small-muted" style="margin-bottom:10px">Your staking, daily profit, referral and account activity records.</div><div class="feed-filters"><select id="history-filter" aria-label="Filter history"><option value="all">All activity</option><option value="deposit">Deposit</option><option value="withdraw">Withdraw</option><option value="stake">Stake</option><option value="referral">Referral</option><option value="other">Other</option></select></div><div id="history-feed" class="feed-list"><div class="empty-state">Loading history…</div></div></div></section>
 
     <section id="profile-view" class="view profile-page profile-redesign">
-      <div class="profile-page-heading"><div><div class="section-kicker">ACCOUNT CENTER</div><div class="section-title">My Profile</div><p>Manage your INVESTORA account</p></div><span class="profile-heading-icon">♙</span></div>
+      <div class="profile-page-heading"><div><div class="section-kicker">ACCOUNT CENTER</div><div class="section-title">My Profile</div><p>Manage your INVESTORA account</p></div><span class="profile-heading-icon" aria-hidden="true">♙</span></div>
       <div class="profile-card profile-identity-card">
         <div class="profile-identity-inner">
           <div class="profile-avatar-wrap"><img id="profile-avatar-view" class="profile-large-avatar" alt="Profile photo"></div>
@@ -446,30 +524,30 @@
 
       <div class="profile-section-heading">Account Information <span class="profile-section-rule"></span></div>
       <div class="profile-card profile-account-card">
-        <div class="profile-detail-row"><span class="profile-detail-icon">♙</span><span class="profile-detail-label">Full Name</span><b id="profile-fullname-detail">Telegram Name</b></div>
-        <div class="profile-detail-row"><span class="profile-detail-icon">＠</span><span class="profile-detail-label">Username</span><b id="profile-username-detail">@username</b></div>
-        <div class="profile-detail-row"><span class="profile-detail-icon">▣</span><span class="profile-detail-label">Platform</span><b>Telegram Mini App</b></div>
+        <div class="profile-detail-row"><span class="profile-detail-icon" aria-hidden="true">♟</span><span class="profile-detail-label">Full Name</span><b id="profile-fullname-detail">Telegram Name</b></div>
+        <div class="profile-detail-row"><span class="profile-detail-icon" aria-hidden="true">@</span><span class="profile-detail-label">Username</span><b id="profile-username-detail">@username</b></div>
+        <div class="profile-detail-row"><span class="profile-detail-icon" aria-hidden="true">▣</span><span class="profile-detail-label">Platform</span><b>Telegram Mini App</b></div>
       </div>
 
-      <div class="profile-section-heading">Referral Program <span class="profile-gold-icon">♧</span></div>
+      <div class="profile-section-heading">Referral Program <span class="profile-gold-icon" aria-hidden="true">♧</span></div>
       <div class="profile-card profile-referral-card">
         <p>Invite friends and grow your referral network.</p>
         <label for="profile-referral-link">YOUR PERSONAL REFERRAL LINK</label>
-        <div class="profile-copy-row"><input id="profile-referral-link" readonly value="Loading referral link…" aria-label="Personal referral link"><button id="profile-copy-referral" type="button"><span>▢</span> Copy</button></div>
+        <div class="profile-copy-row"><input id="profile-referral-link" readonly value="Loading referral link…" aria-label="Personal referral link"><button id="profile-copy-referral" type="button"><span aria-hidden="true">⧉</span> Copy</button></div>
       </div>
 
       <div class="profile-section-heading">Account Services <span class="profile-section-rule"></span></div>
       <div class="profile-card profile-services-card">
-        <button id="profile-open-support" class="profile-service-row" type="button"><span class="profile-service-icon service-blue">✉</span><span class="profile-service-copy"><b>Customer Support</b><small>Contact our support team</small></span><span class="profile-service-arrow">›</span></button>
-        <button id="profile-open-admin" class="profile-service-row admin-entry hidden" type="button"><span class="profile-service-icon service-purple">♜</span><span class="profile-service-copy"><b>Admin Control Panel</b><small>Authorized administrators only</small></span><span class="profile-service-arrow">›</span></button>
-        <a class="profile-service-row" href="https://t.me/InvestoraTG" target="_blank" rel="noopener"><span class="profile-service-icon service-green">➤</span><span class="profile-service-copy"><b>Official Telegram Channel</b><small>News and platform announcements</small></span><span class="profile-service-arrow">↗</span></a>
+        <button id="profile-open-support" class="profile-service-row" type="button"><span class="profile-service-icon service-blue" aria-hidden="true">✉</span><span class="profile-service-copy"><b>Customer Support</b><small>Contact our support team</small></span><span class="profile-service-arrow">›</span></button>
+        <button id="profile-open-admin" class="profile-service-row admin-entry hidden" type="button"><span class="profile-service-icon service-purple" aria-hidden="true">♙</span><span class="profile-service-copy"><b>Admin Control Panel</b><small>Authorized administrators only</small></span><span class="profile-service-arrow">›</span></button>
+        <a class="profile-service-row" href="https://t.me/InvestoraTG" target="_blank" rel="noopener"><span class="profile-service-icon service-green" aria-hidden="true">➤</span><span class="profile-service-copy"><b>Official Telegram Channel</b><small>News and platform announcements</small></span><span class="profile-service-arrow">↗</span></a>
       </div>
 
       <div class="profile-section-heading">Platform Information <span class="profile-section-rule"></span></div>
       <div class="profile-card profile-services-card profile-info-services">
-        <div class="profile-service-row"><span class="profile-service-icon service-blue">ⓘ</span><span class="profile-service-copy"><b>About INVESTORA</b><small>Your account identity is provided securely through Telegram Mini App authentication.</small></span></div>
-        <div class="profile-service-row"><span class="profile-service-icon service-green">◷</span><span class="profile-service-copy"><b>Daily Profit Schedule</b><small>Daily staking profit calculation is scheduled for 4:00 PM Afghanistan time.</small></span></div>
-        <div class="profile-service-row"><span class="profile-service-icon service-gold">♧</span><span class="profile-service-copy"><b>Referral Program</b><small>Level 1 — 8%, Level 2 — 2%, Level 3 — 1%. Half is allocated to referral staking; the remaining half is subject to the required staking condition.</small></span></div>
+        <div class="profile-service-row"><span class="profile-service-icon service-blue" aria-hidden="true">ⓘ</span><span class="profile-service-copy"><b>About INVESTORA</b><small>Your account identity is provided securely through Telegram Mini App authentication.</small></span></div>
+        <div class="profile-service-row"><span class="profile-service-icon service-green" aria-hidden="true">◷</span><span class="profile-service-copy"><b>Daily Profit Schedule</b><small>Daily staking profit calculation is scheduled for 4:00 PM Afghanistan time.</small></span></div>
+        <div class="profile-service-row"><span class="profile-service-icon service-gold" aria-hidden="true">♧</span><span class="profile-service-copy"><b>Referral Program</b><small>Level 1 — 8%, Level 2 — 2%, Level 3 — 1%. Half is allocated to referral staking; the remaining half is subject to the required staking condition.</small></span></div>
       </div>
 
       <div class="profile-section-heading">Frequently Asked Questions <span class="profile-section-rule"></span></div>
