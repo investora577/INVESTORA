@@ -320,9 +320,11 @@
 
 /* V15 PROFILE LAYOUT REPAIR — prevent horizontal compression/overflow */
 #profile-view.profile-redesign{
-  display:block!important; width:100%; max-width:100%; min-width:0;
+  display:none!important; width:100%; max-width:100%; min-width:0;
   box-sizing:border-box; overflow-x:hidden; padding:8px 0 34px!important;
 }
+/* Show the full Profile only when its own navigation tab is active. */
+#profile-view.profile-redesign.active{display:block!important;}
 #profile-view.profile-redesign *,
 #profile-view.profile-redesign *::before,
 #profile-view.profile-redesign *::after{box-sizing:border-box;min-width:0}
