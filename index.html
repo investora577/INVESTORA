@@ -177,7 +177,14 @@
     @media(max-width:360px){.dashboard-plans{gap:7px}.dashboard-plan{padding:11px 9px}.dashboard-plan .dp-principal{font-size:19px}}
 
     @media(max-width:360px){.page{padding-left:12px;padding-right:12px}.actions{gap:6px}.action span{font-size:9px}.hero-balance{font-size:30px}}
-  </style>
+  
+    .profit-timer{margin:14px 0;padding:17px;border:1px solid #cfe8f4;border-radius:18px;background:linear-gradient(135deg,#effaff,#f8fffc);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .profit-timer .timer-label{font-size:11px;font-weight:800;color:#477187;letter-spacing:.08em;text-transform:uppercase}
+    .profit-timer .timer-value{font-size:clamp(22px,6vw,30px);font-weight:900;letter-spacing:.04em;color:#087e9f;font-variant-numeric:tabular-nums;margin-top:5px}
+    .profit-timer .timer-zone{font-size:11px;color:#64818d;margin-top:4px}
+    .timer-clock{width:44px;height:44px;border-radius:14px;background:#dff5fb;color:#0784a6;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+    .feed-list{display:grid;gap:9px}.feed-item{padding:12px;border:1px solid #e7edf1;border-radius:13px;background:#fff;display:flex;justify-content:space-between;gap:12px}.feed-item.unread{border-color:#b9e5d3;background:#f5fff9}.feed-title{font-size:13px;font-weight:800;color:#213746}.feed-desc{font-size:11px;color:#70808b;margin-top:4px;line-height:1.5}.feed-meta{font-size:10px;color:#87949c;margin-top:5px}.feed-amount{white-space:nowrap;font-size:12px;font-weight:800;color:#16865e}.notification-panel{position:fixed;z-index:80;top:70px;right:14px;left:14px;max-height:70vh;overflow:auto;background:#fff;border:1px solid #e4ebef;border-radius:18px;padding:14px;box-shadow:0 18px 55px #102b3b30;display:none}.notification-panel.open{display:block}.notification-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.notification-dot{display:inline-block;width:7px;height:7px;background:#e45b63;border-radius:50%;margin-left:5px}.notification-button-unread:after{content:attr(data-unread);position:absolute;top:-4px;right:-4px;min-width:15px;height:15px;border-radius:9px;background:#e45b63;color:white;font-size:9px;display:grid;place-items:center;padding:0 3px}
+</style>
 </head>
 <body>
   <section id="loading" class="gate-wrap">
@@ -241,6 +248,7 @@
       <div class="stat"><div class="stat-label">Total Profit</div><div class="stat-value">$0.00</div><div class="stat-foot">USDT · Recorded profit</div></div>
       <div class="stat"><div class="stat-label">Active Investments</div><div class="stat-value">0</div><div class="stat-foot">Current positions</div></div>
     </section>
+    <section class="profit-timer" aria-live="polite"><div><div class="timer-label">Next staking profit calculation</div><div class="timer-value" id="profit-countdown">--:--:--</div><div class="timer-zone">Every day at 4:00 PM · Afghanistan time (UTC+4:30)</div></div><div class="timer-clock">◷</div></section>
 
     <div class="section-head"><div class="section-title">Quick Actions</div></div>
     <section class="actions">
@@ -286,14 +294,18 @@
         <div class="level-row"><div><div class="level-title">Level 2</div><div class="level-sub"><span id="l2-count">—</span> staked members</div></div><div class="level-rate">2%</div></div>
         <div class="level-row"><div><div class="level-title">Level 3</div><div class="level-sub"><span id="l3-count">—</span> staked members</div></div><div class="level-rate">1%</div></div>
       </div>
-      <div class="panel"><div class="section-title" style="font-size:13px">Referral Balance Allocation</div><div class="level-row"><div><div class="level-title">Staking Allocation</div><div class="level-sub">50% · calculated staking allocation only</div></div><b id="ref-stake-balance">— USDT</b></div><div class="level-row"><div><div class="level-title">Available Balance</div><div class="level-sub">50% · calculated available allocation only</div></div><b id="ref-free-balance">— USDT</b></div></div>
+      <div class="panel"><div class="section-title" style="font-size:13px">Referral Balance Allocation</div><div class="level-row"><div><div class="level-title">Staking Allocation</div><div class="level-sub">50% · total reserved for staking</div></div><b id="ref-stake-balance">— USDT</b></div><div class="level-row"><div><div class="level-title">Staking Requirement Remaining</div><div class="level-sub">Amount still required to unlock the other 50%</div></div><b id="ref-stake-remaining">— USDT</b></div><div class="level-row"><div><div class="level-title">Available Balance</div><div class="level-sub">50% · unlocked only after staking the required 50%</div></div><b id="ref-free-balance">— USDT</b></div><div class="level-row"><div><div class="level-title">Locked Available Balance</div><div class="level-sub">Stake the 50% referral staking allocation first</div></div><b id="ref-locked-balance">— USDT</b></div></div>
       <div class="risk-note">Commissions are calculated from the referred member’s stake principal. The 50/50 allocations are USDT accounting figures only and do not move funds from the company treasury. No earnings are guaranteed.</div>
     </section>
+
+    <section id="history-view" class="view"><div class="section-head"><div><div class="section-kicker">Account records</div><div class="section-title">Financial History</div></div><span class="plan-tag">USDT</span></div><div class="panel"><div class="small-muted" style="margin-bottom:10px">Your staking, daily profit, referral and account activity records.</div><div id="history-feed" class="feed-list"><div class="empty-state">Loading history…</div></div></div></section>
 
     <section id="profile-view" class="view"><div class="section-head"><div><div class="section-kicker">Personal account</div><div class="section-title">Account Profile</div></div></div><div class="profile-card"><img id="profile-avatar-view" class="avatar" alt="Profile photo"><div class="profile-details"><div id="profile-name-view" class="profile-name">INVESTORA Member</div><div id="profile-username-view" class="profile-meta">Telegram user</div><div id="profile-id-view" class="profile-meta">Telegram ID: —</div></div></div></section>
   </main>
 
-  <div id="stake-modal-backdrop" class="modal-backdrop"><div class="modal"><h3 id="stake-modal-title">Stake in plan</h3><p id="stake-modal-copy">Review the plan terms before continuing.</p><label class="small-muted" for="stake-amount">Stake amount (USDT)</label><input id="stake-amount" class="field" type="number" min="0" step="0.01" placeholder="Enter amount"><div class="risk-note">Staking is recorded in the internal USDT accounting ledger only. It does not transfer funds from the company treasury. Returns are not guaranteed.</div><div class="modal-actions"><button id="stake-cancel" class="outline-btn">Cancel</button><button id="stake-confirm" class="full-btn">Continue</button></div></div></div>
+  <div id="stake-modal-backdrop" class="modal-backdrop"><div class="modal"><h3 id="stake-modal-title">Stake in plan</h3><p id="stake-modal-copy">Review the plan terms before continuing.</p><label class="small-muted" for="stake-source">Funding source</label><select id="stake-source" class="field"><option value="main">Main USDT balance</option><option value="referral_stake">Referral staking allocation (50%)</option></select><label class="small-muted" for="stake-amount">Stake amount (USDT)</label><input id="stake-amount" class="field" type="number" min="0" step="0.01" placeholder="Enter amount"><div class="risk-note">Staking is recorded in the internal USDT accounting ledger only. It does not transfer funds from the company treasury. Returns are not guaranteed.</div><div class="modal-actions"><button id="stake-cancel" class="outline-btn">Cancel</button><button id="stake-confirm" class="full-btn">Continue</button></div></div></div>
+
+  <div id="notification-panel" class="notification-panel"><div class="notification-head"><b>Notifications</b><button id="notification-close" class="outline-btn">Close</button></div><div id="notification-feed" class="feed-list"><div class="empty-state">Loading notifications…</div></div></div>
 
   <nav id="bottom-nav" class="bottom hidden">
     <button class="nav-item active" data-tab="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
@@ -407,6 +419,15 @@
       let selectedPlan = null;
       let currentPlans = planDefinitions.map((p,i)=>({...p, id:null, plan_code:`PLAN_0${i+1}`}));
       let currentStakingData = null;
+      let profitTargetMs=null;
+      let profitRefreshTriggered=false;
+      function setProfitTarget(iso){if(iso){const t=Date.parse(iso);if(Number.isFinite(t)){profitTargetMs=t;profitRefreshTriggered=false;}}updateProfitCountdown();}
+      function updateProfitCountdown(){const el=$("profit-countdown");if(!el)return;if(!profitTargetMs){el.textContent="--:--:--";return;}let diff=Math.max(0,profitTargetMs-Date.now());if(diff===0){el.textContent="Profit processing";if(!profitRefreshTriggered){profitRefreshTriggered=true;setTimeout(()=>refreshFinancialViews(),15000);}return;}const days=Math.floor(diff/86400000);diff%=86400000;const hours=Math.floor(diff/3600000);diff%=3600000;const mins=Math.floor(diff/60000);const secs=Math.floor((diff%60000)/1000);el.textContent=(days?days+"d ":"")+String(hours).padStart(2,"0")+":"+String(mins).padStart(2,"0")+":"+String(secs).padStart(2,"0");}
+      setInterval(updateProfitCountdown,1000);
+      function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+      function renderFeed(target,rows,notifications=false){if(!rows?.length){target.innerHTML='<div class="empty-state">No records yet.</div>';return;}target.innerHTML=rows.map(x=>{const title=escapeHtml(x.title||x.event_type||x.notification_type||"Activity");const desc=escapeHtml(x.description||x.body||"");const date=x.created_at?new Date(x.created_at).toLocaleString():"";const amount=x.amount==null?"":Number(x.amount).toFixed(2)+" USDT";return `<article class="feed-item ${notifications&&!x.read_at?'unread':''}"><div><div class="feed-title">${title}</div><div class="feed-desc">${desc}</div><div class="feed-meta">${date}</div>${notifications&&!x.read_at?`<button class="section-link" data-read-notification="${x.id}">Mark as read</button>`:""}</div>${amount?`<div class="feed-amount">${amount}</div>`:""}</article>`;}).join("");if(notifications)target.querySelectorAll("[data-read-notification]").forEach(b=>b.addEventListener("click",async()=>{try{await callApi("mark_notification_read",{notificationId:b.dataset.readNotification});await loadNotifications();}catch(e){tg.showAlert("Unable to update notification.");}}));}
+      async function loadHistory(){const target=$("history-feed");target.innerHTML='<div class="empty-state">Loading history…</div>';try{const r=await callApi("history");renderFeed(target,r.data||[]);}catch(e){target.innerHTML='<div class="empty-state">History is temporarily unavailable.</div>';}}
+      async function loadNotifications(){const target=$("notification-feed");target.innerHTML='<div class="empty-state">Loading notifications…</div>';try{const r=await callApi("notifications");renderFeed(target,r.data||[],true);const btn=$("notification-button");if(btn){btn.title=r.unread_count?`${r.unread_count} unread notifications`:"Notifications";btn.setAttribute("aria-label",btn.title);btn.dataset.unread=String(r.unread_count||0);btn.classList.toggle("notification-button-unread",Number(r.unread_count||0)>0);}}catch(e){target.innerHTML='<div class="empty-state">Notifications are temporarily unavailable.</div>';}}
       function renderPlans(){
         const palette=[["#168fc5","#e7f7ff","#d9eff8"],["#19a47b","#e8faf3","#d6f2e5"],["#8064d8","#f0ecff","#e4dcff"],["#e28b36","#fff3e6","#f7e3cc"],["#d35e87","#fff0f5","#f5dce6"],["#3984bf","#eaf4ff","#dceafa"]];
         $("staking-plans").innerHTML = currentPlans.map((p,i)=>`<article class="stake-plan"><div class="stake-plan-top"><div class="stake-plan-name">${p.name}</div><span class="plan-tag">${p.duration} DAYS</span></div><div class="plan-metrics"><div class="metric"><b>$${p.principal}</b><span>Principal · USDT</span></div><div class="metric"><b>$${Number(p.daily).toFixed(2)}</b><span>Calculated daily</span></div><div class="metric"><b>${p.duration}</b><span>Duration days</span></div></div><div class="small-muted">USDT accounting calculation only. Actual outcomes may differ; returns are not guaranteed.</div><button class="outline-btn" style="width:100%;margin-top:12px" data-plan-index="${i}" ${p.id?'':'disabled'}>Review & stake</button></article>`).join("");
@@ -424,6 +445,7 @@
         if(tab==="Plans")$("plans-view").scrollIntoView({behavior:"smooth",block:"start"});
         if(tab==="Referral")$("referral-view").scrollIntoView({behavior:"smooth",block:"start"});
         if(tab==="Profile")$("profile-view").scrollIntoView({behavior:"smooth",block:"start"});
+        if(tab==="History")$("history-view").scrollIntoView({behavior:"smooth",block:"start"});
       }
       async function callApi(action, extra={}){const response=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({action,initData,referralStartParam:new URLSearchParams(window.location.search).get("startapp")||"",...extra})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"REQUEST_FAILED");return data;}
       async function refreshFinancialViews(){
@@ -432,7 +454,7 @@
           currentPlans=(result.data.plans||[]).map(p=>({id:p.id,plan_code:p.plan_code,name:p.name,principal:Number(p.min_amount),daily:Number((Number(p.min_amount)*Number(p.daily_return_rate)).toFixed(8)),duration:Number(p.duration_days)}));
           renderPlans();
           const active=(result.data.stakes||[]).filter(x=>x.status==="active").length;
-          const profit=Number(result.data.calculated_profit_total||0);
+          const profit=Number(result.data.calculated_profit_total||0);setProfitTarget(result.data.next_profit_at);
           document.querySelector(".hero-balance").innerHTML=`$${Number(result.data.balances?.main||0).toFixed(2)} <span style="font-size:14px;font-weight:750">USDT</span>`;
           document.querySelector(".stats .stat:first-child .stat-value").textContent="$"+profit.toFixed(2);
           document.querySelector(".stats .stat:last-child .stat-value").textContent=String(active);
@@ -445,22 +467,26 @@
           $("ref-total").textContent=String(d.total_referrals||0);
           $("ref-earnings").textContent=Number(d.total_commission_calculated||0).toFixed(2);
           $("ref-stake-balance").textContent=Number(d.staking_allocation||0).toFixed(2)+" USDT";
+          if($("ref-stake-remaining"))$("ref-stake-remaining").textContent=Number(d.remaining_staking_requirement||0).toFixed(2)+" USDT";
           $("ref-free-balance").textContent=Number(d.available_allocation||0).toFixed(2)+" USDT";
+          if($("ref-locked-balance"))$("ref-locked-balance").textContent=Number(d.locked_available_allocation||0).toFixed(2)+" USDT";
           for(const level of d.levels||[]){$("l"+level.level+"-count").textContent=String(level.staked_members||0);}
         }catch(e){console.warn("Referral dashboard:",e.message);}
+        loadHistory();
       }
       renderPlans();
       document.querySelectorAll("[data-action]").forEach(button=>button.addEventListener("click",()=>{
         const action=button.dataset.action;
         if(action==="Referral")switchView("Referral");
-        else if(action==="History")tg.showAlert("Transaction history will appear after the secure ledger service is activated.");
+        else if(action==="History"){switchView("History");loadHistory();}
         else tg.showAlert(action+" is not available in this preview.");
       }));
       document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.tab)));
       $("stake-cancel").addEventListener("click",()=>$("stake-modal-backdrop").classList.remove("open"));
-      $("stake-confirm").addEventListener("click",async()=>{if(!selectedPlan?.id)return;const button=$("stake-confirm");button.disabled=true;button.textContent="Submitting…";try{const result=await callApi("create_stake",{planId:selectedPlan.id,sourceBucket:"main",idempotencyKey:crypto.randomUUID()});if(!result.success)throw new Error(result.error||"STAKE_FAILED");$("stake-modal-backdrop").classList.remove("open");tg.showAlert(`Stake recorded: ${Number(result.data.principal).toFixed(2)} USDT. Daily calculation: ${Number(result.data.daily_profit).toFixed(2)} USDT. No treasury transfer was made.`);await refreshFinancialViews();}catch(e){tg.showAlert(e.message==="INSUFFICIENT_USDT_BALANCE"?"Insufficient recorded USDT balance. Deposit integration will be added in the later phase.":"Unable to create stake: "+e.message);}finally{button.disabled=false;button.textContent="Continue";}});
+      $("stake-confirm").addEventListener("click",async()=>{if(!selectedPlan?.id)return;const button=$("stake-confirm");button.disabled=true;button.textContent="Submitting…";try{const result=await callApi("create_stake",{planId:selectedPlan.id,sourceBucket:$("stake-source").value,idempotencyKey:crypto.randomUUID()});if(!result.success)throw new Error(result.error||"STAKE_FAILED");$("stake-modal-backdrop").classList.remove("open");tg.showAlert(`Stake recorded: ${Number(result.data.principal).toFixed(2)} USDT. Daily calculation: ${Number(result.data.daily_profit).toFixed(2)} USDT. No treasury transfer was made.`);await refreshFinancialViews();}catch(e){tg.showAlert(e.message==="INSUFFICIENT_USDT_BALANCE"?"Insufficient recorded USDT balance. Deposit integration will be added in the later phase.":"Unable to create stake: "+e.message);}finally{button.disabled=false;button.textContent="Continue";}});
       $("copy-referral").addEventListener("click",async()=>{const value=$("referral-link").value;try{await navigator.clipboard.writeText(value);tg.showAlert("Referral link copied.");}catch(e){$("referral-link").select();tg.showAlert("Select and copy your referral link.");}});
-      $("notification-button").addEventListener("click",()=>tg.showAlert("You have no new notifications."));
+      $("notification-button").addEventListener("click",()=>{const panel=$("notification-panel");panel.classList.toggle("open");if(panel.classList.contains("open"))loadNotifications();});
+      $("notification-close").addEventListener("click",()=>$("notification-panel").classList.remove("open"));
       $("plans-info").addEventListener("click",()=>switchView("Plans"));
       function setReferralIdentity(profile){
         const botName="InvestoraMiniApp_Bot";
