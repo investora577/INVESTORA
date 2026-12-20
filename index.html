@@ -92,6 +92,36 @@
     .error{display:none;margin-top:12px;padding:11px;border-radius:12px;background:#fff0ef;color:#a6423d;font-size:11px;line-height:1.5;text-align:left}
     .loader{width:27px;height:27px;border:3px solid #dceff8;border-top-color:#1497cb;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 13px}
     @keyframes spin{to{transform:rotate(360deg)}}
+
+    .view{display:none}.view.active{display:block}#dashboard.subview-open> :not(.view){display:none}
+    .subnav{display:flex;gap:8px;margin:5px 0 16px}
+    .pill-tab{flex:1;border:1px solid #dceef7;border-radius:13px;padding:11px 7px;background:#ffffffd9;color:#64869b;font-size:11px;font-weight:800}
+    .pill-tab.active{background:#e5f6ff;border-color:#9bdcf4;color:#087fb5}
+    .plan-grid{display:grid;gap:11px}
+    .stake-plan{padding:16px;border:1px solid #e2f0f7;border-radius:19px;background:#ffffffed;box-shadow:var(--shadow)}
+    .stake-plan-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .stake-plan-name{font-size:14px;font-weight:900;color:var(--navy)}
+    .plan-tag{font-size:9px;font-weight:850;color:#138bbd;background:#e9f8ff;border-radius:20px;padding:6px 8px}
+    .plan-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:13px 0}
+    .metric{background:#f4faff;border-radius:12px;padding:10px 7px}
+    .metric b{display:block;color:#174e76;font-size:13px}.metric span{display:block;color:#86a0b1;font-size:9px;margin-top:4px}
+    .outline-btn{border:1px solid #bde6f6;background:#f2fbff;color:#0785bb;border-radius:12px;padding:10px 13px;font-size:11px;font-weight:850}
+    .full-btn{width:100%;border:0;background:linear-gradient(105deg,#159bd0,#087fbd);color:#fff;border-radius:13px;padding:12px;font-size:12px;font-weight:850}
+    .field{width:100%;border:1px solid #dcecf5;background:#fbfdff;border-radius:12px;padding:13px;color:var(--ink);font-size:13px;outline:none;margin:7px 0 12px}
+    .panel{background:#ffffffdf;border:1px solid #e5f0f7;border-radius:18px;padding:15px;margin:11px 0;box-shadow:var(--shadow)}
+    .panel-label{font-size:10px;color:#829bad;font-weight:750}.panel-value{font-size:23px;color:var(--navy);font-weight:900;margin-top:5px}
+    .level-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid #edf3f7}.level-row:last-child{border:0}
+    .level-title{font-size:12px;font-weight:850;color:var(--navy)}.level-sub{font-size:10px;color:#8aa1b1;margin-top:3px}
+    .level-rate{font-size:14px;font-weight:900;color:#108fc2}
+    .copy-row{display:flex;gap:8px}.copy-row input{min-width:0;flex:1;margin:0;font-size:10px}
+    .empty-state{text-align:center;padding:22px 14px;color:#8aa1b1;font-size:11px;line-height:1.6}
+    .risk-note{padding:12px;border-radius:14px;background:#fff9e9;border:1px solid #f4e8bd;color:#806b2d;font-size:10px;line-height:1.6;margin:13px 0}
+    .modal-backdrop{position:fixed;inset:0;z-index:20;background:#0d355c66;display:none;align-items:flex-end;justify-content:center;padding:14px}
+    .modal-backdrop.open{display:flex}.modal{width:min(100%,490px);background:#fff;border-radius:23px;padding:20px;box-shadow:0 20px 70px #103c7040}
+    .modal h3{margin:0 0 7px;color:var(--navy);font-size:17px}.modal p{font-size:11px;color:#8199aa;line-height:1.55}
+    .modal-actions{display:flex;gap:8px;margin-top:10px}.modal-actions button{flex:1}
+    .small-muted{font-size:10px;color:#8ba2b2;line-height:1.5}
+
     @media(max-width:360px){.page{padding-left:12px;padding-right:12px}.actions{gap:6px}.action span{font-size:9px}.hero-balance{font-size:30px}}
   </style>
 </head>
@@ -182,8 +212,37 @@
         <div id="profile-telegram-id" class="profile-meta">Telegram ID: —</div>
       </div>
     </section>
-    <div class="notice"><strong>Important Information</strong>This dashboard is an account interface preview. No deposits, withdrawals or investment returns are processed or promised by this page.</div>
+    <div class="notice"><strong>Important Information</strong>Investment activity involves risk, including possible loss of principal. Plan details are informational until approved and enabled by the platform.</div>
+
+    <section id="plans-view" class="view">
+      <div class="section-head"><div class="section-title">Staking Plans</div><span class="plan-tag">USDT</span></div>
+      <p class="small-muted">Choose a plan to review its terms. You may create multiple separate stakes in the same plan when staking is enabled.</p>
+      <div id="staking-plans" class="plan-grid"></div>
+      <div class="section-head"><div class="section-title">My Stakes</div></div>
+      <div class="panel"><div class="empty-state" id="my-stakes-empty">Your stake records will appear here after the secure staking service is activated.</div></div>
+      <div class="risk-note"><b>Risk disclosure:</b> Trading and investment outcomes can be positive or negative. Returns are not guaranteed; the value of your principal may decrease or be lost.</div>
+    </section>
+
+    <section id="referral-view" class="view">
+      <div class="section-head"><div class="section-title">Referral Program</div><span class="plan-tag">3 LEVELS</span></div>
+      <div class="panel"><div class="panel-label">YOUR REFERRAL LINK</div><div class="copy-row" style="margin-top:9px"><input id="referral-link" class="field" readonly value="Loading referral link…"><button id="copy-referral" class="outline-btn">Copy</button></div><div class="small-muted">Invite friends using your personal Telegram referral link.</div></div>
+      <div class="stats" style="margin-top:10px">
+        <div class="stat"><div class="stat-label">Total Referrals</div><div class="stat-value" id="ref-total">—</div><div class="stat-foot">All 3 levels</div></div>
+        <div class="stat"><div class="stat-label">Referral Earnings</div><div class="stat-value" id="ref-earnings">—</div><div class="stat-foot">USDT · Recorded only</div></div>
+      </div>
+      <div class="panel"><div class="section-title" style="font-size:13px;margin-bottom:4px">Commission Levels</div>
+        <div class="level-row"><div><div class="level-title">Level 1</div><div class="level-sub"><span id="l1-count">—</span> referrals · <span id="l1-active">—</span> active</div></div><div class="level-rate">8%</div></div>
+        <div class="level-row"><div><div class="level-title">Level 2</div><div class="level-sub"><span id="l2-count">—</span> referrals · <span id="l2-active">—</span> active</div></div><div class="level-rate">2%</div></div>
+        <div class="level-row"><div><div class="level-title">Level 3</div><div class="level-sub"><span id="l3-count">—</span> referrals · <span id="l3-active">—</span> active</div></div><div class="level-rate">1%</div></div>
+      </div>
+      <div class="panel"><div class="section-title" style="font-size:13px">Referral Balance Allocation</div><div class="level-row"><div><div class="level-title">Staking Allocation</div><div class="level-sub">50% · usable in main staking plans</div></div><b id="ref-stake-balance">— USDT</b></div><div class="level-row"><div><div class="level-title">Available Balance</div><div class="level-sub">50% · withdrawable when enabled</div></div><b id="ref-free-balance">— USDT</b></div></div>
+      <div class="risk-note">Commissions are calculated from the referred member’s approved stake principal, not from trading profit. Referral credits are not available until reviewed, funded and enabled by the platform. No earnings are guaranteed.</div>
+    </section>
+
+    <section id="profile-view" class="view"><div class="section-head"><div class="section-title">Account Profile</div></div><div class="profile-card"><img id="profile-avatar-view" class="avatar" alt="Profile photo"><div class="profile-details"><div id="profile-name-view" class="profile-name">INVESTORA Member</div><div id="profile-username-view" class="profile-meta">Telegram user</div><div id="profile-id-view" class="profile-meta">Telegram ID: —</div></div></div></section>
   </main>
+
+  <div id="stake-modal-backdrop" class="modal-backdrop"><div class="modal"><h3 id="stake-modal-title">Stake in plan</h3><p id="stake-modal-copy">Review the plan terms before continuing.</p><label class="small-muted" for="stake-amount">Stake amount (USDT)</label><input id="stake-amount" class="field" type="number" min="0" step="0.01" placeholder="Enter amount"><div class="risk-note">Staking requests are currently in preview mode. No funds will be deducted or locked.</div><div class="modal-actions"><button id="stake-cancel" class="outline-btn">Cancel</button><button id="stake-confirm" class="full-btn">Continue</button></div></div></div>
 
   <nav id="bottom-nav" class="bottom hidden">
     <button class="nav-item active" data-tab="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
@@ -284,19 +343,50 @@
         }
       });
 
-      document.querySelectorAll("[data-action]").forEach(button => button.addEventListener("click", () => {
-        const action = button.dataset.action;
-        tg.showAlert(action + " is not enabled yet. This feature will be available after the platform backend and compliance checks are completed.");
+      const planDefinitions = [
+        {name:"Starter Plan",principal:10,daily:2,duration:15},
+        {name:"Basic Plan",principal:21,daily:3.5,duration:25},
+        {name:"Growth Plan",principal:30,daily:7,duration:50},
+        {name:"Pro Plan",principal:50,daily:8,duration:73},
+        {name:"Advanced Plan",principal:100,daily:15,duration:120},
+        {name:"Premium Plan",principal:200,daily:33,duration:300}
+      ];
+      let selectedPlan = null;
+      function renderPlans(){
+        $("staking-plans").innerHTML = planDefinitions.map((p,i)=>`<article class="stake-plan"><div class="stake-plan-top"><div class="stake-plan-name">${p.name}</div><span class="plan-tag">${p.duration} DAYS</span></div><div class="plan-metrics"><div class="metric"><b>$${p.principal}</b><span>Principal</span></div><div class="metric"><b>$${p.daily}</b><span>Indicative daily</span></div><div class="metric"><b>${p.duration}</b><span>Duration days</span></div></div><div class="small-muted">Indicative figures only. Not guaranteed and subject to independent review and approval.</div><button class="outline-btn" style="width:100%;margin-top:12px" data-plan-index="${i}">View plan & stake</button></article>`).join("");
+        document.querySelectorAll("[data-plan-index]").forEach(b=>b.addEventListener("click",()=>openStake(Number(b.dataset.planIndex))));
+      }
+      function openStake(i){selectedPlan=planDefinitions[i];$("stake-modal-title").textContent=selectedPlan.name;$("stake-modal-copy").textContent=`Principal reference: $${selectedPlan.principal} USDT · Duration: ${selectedPlan.duration} days. The plan is not active yet.`;$("stake-amount").value=selectedPlan.principal;$("stake-modal-backdrop").classList.add("open");}
+      function switchView(tab){
+        $("dashboard").classList.toggle("subview-open",tab!=="Home");
+        document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));
+        document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+        if(tab==="Home"){window.scrollTo({top:0,behavior:"smooth"});return;}
+        const target=$(tab.toLowerCase()+"-view");if(target)target.classList.add("active");
+        if(tab==="Plans")$("plans-view").scrollIntoView({behavior:"smooth",block:"start"});
+        if(tab==="Referral")$("referral-view").scrollIntoView({behavior:"smooth",block:"start"});
+        if(tab==="Profile")$("profile-view").scrollIntoView({behavior:"smooth",block:"start"});
+      }
+      renderPlans();
+      document.querySelectorAll("[data-action]").forEach(button=>button.addEventListener("click",()=>{
+        const action=button.dataset.action;
+        if(action==="Referral")switchView("Referral");
+        else if(action==="History")tg.showAlert("Transaction history will appear after the secure ledger service is activated.");
+        else tg.showAlert(action+" is not available in this preview.");
       }));
-      document.querySelectorAll("[data-tab]").forEach(button => button.addEventListener("click", () => {
-        document.querySelectorAll("[data-tab]").forEach(x => x.classList.remove("active"));
-        button.classList.add("active");
-        const tab = button.dataset.tab;
-        if (tab !== "Home") tg.showAlert(tab + " section is under development.");
-        else window.scrollTo({top:0,behavior:"smooth"});
-      }));
-      $("notification-button").addEventListener("click", () => tg.showAlert("You have no new notifications."));
-      $("plans-info").addEventListener("click", () => tg.showAlert("Investment plan details will be published after verification."));
+      document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.tab)));
+      $("stake-cancel").addEventListener("click",()=>$("stake-modal-backdrop").classList.remove("open"));
+      $("stake-confirm").addEventListener("click",()=>tg.showAlert("Staking is not enabled yet. No funds were deducted. The secure staking API and admin approval controls must be activated first."));
+      $("copy-referral").addEventListener("click",async()=>{const value=$("referral-link").value;try{await navigator.clipboard.writeText(value);tg.showAlert("Referral link copied.");}catch(e){$("referral-link").select();tg.showAlert("Select and copy your referral link.");}});
+      $("notification-button").addEventListener("click",()=>tg.showAlert("You have no new notifications."));
+      $("plans-info").addEventListener("click",()=>switchView("Plans"));
+      function setReferralIdentity(profile){
+        const botName="InvestoraMiniApp_Bot";
+        const link=profile && profile.telegram_id ? `https://t.me/${botName}?start=ref_${profile.telegram_id}` : "Referral link unavailable";
+        $("referral-link").value=link;
+      }
+      const originalRenderProfile=renderProfile;
+      renderProfile=function(profile){originalRenderProfile(profile);$("profile-name-view").textContent=profile.full_name||"INVESTORA Member";$("profile-username-view").textContent=profile.username?"@"+profile.username:"Telegram user";$("profile-id-view").textContent="Telegram ID: "+profile.telegram_id;setImage($("profile-avatar-view"),profile.photo_url,profile.full_name);setReferralIdentity(profile);};
     })();
   </script>
 </body>
