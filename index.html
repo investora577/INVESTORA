@@ -89,21 +89,66 @@
       <div class="footer">© INVESTORA</div>
     </section>
   </main>
+
   <script>
     (() => {
       const tg = window.Telegram && window.Telegram.WebApp;
       const status = document.getElementById('status');
       const button = document.getElementById('loginButton');
-      if (tg) {
-        tg.ready();
-        tg.expand();
-        if (tg.initData) {
-          button.textContent = 'Telegram detected';
-          status.style.display = 'block';
-          status.textContent = 'Telegram is detected. Secure server-side verification is the next setup step; this page does not treat browser profile data as authenticated.';
-        }
+      const endpoint = 'https://tjynlalicrnapavoksnk.supabase.co/functions/v1/investora-telegram';
+      const publishableKey = 'sb_publishable_DL6FwqRtYRT7MBYH3EZC7g_krlYPWEW';
+
+      const showStatus = (message, isError = false) => {
+        status.style.display = 'block';
+        status.textContent = message;
+        status.style.background = isError ? '#fff1f0' : '#eef9ff';
+        status.style.color = isError ? '#a33b35' : '#326782';
+      };
+
+      if (!tg) {
+        showStatus('To sign in, open this Mini App from the official @InvestoraMiniApp_Bot in Telegram.');
+        return;
       }
+
+      tg.ready();
+      tg.expand();
+
+      if (!tg.initData) {
+        showStatus('Telegram did not provide secure login data. Please close this page and reopen it from the bot.', true);
+        return;
+      }
+
+      button.style.pointerEvents = 'none';
+      button.style.opacity = '.7';
+      button.textContent = 'Verifying Telegram account…';
+
+      fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': publishableKey
+        },
+        body: JSON.stringify({ action: 'auth', initData: tg.initData })
+      })
+      .then(async response => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'AUTHENTICATION_FAILED');
+        return data;
+      })
+      .then(data => {
+        const profile = data.profile;
+        button.textContent = 'Telegram account verified';
+        button.style.background = 'linear-gradient(105deg, #169f83, #0b8874)';
+        showStatus('Welcome, ' + profile.full_name + '! Your Telegram account is securely connected. Telegram ID: ' + profile.telegram_id);
+      })
+      .catch(error => {
+        button.textContent = 'Try again in Telegram';
+        button.style.pointerEvents = 'auto';
+        button.style.opacity = '1';
+        showStatus('Login could not be completed: ' + error.message + '. Please contact support if this continues.', true);
+      });
     })();
   </script>
+
 </body>
 </html>
