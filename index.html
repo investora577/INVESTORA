@@ -604,42 +604,47 @@
         <div class="support-compose"><textarea id="support-message-input" maxlength="4000" placeholder="Write your message…"></textarea><button id="support-send" class="support-send-btn" type="button">Send</button></div>
       </div>
     </section>
-    <section id="admin-view" class="view standalone-view">
-      <div class="standalone-head"><button class="back-circle" type="button" data-back-home aria-label="Back">‹</button><div><div class="section-kicker">SECURE ADMINISTRATION</div><div class="section-title">Admin Control Panel</div></div><span class="plan-tag admin-tag">ADMIN</span></div>
-      <div class="admin-welcome"><div><small>INVESTORA MANAGEMENT</small><b>Control Dashboard</b><span>Live overview from Supabase</span></div><div class="admin-shield">♜</div></div>
-      <div class="admin-stats-grid">
-        <div class="admin-stat"><small>Total users</small><b id="admin-total-users">—</b></div>
-        <div class="admin-stat"><small>Active stakes</small><b id="admin-active-stakes">—</b></div>
-        <div class="admin-stat"><small>Total staked</small><b id="admin-total-staked">—</b><small>USDT principal</small></div>
-        <div class="admin-stat"><small>Open support</small><b id="admin-open-support">—</b></div>
-        <div class="admin-stat"><small>Referral commissions</small><b id="admin-referral-total">—</b><small>USDT calculated</small></div>
-        <div class="admin-stat"><small>Calculated profit</small><b id="admin-profit-total">—</b><small>USDT internal ledger</small></div>
-      </div>
-      <div class="admin-module-heading"><div><small>CONTROL CENTER</small><b>Management Modules</b><span>Select a department to manage the platform.</span></div></div>
-      <div class="admin-module-grid" id="admin-module-grid">
-        <button class="admin-module active" type="button" data-admin-module="overview"><span class="admin-module-icon blue">▦</span><b>Dashboard</b><small>Platform overview</small></button>
-        <button class="admin-module" type="button" data-admin-module="users"><span class="admin-module-icon cyan">♙</span><b>User Management</b><small>Accounts and status</small></button>
-        <button class="admin-module" type="button" data-admin-module="transactions"><span class="admin-module-icon violet">⇄</span><b>Transactions</b><small>Financial activity</small></button>
-        <button class="admin-module" type="button" data-admin-module="balances"><span class="admin-module-icon green">◈</span><b>Balance Management</b><small>Wallet balances</small></button>
-        <button class="admin-module" type="button" data-admin-module="admins"><span class="admin-module-icon purple">♜</span><b>Admin Management</b><small>Roles and access</small></button>
-        <button class="admin-module" type="button" data-admin-module="support"><span class="admin-module-icon orange">✉</span><b>Support Management</b><small>Customer conversations</small></button>
-        <button class="admin-module" type="button" data-admin-module="referrals"><span class="admin-module-icon gold">♧</span><b>Referral Management</b><small>Commissions and network</small></button>
-        <button class="admin-module" type="button" data-admin-module="withdrawals"><span class="admin-module-icon rose">↗</span><b>Withdrawal Requests</b><small>Review payout requests</small></button>
-        <button class="admin-module" type="button" data-admin-module="features"><span class="admin-module-icon slate">⚙</span><b>Features Management</b><small>Platform configuration</small></button>
-      </div>
-      <div class="admin-module-workspace" id="admin-module-workspace">
-        <div class="admin-module-pane active" data-admin-pane="overview"><div class="admin-section-title">Dashboard Overview</div><div class="admin-panel-card admin-placeholder-card"><b>Platform Control Dashboard</b><span>Live summary and key platform indicators are displayed above. Select a management module to continue.</span></div></div>
-        <div class="admin-module-pane" data-admin-pane="users"><div class="admin-section-title">User Management</div><div class="admin-panel-card admin-placeholder-card"><span class="admin-coming">PHASED IMPLEMENTATION</span><b>User Management</b><span>Search users, inspect profiles, review account status, and manage user access. Internal tools will be implemented in the next phases.</span></div></div>
-        <div class="admin-module-pane" data-admin-pane="transactions"><div class="admin-section-title">Transactions</div><div class="admin-panel-card admin-placeholder-card"><span class="admin-coming">PHASED IMPLEMENTATION</span><b>Transaction Management</b><span>Review deposits, withdrawals, staking entries, profit credits, and transaction history. No transaction actions are enabled yet.</span></div></div>
-        <div class="admin-module-pane" data-admin-pane="balances"><div class="admin-section-title">Balance Management</div><div class="admin-panel-card admin-placeholder-card"><span class="admin-coming">PHASED IMPLEMENTATION</span><b>Wallet &amp; Balance Controls</b><span>Inspect user wallet balances and controlled balance adjustments with audit records. No balance changes can be made from this screen yet.</span></div></div>
-        <div class="admin-module-pane" data-admin-pane="admins"><div class="admin-section-title">Admin Management</div><div class="admin-panel-card"><div id="admin-members-list" class="admin-members-list"><div class="support-empty">Loading administrators…</div></div><div id="owner-admin-controls" class="owner-admin-controls hidden"><input id="new-admin-telegram-id" inputmode="numeric" placeholder="Telegram numeric ID"><select id="new-admin-role"><option value="admin">Admin</option><option value="support">Support</option></select><button id="add-admin-button" class="primary admin-action-btn" type="button">Add administrator</button></div></div><div class="admin-footnote">Only the Owner can add or remove administrators. Privileged actions are verified by Supabase.</div></div>
-        <div class="admin-module-pane" data-admin-pane="support"><div class="admin-section-title">Support Management</div><div class="admin-panel-card"><div class="small-muted">Manage customer conversations from the independent admin workspace.</div><div id="support-admin-panel" class="support-admin-panel"><div class="support-admin-title">ADMIN PANEL · SUPPORT Q&amp;A</div><div class="small-muted" style="margin-bottom:8px">Review user conversations and reply directly from this website.</div><div id="support-admin-list" class="support-chat-list"><div class="support-admin-empty">Loading support inbox…</div></div><div id="support-admin-chat" class="support-messages"><div class="support-empty">Select a user conversation to answer.</div></div><div class="support-compose"><textarea id="support-admin-reply" maxlength="4000" placeholder="Write an official support reply…"></textarea><button id="support-admin-send" class="support-send-btn" type="button">Reply</button></div><div style="display:flex;gap:7px;padding:0 10px 10px"><button id="support-admin-close" class="outline-btn" type="button">Close conversation</button><button id="support-admin-reopen" class="outline-btn" type="button">Reopen</button></div></div></div></div>
-        <div class="admin-module-pane" data-admin-pane="referrals"><div class="admin-section-title">Referral Management</div><div class="admin-panel-card admin-placeholder-card"><span class="admin-coming">PHASED IMPLEMENTATION</span><b>Referral Program Controls</b><span>Review referral trees, commission allocations, qualification progress, and referral activity. Detailed controls will be added in a later phase.</span></div></div>
-        <div class="admin-module-pane" data-admin-pane="withdrawals"><div class="admin-section-title">Withdrawal Requests</div><div class="admin-panel-card admin-placeholder-card"><span class="admin-coming">PHASED IMPLEMENTATION</span><b>Withdrawal Request Center</b><span>Review pending requests, verify payout details, approve or reject requests, and track processing status. No payout actions are enabled yet.</span></div></div>
-        <div class="admin-module-pane" data-admin-pane="features"><div class="admin-section-title">Features Management</div><div class="admin-panel-card admin-placeholder-card"><span class="admin-coming">PHASED IMPLEMENTATION</span><b>Platform Features &amp; Settings</b><span>Manage staking plans, referral settings, platform availability, announcements, and feature access. Configuration controls will be implemented step by step.</span></div></div>
-      </div>
-      <div class="admin-footnote">Management modules are being introduced in phases. Only the existing dashboard, support tools, and administrator access tools are currently connected.</div>
-</section>
+    <section id="admin-view" class="admin-app" aria-label="INVESTORA Admin Control Center">
+      <header class="admin-app-header">
+        <button id="admin-exit" class="admin-back" type="button" aria-label="Return to previous app page">‹</button>
+        <div class="admin-brand"><span class="admin-brand-mark">♜</span><span><b>INVESTORA</b><small>SECURE ADMINISTRATION</small></span></div>
+        <span class="admin-role-chip" id="admin-role-chip">ADMIN</span>
+      </header>
+      <main class="admin-app-main">
+        <section class="admin-page active" data-admin-page="overview">
+          <div class="admin-page-heading"><div><small>CONTROL CENTER</small><h1>Admin Dashboard</h1><p>Platform overview and management workspace.</p></div><span class="admin-heading-mark">▦</span></div>
+          <div class="admin-welcome"><div><small>INVESTORA MANAGEMENT</small><b>Control Dashboard</b><span>Live overview from Supabase</span></div><div class="admin-shield">♜</div></div>
+          <div class="admin-stats-grid">
+            <div class="admin-stat"><small>Total users</small><b id="admin-total-users">—</b></div>
+            <div class="admin-stat"><small>Active stakes</small><b id="admin-active-stakes">—</b></div>
+            <div class="admin-stat"><small>Total staked</small><b id="admin-total-staked">—</b><small>USDT principal</small></div>
+            <div class="admin-stat"><small>Open support conversations</small><b id="admin-open-support">—</b></div>
+            <div class="admin-stat"><small>Referral commissions</small><b id="admin-referral-total">—</b><small>USDT calculated</small></div>
+            <div class="admin-stat"><small>Calculated profit</small><b id="admin-profit-total">—</b><small>USDT internal ledger</small></div>
+          </div>
+          <div class="admin-module-heading"><div><small>MANAGEMENT</small><b>Platform departments</b><span>Choose a module to open its dedicated workspace.</span></div></div>
+          <div class="admin-module-grid">
+            <button class="admin-module" type="button" data-admin-module="users"><span class="admin-module-icon cyan">♙</span><b>User Management</b><small>Accounts and activity</small><span class="admin-module-arrow">›</span></button>
+            <button class="admin-module" type="button" data-admin-module="transactions"><span class="admin-module-icon violet">⇄</span><b>Transaction Management</b><small>Financial records</small><span class="admin-module-arrow">›</span></button>
+            <button class="admin-module" type="button" data-admin-module="balances"><span class="admin-module-icon green">◈</span><b>Balance Management</b><small>Wallet balances and audit</small><span class="admin-module-arrow">›</span></button>
+            <button class="admin-module" type="button" data-admin-module="admins"><span class="admin-module-icon purple">♜</span><b>Admin Management</b><small>Roles and access</small><span class="admin-module-arrow">›</span></button>
+            <button class="admin-module" type="button" data-admin-module="support"><span class="admin-module-icon orange">✉</span><b>Support Management</b><small>Customer conversations</small><span class="admin-module-arrow">›</span></button>
+            <button class="admin-module" type="button" data-admin-module="referrals"><span class="admin-module-icon gold">♧</span><b>Referral Management</b><small>Network and commissions</small><span class="admin-module-arrow">›</span></button>
+            <button class="admin-module" type="button" data-admin-module="withdrawals"><span class="admin-module-icon rose">↗</span><b>Withdrawal Requests</b><small>Review payout requests</small><span class="admin-module-arrow">›</span></button>
+            <button class="admin-module" type="button" data-admin-module="features"><span class="admin-module-icon slate">⚙</span><b>Features Management</b><small>Platform configuration</small><span class="admin-module-arrow">›</span></button>
+          </div>
+        </section>
+        <section class="admin-page" data-admin-page="users"><div class="admin-inner-head"><button class="admin-home-link" type="button" data-admin-home>‹ Dashboard</button><span class="admin-page-icon cyan">♙</span></div><h1>User Management</h1><p class="admin-page-description">Search user accounts, inspect profiles, account status, activity and restrictions.</p><div class="admin-panel-card admin-placeholder-card"><span class="admin-coming">NEXT IMPLEMENTATION PHASE</span><b>User account workspace</b><span>User search, user records, profile details, activity review and account restriction tools are not connected to a verified backend action in this version.</span></div></section>
+        <section class="admin-page" data-admin-page="transactions"><div class="admin-inner-head"><button class="admin-home-link" type="button" data-admin-home>‹ Dashboard</button><span class="admin-page-icon violet">⇄</span></div><h1>Transaction Management</h1><p class="admin-page-description">Financial transaction records across deposits, withdrawals, staking and profit.</p><div class="admin-panel-card admin-placeholder-card"><span class="admin-coming">NEXT IMPLEMENTATION PHASE</span><b>Financial records workspace</b><span>Transaction history, filters, statuses and record details require a verified transaction-list backend action. No sample records or financial actions are shown.</span></div></section>
+        <section class="admin-page" data-admin-page="balances"><div class="admin-inner-head"><button class="admin-home-link" type="button" data-admin-home>‹ Dashboard</button><span class="admin-page-icon green">◈</span></div><h1>Balance Management</h1><p class="admin-page-description">Wallet balances, referral allocations, balance history and audit controls.</p><div class="admin-panel-card admin-placeholder-card"><span class="admin-coming">NEXT IMPLEMENTATION PHASE</span><b>Wallet and audit workspace</b><span>Live balance lookup, balance history, controlled adjustments and audit records are not connected to verified backend actions. No balance changes are enabled.</span></div></section>
+        <section class="admin-page" data-admin-page="admins"><div class="admin-inner-head"><button class="admin-home-link" type="button" data-admin-home>‹ Dashboard</button><span class="admin-page-icon purple">♜</span></div><h1>Admin Management</h1><p class="admin-page-description">Review administrator roles and manage authorized access.</p><div class="admin-panel-card"><div id="admin-members-list" class="admin-members-list"><div class="support-empty">Loading administrators…</div></div><div id="owner-admin-controls" class="owner-admin-controls hidden"><input id="new-admin-telegram-id" inputmode="numeric" placeholder="Telegram numeric ID"><select id="new-admin-role"><option value="admin">Admin</option><option value="support">Support</option></select><button id="add-admin-button" class="primary admin-action-btn" type="button">Add administrator</button></div></div><div class="admin-footnote">Only the Owner can add or remove administrators. Privileged actions remain verified by Supabase.</div></section>
+        <section class="admin-page" data-admin-page="support"><div class="admin-inner-head"><button class="admin-home-link" type="button" data-admin-home>‹ Dashboard</button><span class="admin-page-icon orange">✉</span></div><h1>Support Management</h1><p class="admin-page-description">Review customer conversations and reply through the existing support service.</p><div class="admin-panel-card"><div id="support-admin-panel" class="support-admin-panel visible"><div class="support-admin-title">ADMIN PANEL · SUPPORT Q&amp;A</div><div class="small-muted" style="margin-bottom:8px">Select a conversation to review messages and respond.</div><div id="support-admin-list" class="support-chat-list"><div class="support-admin-empty">Loading support inbox…</div></div><div id="support-admin-chat" class="support-messages"><div class="support-empty">Select a user conversation to answer.</div></div><div class="support-compose"><textarea id="support-admin-reply" maxlength="4000" placeholder="Write an official support reply…"></textarea><button id="support-admin-send" class="support-send-btn" type="button">Reply</button></div><div class="admin-support-actions"><button id="support-admin-close" class="outline-btn" type="button">Close conversation</button><button id="support-admin-reopen" class="outline-btn" type="button">Reopen</button></div></div></div></section>
+        <section class="admin-page" data-admin-page="referrals"><div class="admin-inner-head"><button class="admin-home-link" type="button" data-admin-home>‹ Dashboard</button><span class="admin-page-icon gold">♧</span></div><h1>Referral Management</h1><p class="admin-page-description">Referral network, Level 1–3 commissions, allocations and qualification progress.</p><div class="admin-panel-card admin-placeholder-card"><span class="admin-coming">NEXT IMPLEMENTATION PHASE</span><b>Referral operations workspace</b><span>Referral network inspection, commission history, staking allocations, locked/unlocked commission records and qualification progress need dedicated verified admin data actions.</span></div></section>
+        <section class="admin-page" data-admin-page="withdrawals"><div class="admin-inner-head"><button class="admin-home-link" type="button" data-admin-home>‹ Dashboard</button><span class="admin-page-icon rose">↗</span></div><h1>Withdrawal Requests</h1><p class="admin-page-description">Review pending, approved and rejected payout requests and payment details.</p><div class="admin-panel-card admin-placeholder-card"><span class="admin-coming">NEXT IMPLEMENTATION PHASE</span><b>Withdrawal review workspace</b><span>Withdrawal request listing, payout information and processing controls are not connected to verified admin actions here. No payout operation is enabled.</span></div></section>
+        <section class="admin-page" data-admin-page="features"><div class="admin-inner-head"><button class="admin-home-link" type="button" data-admin-home>‹ Dashboard</button><span class="admin-page-icon slate">⚙</span></div><h1>Features Management</h1><p class="admin-page-description">Staking plans, referral settings, platform availability and announcements.</p><div class="admin-panel-card admin-placeholder-card"><span class="admin-coming">NEXT IMPLEMENTATION PHASE</span><b>Platform configuration workspace</b><span>Feature activation, staking configuration, referral settings, platform availability and announcement controls are not connected to verified backend actions.</span></div></section>
+      </main>
+      <footer class="admin-app-footer"><span>INVESTORA</span><span>SECURE MANAGEMENT ENVIRONMENT</span></footer>
+    </section>
 
   </main>
 
@@ -662,6 +667,8 @@
       const FUNCTION_URL = SUPABASE_URL + "/functions/v1/investora-telegram";
       const tg = window.Telegram && window.Telegram.WebApp;
       const $ = (id) => document.getElementById(id);
+      const adminRoot=$("admin-view");
+      if(adminRoot && adminRoot.parentElement!==document.body)document.body.appendChild(adminRoot);
       const floatingSupport=$("floating-support");
       if(floatingSupport){let drag=null,moved=false;const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
         const startDrag=e=>{if(e.button!==undefined&&e.button!==0)return;const r=floatingSupport.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,left:r.left,top:r.top};moved=false;floatingSupport.classList.add("dragging");floatingSupport.setPointerCapture?.(e.pointerId);};
@@ -722,6 +729,7 @@
           if (!data.authenticated || !data.profile) throw new Error("ACCOUNT_VERIFICATION_FAILED");
           currentIsAdmin = data.is_admin === true;
           currentAdminRole = data.admin_role || null;
+          if($("admin-role-chip"))$("admin-role-chip").textContent=(currentAdminRole||"ADMIN").toUpperCase();
           if(currentIsAdmin) { $("profile-open-admin")?.classList.remove("hidden"); $("profile-open-admin")?.classList.add("visible"); }
           else { $("profile-open-admin")?.classList.add("hidden"); $("profile-open-admin")?.classList.remove("visible"); }
           renderProfile(data.profile);
@@ -815,20 +823,54 @@
       function openStake(i){selectedPlan=currentPlans[i];if(!selectedPlan || !selectedPlan.id){tg.showAlert("The staking plan is not available from the server.");return;}$("stake-modal-title").textContent=selectedPlan.name;$("stake-modal-copy").textContent=`Stake: ${selectedPlan.principal} USDT · Calculated daily: ${Number(selectedPlan.daily).toFixed(2)} USDT · Duration: ${selectedPlan.duration} days. This is an accounting calculation, not a guaranteed payment.`;$("stake-amount").value=selectedPlan.principal;$("stake-amount").readOnly=true;$("stake-modal-backdrop").classList.add("open");}
       async function stakeReferralPlan(planId,button){const plan=currentPlans.find(p=>p.id===planId);if(!plan)return;button.disabled=true;const old=button.textContent;button.textContent="Processing…";try{const result=await callApi("create_stake",{planId:plan.id,sourceBucket:"referral_stake",idempotencyKey:"ref-stake:"+crypto.randomUUID()});if(result.success){tg.showAlert("Referral balance successfully staked.");await refreshFinancialViews();}else throw new Error(result.error||"STAKE_FAILED");}catch(e){tg.showAlert(e.message==="INSUFFICIENT_USDT_BALANCE"?"Your referral staking balance is not enough for this plan.":"Unable to stake referral balance: "+e.message);}finally{button.disabled=false;button.textContent=old;}}
       function renderReferralStakeActions(balance){const target=$("ref-stake-actions");if(!target)return;const affordable=currentPlans.filter(p=>p.id&&Number(balance)>=Number(p.principal));if(!affordable.length){target.innerHTML='<div class="small-muted" style="grid-column:1/-1">Your referral staking balance has not yet reached the minimum amount of an active plan. Keep accumulating it to unlock a plan.</div>';return;}target.innerHTML=affordable.map(p=>`<button type="button" data-ref-stake-plan="${p.id}">Stake ${Number(p.principal).toFixed(2)} USDT · ${p.duration}d</button>`).join("");target.querySelectorAll("[data-ref-stake-plan]").forEach(b=>b.addEventListener("click",()=>stakeReferralPlan(b.dataset.refStakePlan,b)));}
+      let lastNormalTab = "Profile";
+      window.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("admin-view")?.classList.contains("open"))exitAdminPanel();});
+      let adminPreviousTab = "Profile";
+      function showAdminPage(key){
+        if(!currentIsAdmin){tg.showAlert("Administrator access required.");return;}
+        const target=document.querySelector(`#admin-view [data-admin-page="${key}"]`);
+        if(!target)return;
+        document.querySelectorAll("#admin-view [data-admin-page]").forEach(p=>p.classList.toggle("active",p===target));
+        const scroller=$("admin-view");if(scroller)scroller.scrollTo({top:0,behavior:"auto"});
+        window.scrollTo(0,0);
+        if(key==="support")loadSupportAdmin();
+        if(key==="admins")loadAdminMembers();
+      }
+      function enterAdminPanel(){
+        if(!currentIsAdmin){tg.showAlert("Administrator access required.");return;}
+        adminPreviousTab=lastNormalTab||"Profile";
+        $("dashboard").classList.add("hidden");$("bottom-nav").classList.add("hidden");
+        $("floating-support")?.classList.add("is-hidden");
+        document.body.classList.add("admin-mode");
+        $("admin-view").classList.add("open");
+        showAdminPage("overview");
+        loadAdminOverview();loadSupportAdmin();loadAdminMembers();
+        if(tg?.BackButton){tg.BackButton.show();tg.BackButton.onClick(exitAdminPanel);}
+      }
+      function exitAdminPanel(){
+        $("admin-view").classList.remove("open");document.body.classList.remove("admin-mode");
+        $("dashboard").classList.remove("hidden");$("bottom-nav").classList.remove("hidden");
+        $("floating-support")?.classList.remove("is-hidden");
+        if(tg?.BackButton){tg.BackButton.hide();tg.BackButton.offClick?.(exitAdminPanel);}
+        const restore=adminPreviousTab||"Profile";switchView(restore);
+      }
       function switchView(tab){
-        if(tab==="Admin"&&!currentIsAdmin){tg.showAlert("Administrator access required.");return;}
+        if(tab==="Admin"){enterAdminPanel();return;}
+        if(!["Home","Plans","Referral","History","Profile","Support"].includes(tab))return;
+        lastNormalTab=tab;
         const floatingSupportButton=$("floating-support");
         if(floatingSupportButton) floatingSupportButton.classList.toggle("is-hidden",tab==="Support");
-        const standalone=["Support","Admin"].includes(tab);
+        const standalone=tab==="Support";
         $("dashboard").classList.toggle("subview-open",tab!=="Home");
         $("bottom-nav").classList.toggle("hidden",standalone);
         document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));
-        document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
-        if(tab==="Home"){window.scrollTo({top:0,behavior:"smooth"});return;}
+        document.querySelectorAll("#dashboard .view").forEach(x=>x.classList.remove("active"));
+        if(tab==="Home"){window.scrollTo({top:0,behavior:"auto"});return;}
         const target=$(tab.toLowerCase()+"-view");if(target)target.classList.add("active");
-        if(standalone){window.scrollTo({top:0,behavior:"smooth"});if(tab==="Support")loadSupport();if(tab==="Admin"){loadAdminOverview();loadSupportAdmin();loadAdminMembers();}}
-        else if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+        if(standalone){window.scrollTo({top:0,behavior:"auto"});loadSupport();}
+        else if(target){window.scrollTo({top:0,behavior:"auto"});}
       }
+      document.addEventListener("click",function(e){const btn=e.target.closest("[data-admin-module]");if(!btn)return;const key=btn.getAttribute("data-admin-module");showAdminPage(key);});
       async function callApi(action, extra={}){const response=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({action,initData,referralStartParam:new URLSearchParams(window.location.search).get("startapp")||"",...extra})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"REQUEST_FAILED");return data;}
       async function refreshFinancialViews(){
         try{
@@ -893,11 +935,13 @@
       $("floating-support").setAttribute("aria-label","Open Support Center");
       $("profile-open-support").addEventListener("click",()=>switchView("Support"));
       $("profile-open-admin").addEventListener("click",()=>switchView("Admin"));
+      $("admin-exit").addEventListener("click",exitAdminPanel);
+      document.querySelectorAll("[data-admin-home]").forEach(b=>b.addEventListener("click",()=>showAdminPage("overview")));
       document.querySelectorAll("[data-back-home]").forEach(b=>b.addEventListener("click",()=>switchView("Home")));
       $("add-admin-button").addEventListener("click",async()=>{const targetTelegramId=$("new-admin-telegram-id").value.trim(),role=$("new-admin-role").value;if(!targetTelegramId){tg.showAlert("Enter the Telegram numeric ID.");return;}try{await callApi("support_admin_add",{targetTelegramId,role});$("new-admin-telegram-id").value="";await loadAdminMembers();tg.showAlert("Administrator added.");}catch(e){tg.showAlert("Unable to add administrator: "+e.message);}});
       $("profile-copy-referral").addEventListener("click",async()=>{const value=$("profile-referral-link").value;try{await navigator.clipboard.writeText(value);tg.showAlert("Referral link copied.");}catch(e){$("profile-referral-link").select();tg.showAlert("Select and copy your referral link.");}});
     })();
-  document.addEventListener("click",function(e){const btn=e.target.closest("[data-admin-module]");if(!btn)return;const key=btn.getAttribute("data-admin-module");document.querySelectorAll("#admin-view [data-admin-module]").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll("#admin-view [data-admin-pane]").forEach(x=>x.classList.toggle("active",x.getAttribute("data-admin-pane")===key));if(key==="support"&&typeof loadSupportAdmin==="function")loadSupportAdmin();if(key==="admins"&&typeof loadAdminMembers==="function")loadAdminMembers();});
+
 </script>
 </body>
 </html>
