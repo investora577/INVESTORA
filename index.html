@@ -271,6 +271,9 @@
     .profile-page-heading .section-title{color:#173b60!important;font-size:23px;font-weight:900;letter-spacing:-.5px}
     .profile-page-heading p{margin:4px 0 0;color:#7c90a5;font-size:11px}
     .profile-heading-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:#e5f0fb;color:#28649b;font-size:25px}
+    .profile-redesign .profile-heading-icon svg{width:23px;height:23px;display:block}
+    .profile-redesign .profile-detail-icon svg,.profile-redesign .profile-service-icon svg{width:19px;height:19px;display:block}
+    .profile-redesign .profile-service-icon circle,.profile-redesign .profile-service-icon path{vector-effect:non-scaling-stroke}
     .profile-redesign .profile-card{background:#fff;border:1px solid #e4edf5;border-radius:19px;box-shadow:0 5px 18px #173d5709}
     .profile-identity-card{padding:16px!important;background:linear-gradient(135deg,#fff 0%,#edf5fd 100%)!important;border-color:#dce9f5!important}
     .profile-identity-inner{display:flex;align-items:center;gap:13px}
@@ -517,8 +520,8 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
 
     <div class="section-head"><div class="section-title">Quick Actions</div></div>
     <section class="actions">
-      <button class="action" data-action="Deposit"><div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></div><span>Deposit</span></button>
-      <button class="action" data-action="Withdraw"><div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v12m-5-5 5 5 5-5"/><path d="M4 8V4h16v4"/></svg></div><span>Withdraw</span></button>
+      <button class="action" data-action="Deposit"><div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v12m-5-5 5 5 5-5"/><path d="M4 8V4h16v4"/></svg></div><span>Deposit</span></button>
+      <button class="action" data-action="Withdraw"><div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></div><span>Withdraw</span></button>
       <button class="action" data-action="History"><div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5m4-1v5l4 2"/></svg></div><span>History</span></button>
       <button class="action" data-action="Referral"><div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1m2-9a3 3 0 1 0 0-6m1 9a5 5 0 0 1 3 5"/></svg></div><span>Referral</span></button>
     </section>
@@ -580,7 +583,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
     <section id="history-view" class="view"><div class="section-head"><div><div class="section-kicker">Account records</div><div class="section-title">Financial History</div></div><span class="plan-tag">USDT</span></div><div class="panel"><div class="small-muted" style="margin-bottom:10px">Your staking, daily profit, referral and account activity records.</div><div class="feed-filters"><select id="history-filter" aria-label="Filter history"><option value="all">All activity</option><option value="deposit">Deposit</option><option value="withdraw">Withdraw</option><option value="stake">Stake</option><option value="referral">Referral</option><option value="other">Other</option></select></div><div id="history-feed" class="feed-list"><div class="empty-state">Loading history…</div></div></div></section>
 
     <section id="profile-view" class="view profile-page profile-redesign">
-      <div class="profile-page-heading"><div><div class="section-kicker">ACCOUNT CENTER</div><div class="section-title">My Profile</div><p>Manage your INVESTORA account</p></div><span class="profile-heading-icon" aria-hidden="true">♙</span></div>
+      <div class="profile-page-heading"><div><div class="section-kicker">ACCOUNT CENTER</div><div class="section-title">My Profile</div><p>Manage your INVESTORA account</p></div><span class="profile-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.5 3.1-5.3 7-5.3s6.3 1.8 7 5.3"/></svg></span></div>
       <div class="profile-card profile-identity-card">
         <div class="profile-identity-inner">
           <div class="profile-avatar-wrap"><img id="profile-avatar-view" class="profile-large-avatar" alt="Profile photo"></div>
@@ -591,12 +594,12 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
 
       <div class="profile-section-heading">Account Information <span class="profile-section-rule"></span></div>
       <div class="profile-card profile-account-card">
-        <div class="profile-detail-row"><span class="profile-detail-icon" aria-hidden="true">♟</span><span class="profile-detail-label">Full Name</span><b id="profile-fullname-detail">Telegram Name</b></div>
-        <div class="profile-detail-row"><span class="profile-detail-icon" aria-hidden="true">@</span><span class="profile-detail-label">Username</span><b id="profile-username-detail">@username</b></div>
-        <div class="profile-detail-row"><span class="profile-detail-icon" aria-hidden="true">▣</span><span class="profile-detail-label">Platform</span><b>Telegram Mini App</b></div>
+        <div class="profile-detail-row"><span class="profile-detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.7-3.4 3-5.1 7-5.1s6.3 1.7 7 5.1"/></svg></span><span class="profile-detail-label">Full Name</span><b id="profile-fullname-detail">Telegram Name</b></div>
+        <div class="profile-detail-row"><span class="profile-detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 15.5c-2.5 1.6-6.5.7-6.5-3.2 0-3.5 4.8-4.7 6.5-1.8v3.2c0 1.2.9 1.8 2 1.8"/><path d="M15.5 9.5v4.3"/></svg></span><span class="profile-detail-label">Username</span><b id="profile-username-detail">@username</b></div>
+        <div class="profile-detail-row"><span class="profile-detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="profile-detail-label">Platform</span><b>Telegram Mini App</b></div>
       </div>
 
-      <div class="profile-section-heading">Referral Program <span class="profile-gold-icon" aria-hidden="true">♧</span></div>
+      <div class="profile-section-heading">Referral Program <span class="profile-gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c.4-3.5 2.4-5.2 6-5.2s5.6 1.7 6 5.2M15 15c3.2-.7 5.4 1 6 4"/></svg></span></div>
       <div class="profile-card profile-referral-card">
         <p>Invite friends and grow your referral network.</p>
         <label for="profile-referral-link">YOUR PERSONAL REFERRAL LINK</label>
@@ -605,16 +608,16 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
 
       <div class="profile-section-heading">Account Services <span class="profile-section-rule"></span></div>
       <div class="profile-card profile-services-card">
-        <button id="profile-open-support" class="profile-service-row" type="button"><span class="profile-service-icon service-blue" aria-hidden="true">✉</span><span class="profile-service-copy"><b>Customer Support</b><small>Contact our support team</small></span><span class="profile-service-arrow">›</span></button>
-        <button id="profile-open-admin" class="profile-service-row admin-entry hidden" type="button"><span class="profile-service-icon service-purple" aria-hidden="true">♙</span><span class="profile-service-copy"><b>Admin Control Panel</b><small>Authorized administrators only</small></span><span class="profile-service-arrow">›</span></button>
-        <a class="profile-service-row" href="https://t.me/InvestoraTG" target="_blank" rel="noopener"><span class="profile-service-icon service-green" aria-hidden="true">➤</span><span class="profile-service-copy"><b>Official Telegram Channel</b><small>News and platform announcements</small></span><span class="profile-service-arrow">↗</span></a>
+        <button id="profile-open-support" class="profile-service-row" type="button"><span class="profile-service-icon service-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v11H4z"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></span><span class="profile-service-copy"><b>Customer Support</b><small>Contact our support team</small></span><span class="profile-service-arrow">›</span></button>
+        <button id="profile-open-admin" class="profile-service-row admin-entry hidden" type="button" hidden aria-hidden="true"><span class="profile-service-icon service-purple" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 4.5-2.8 7.7-7 10-4.2-2.3-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="profile-service-copy"><b>Admin Control Panel</b><small>Authorized administrators only</small></span><span class="profile-service-arrow">›</span></button>
+        <a class="profile-service-row" href="https://t.me/InvestoraTG" target="_blank" rel="noopener"><span class="profile-service-icon service-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5"/><path d="m21 3-6.5 18-4-7.5L3 9.5z"/></svg></span><span class="profile-service-copy"><b>Official Telegram Channel</b><small>News and platform announcements</small></span><span class="profile-service-arrow">↗</span></a>
       </div>
 
       <div class="profile-section-heading">Platform Information <span class="profile-section-rule"></span></div>
       <div class="profile-card profile-services-card profile-info-services">
-        <div class="profile-service-row"><span class="profile-service-icon service-blue" aria-hidden="true">ⓘ</span><span class="profile-service-copy"><b>About INVESTORA</b><small>Your account identity is provided securely through Telegram Mini App authentication.</small></span></div>
-        <div class="profile-service-row"><span class="profile-service-icon service-green" aria-hidden="true">◷</span><span class="profile-service-copy"><b>Daily Profit Schedule</b><small>Daily staking profit calculation is scheduled for 4:00 PM Afghanistan time.</small></span></div>
-        <div class="profile-service-row"><span class="profile-service-icon service-gold" aria-hidden="true">♧</span><span class="profile-service-copy"><b>Referral Program</b><small>Level 1 — 8%, Level 2 — 2%, Level 3 — 1%. Half is allocated to referral staking; the remaining half is subject to the required staking condition.</small></span></div>
+        <div class="profile-service-row"><span class="profile-service-icon service-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span><span class="profile-service-copy"><b>About INVESTORA</b><small>Your account identity is provided securely through Telegram Mini App authentication.</small></span></div>
+        <div class="profile-service-row"><span class="profile-service-icon service-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="profile-service-copy"><b>Daily Profit Schedule</b><small>Daily staking profit calculation is scheduled for 4:00 PM Afghanistan time.</small></span></div>
+        <div class="profile-service-row"><span class="profile-service-icon service-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c.4-3.5 2.4-5.2 6-5.2s5.6 1.7 6 5.2M15 15c3.2-.7 5.4 1 6 4"/></svg></span><span class="profile-service-copy"><b>Referral Program</b><small>Level 1 — 8%, Level 2 — 2%, Level 3 — 1%. Half is allocated to referral staking; the remaining half is subject to the required staking condition.</small></span></div>
       </div>
 
       <div class="profile-section-heading">Frequently Asked Questions <span class="profile-section-rule"></span></div>
@@ -796,8 +799,13 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
           const hdWalletModule = $("hd-wallet-module");
           if (hdWalletModule) hdWalletModule.hidden = currentAdminRole !== "owner";
           if($("admin-role-chip"))$("admin-role-chip").textContent=(currentAdminRole||"ADMIN").toUpperCase();
-          if(currentIsAdmin) { $("profile-open-admin")?.classList.remove("hidden"); $("profile-open-admin")?.classList.add("visible"); }
-          else { $("profile-open-admin")?.classList.add("hidden"); $("profile-open-admin")?.classList.remove("visible"); }
+          const adminEntry = $("profile-open-admin");
+          if (adminEntry) {
+            adminEntry.hidden = !currentIsAdmin;
+            adminEntry.setAttribute("aria-hidden", currentIsAdmin ? "false" : "true");
+            adminEntry.classList.toggle("hidden", !currentIsAdmin);
+            adminEntry.classList.toggle("visible", currentIsAdmin);
+          }
           renderProfile(data.profile);
           renderDepositWallet(data.deposit_address);
           show("dashboard");
