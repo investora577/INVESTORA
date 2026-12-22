@@ -249,7 +249,8 @@
     .floating-support img{width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none}
     .floating-support:after{content:'CHAT';position:absolute;right:-4px;bottom:-5px;background:#103c70;color:#fff;border:2px solid #fff;border-radius:12px;padding:3px 7px;font-size:8px;font-weight:900;letter-spacing:.5px;pointer-events:none}
     .floating-support.is-hidden{display:none!important}.floating-support.dragging{cursor:grabbing;box-shadow:0 12px 32px #0c568466;transform:scale(1.04)}
-    body.blocked-user #bottom-nav,body.blocked-user #floating-support{display:none!important}
+    body.blocked-user #bottom-nav{display:none!important}body.blocked-user #floating-support{display:grid!important}body.blocked-user #support-view [data-back-home]{display:none!important}body.blocked-user .blocked-account-notice{display:block!important}body.blocked-user #dashboard .view:not(#support-view){display:none!important}
+    body.blocked-user .floating-support.is-hidden{display:grid!important}body.blocked-user .blocked-account-notice{color:#a31313!important;background:#fff0f0!important;border:1px solid #d94b4b!important;font-weight:900!important}
     body.blocked-user #dashboard .view:not(#support-view){display:none!important}
     body.blocked-user #support-view{display:block!important}
     @media(max-width:380px){.floating-support{width:66px;height:66px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom))}}
@@ -272,6 +273,7 @@
     #support-view .support-chat-box{margin:0;min-height:58vh}#support-view .support-chat-list{max-height:130px}#support-view .support-messages{min-height:42vh;max-height:55vh}
     .admin-tag{background:#fff8df!important;color:#9a7710!important}.admin-welcome{display:flex;justify-content:space-between;align-items:center;padding:18px;border-radius:18px;background:linear-gradient(125deg,#103c70,#176e9c);color:#fff;margin-bottom:13px}.admin-welcome small,.admin-welcome b,.admin-welcome span{display:block}.admin-welcome small{font-size:8px;letter-spacing:1.5px;opacity:.75}.admin-welcome b{font-size:19px;margin:5px 0}.admin-welcome span{font-size:10px;opacity:.75}.admin-shield{width:48px;height:48px;border:1px solid #ffffff50;border-radius:15px;display:grid;place-items:center;font-size:25px;color:#f1d46a}
     .admin-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.admin-stat{padding:13px;border:1px solid #e1edf4;border-radius:15px;background:#fff;min-width:0}.admin-stat small{display:block;font-size:9px;color:var(--muted)}.admin-stat b{display:block;font-size:20px;color:var(--navy);margin:6px 0;overflow-wrap:anywhere}.admin-section-title{font-size:12px;font-weight:900;color:var(--navy);margin:19px 0 9px}.admin-panel-card{padding:12px;border:1px solid #e1edf4;border-radius:16px;background:#fff}.admin-panel-card .support-admin-panel{display:block;margin:10px 0 0;padding:0;border:0;background:transparent}.admin-panel-card .support-admin-title{display:none}.admin-panel-card .support-chat-list{padding:8px 0;max-height:190px}.admin-panel-card .support-messages{max-height:250px}.admin-members-list{display:grid;gap:7px}.admin-member-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;border:1px solid #e6eff5;border-radius:11px;font-size:10px}.admin-member-row b{color:var(--navy)}.admin-member-row small{display:block;color:var(--muted);margin-top:3px}.admin-remove-btn{border:1px solid #f0d2d2;background:#fff7f7;color:#b33b3b;border-radius:9px;padding:7px 9px;font-size:9px;font-weight:800}.owner-admin-controls{display:grid;grid-template-columns:1fr 105px;gap:7px;margin-top:12px}.owner-admin-controls input,.owner-admin-controls select{min-width:0;border:1px solid #dce9f1;border-radius:10px;padding:10px;font-size:10px;background:#fff;color:var(--ink)}.admin-action-btn{grid-column:1/-1;padding:11px}.admin-footnote{font-size:9px;color:var(--muted);line-height:1.5;margin:12px 2px}.admin-entry{display:none}.admin-entry.visible{display:flex}
+    body:not(.admin-authorized) #admin-view{display:none!important}body.admin-authorized #admin-view{display:none}body.admin-authorized #admin-view.open{display:block!important}
 
   
     /* Approved INVESTORA Profile redesign */
@@ -656,6 +658,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
 
     <section id="support-view" class="view standalone-view">
       <div class="standalone-head"><button class="back-circle" type="button" data-back-home aria-label="Back">‹</button><div><div class="section-kicker">INVESTORA HELP DESK</div><div class="section-title">Support Center</div></div><span class="plan-tag">SUPPORT</span></div>
+      <div id="blocked-account-notice" class="blocked-account-notice" role="alert" style="display:none;margin:0 0 12px;padding:14px;border:1px solid #d94b4b;border-radius:13px;background:#fff0f0;color:#a32020;font-size:12px;font-weight:800;line-height:1.55"></div>
       <div class="support-page-intro"><div class="support-agent-mark">✦</div><div><b>INVESTORA Customer Support</b><small>Send a message and our support team will respond here.</small></div><span class="online-dot"></span></div>
       <div class="support-chat-box">
         <div class="support-chat-top"><div><b>INVESTORA Customer Support</b><small>Text messages only · Replies appear separately</small></div><div style="display:flex;gap:6px"><button id="support-new" class="outline-btn" type="button">New chat</button><button id="support-refresh" class="outline-btn" type="button">Refresh</button></div></div>
@@ -766,6 +769,16 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       let currentProfile = null;
       let currentIsAdmin = false;
       let currentAdminRole = null;
+      function applyAdminVisibility(isAdmin, role){
+        currentAdminRole = role || null;
+        currentIsAdmin = isAdmin === true && (currentAdminRole === "owner" || currentAdminRole === "admin");
+        document.body.classList.toggle("admin-authorized", currentIsAdmin);
+        const entry = $("profile-open-admin");
+        if(entry){entry.hidden=!currentIsAdmin;entry.classList.toggle("hidden",!currentIsAdmin);entry.classList.toggle("visible",currentIsAdmin);entry.setAttribute("aria-hidden",currentIsAdmin?"false":"true");}
+        const adminView = $("admin-view");
+        if(!currentIsAdmin && adminView) adminView.classList.remove("open");
+        return currentIsAdmin;
+      }
       let activeSupportConversation = null;
       let activeAdminConversation = null;
 
@@ -833,8 +846,12 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
           if (!data.is_member) { show("membership-gate"); return; }
           if (!data.authenticated || !data.profile) throw new Error("ACCOUNT_VERIFICATION_FAILED");
           if (data.blocked === true) {
-            currentIsAdmin = false; currentAdminRole = null;
+            applyAdminVisibility(false, null);
             renderProfile(data.profile);
+            const notice = $("blocked-account-notice");
+            if (notice) notice.textContent = data.blocked_message || "Your INVESTORA account has been blocked. Access to platform services is disabled. You may contact INVESTORA Support for assistance.";
+            const adminEntry = $("profile-open-admin");
+            if (adminEntry) { adminEntry.hidden = true; adminEntry.classList.remove("visible"); adminEntry.setAttribute("aria-hidden","true"); }
             document.body.classList.add("blocked-user");
             show("dashboard");
             switchView("Support");
@@ -842,18 +859,10 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
             return;
           }
           document.body.classList.remove("blocked-user");
-          currentIsAdmin = data.is_admin === true;
-          currentAdminRole = data.admin_role || null;
+          applyAdminVisibility(data.is_admin === true, data.admin_role || null);
           const hdWalletModule = $("hd-wallet-module");
           if (hdWalletModule) hdWalletModule.hidden = currentAdminRole !== "owner";
           if($("admin-role-chip"))$("admin-role-chip").textContent=(currentAdminRole||"ADMIN").toUpperCase();
-          const adminEntry = $("profile-open-admin");
-          if (adminEntry) {
-            adminEntry.hidden = !currentIsAdmin;
-            adminEntry.setAttribute("aria-hidden", currentIsAdmin ? "false" : "true");
-            adminEntry.classList.toggle("hidden", !currentIsAdmin);
-            adminEntry.classList.toggle("visible", currentIsAdmin);
-          }
           renderProfile(data.profile);
           renderDepositWallet(data.deposit_address);
           show("dashboard");
@@ -881,10 +890,17 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
         try {
           const data = await callAuth("verify_membership");
           if (data.is_member && data.authenticated && data.profile) {
-            currentIsAdmin = data.is_admin === true;
-          currentAdminRole = data.admin_role || null;
-          if(currentIsAdmin) { $("profile-open-admin")?.classList.remove("hidden"); $("profile-open-admin")?.classList.add("visible"); }
-          else { $("profile-open-admin")?.classList.add("hidden"); $("profile-open-admin")?.classList.remove("visible"); }
+            if (data.blocked === true) {
+              applyAdminVisibility(false, null);
+              renderProfile(data.profile);
+              const notice = $("blocked-account-notice");
+              if (notice) notice.textContent = data.blocked_message || "Your INVESTORA account has been blocked. Access to platform services is disabled. You may contact INVESTORA Support for assistance.";
+              const adminEntry = $("profile-open-admin");
+              if (adminEntry) { adminEntry.hidden = true; adminEntry.classList.remove("visible"); adminEntry.setAttribute("aria-hidden","true"); }
+              document.body.classList.add("blocked-user"); show("dashboard"); switchView("Support"); await loadSupport(); return;
+            }
+            document.body.classList.remove("blocked-user");
+            applyAdminVisibility(data.is_admin === true, data.admin_role || null);
             renderProfile(data.profile);
             renderDepositWallet(data.deposit_address);
             show("dashboard");
@@ -951,7 +967,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       window.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("admin-view")?.classList.contains("open"))exitAdminPanel();});
       let adminPreviousTab = "Profile";
       function showAdminPage(key){
-        if(!currentIsAdmin){tg.showAlert("Administrator access required.");return;}
+        if(!currentIsAdmin || !["owner","admin"].includes(currentAdminRole)){tg.showAlert("Administrator access required.");return;}
         const target=document.querySelector(`#admin-view [data-admin-page="${key}"]`);
         if(!target)return;
         document.querySelectorAll("#admin-view [data-admin-page]").forEach(p=>p.classList.toggle("active",p===target));
@@ -963,7 +979,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
         if(key==="withdrawals"){loadAdminWithdrawals();}if(key==="withdraw-settings")loadWithdrawalAdminSettings();
       }
       function enterAdminPanel(){
-        if(!currentIsAdmin){tg.showAlert("Administrator access required.");return;}
+        if(!currentIsAdmin || !["owner","admin"].includes(currentAdminRole)){tg.showAlert("Administrator access required.");return;}
         adminPreviousTab=lastNormalTab||"Profile";
         $("dashboard").classList.add("hidden");$("bottom-nav").classList.add("hidden");
         $("floating-support")?.classList.add("is-hidden");
@@ -1024,7 +1040,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
           if(status)status.textContent='Load failed';
         }
       }
-      async function openUserManagementDetail(id){umSelected=id;$("um-directory-view").style.display='none';const wrap=$("um-detail-wrap"),content=$("um-detail-content"),actions=$("um-status-actions");wrap.style.display='block';content.innerHTML='<div class="support-empty">Loading user details…</div>';actions.innerHTML='';try{const r=await callApi('user_management_detail',{profileId:id}),d=r.data,p=d.profile;const rows=[['Full name',p.full_name],['Telegram username',p.username?'@'+p.username:'Not set'],['Telegram ID',p.telegram_id],['BSC USDT deposit address',d.deposit_address||'Not assigned'],['Total deposits',Number(d.total_deposits||0).toFixed(8)+' USDT'],['Total withdrawals (net sent)',Number(d.total_withdrawals||0).toFixed(8)+' USDT'],['Completed withdrawals',d.completed_withdrawals_count],['Referrals',d.referrals],['Available balance',Number(d.balance||0).toFixed(8)+' USDT'],['Account status',p.is_blocked?'BLOCKED':'ACTIVE'],['Joined',p.created_at?new Date(p.created_at).toLocaleString():'—']];content.innerHTML=rows.map(([k,v])=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid #e8eef3"><small style="color:#71879a;flex:0 0 42%">${umEscape(k)}</small><b style="font-size:12px;text-align:right;overflow-wrap:anywhere;color:#172536">${umEscape(v)}</b></div>`).join('');actions.innerHTML=p.is_blocked?'<button id="um-unblock" class="outline-btn" type="button">Unblock User</button>':'<button id="um-block" class="admin-danger-btn" type="button">Block User</button>';$('um-block')?.addEventListener('click',async()=>{const reason=prompt('Enter the English message shown to this user:','Your account has been temporarily restricted due to a violation of INVESTORA system rules. You may contact INVESTORA Support for assistance.');if(reason===null)return;try{await callApi('user_management_set_status',{profileId:id,blocked:true,reason});tg.showAlert('User account blocked.');await openUserManagementDetail(id);}catch(e){tg.showAlert('Unable to block user: '+e.message);}});$('um-unblock')?.addEventListener('click',async()=>{if(!confirm('Unblock this user account?'))return;try{await callApi('user_management_set_status',{profileId:id,blocked:false});tg.showAlert('User account reactivated.');await openUserManagementDetail(id);}catch(e){tg.showAlert('Unable to unblock user: '+e.message);}});}catch(e){content.innerHTML='<div class="support-empty">Unable to load user: '+umEscape(e.message)+'</div>';}}
+      async function openUserManagementDetail(id){umSelected=id;$("um-directory-view").style.display='none';const wrap=$("um-detail-wrap"),content=$("um-detail-content"),actions=$("um-status-actions");wrap.style.display='block';content.innerHTML='<div class="support-empty">Loading user details…</div>';actions.innerHTML='';try{const r=await callApi('user_management_detail',{profileId:id}),d=r.data,p=d.profile;const rows=[['Full name',p.full_name],['Telegram username',p.username?'@'+p.username:'Not set'],['Telegram ID',p.telegram_id],['BSC USDT deposit address',d.deposit_address||'Not assigned'],['Total deposits',Number(d.total_deposits||0).toFixed(8)+' USDT'],['Total withdrawals (net sent)',Number(d.total_withdrawals||0).toFixed(8)+' USDT'],['Completed withdrawals',d.completed_withdrawals_count],['Referrals',d.referrals],['Available balance',Number(d.balance||0).toFixed(8)+' USDT'],['Account status',p.is_blocked?'BLOCKED':'ACTIVE'],['Joined',p.created_at?new Date(p.created_at).toLocaleString():'—']].filter(([k])=>!['Referral code','Referral link'].includes(k));content.innerHTML=rows.map(([k,v])=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid #e8eef3"><small style="color:#71879a;flex:0 0 42%">${umEscape(k)}</small><b style="font-size:12px;text-align:right;overflow-wrap:anywhere;color:#172536">${umEscape(v)}</b></div>`).join('');actions.innerHTML=p.is_blocked?'<button id="um-unblock" class="outline-btn" type="button">Unblock User</button>':'<button id="um-block" class="admin-danger-btn" type="button">Block User</button>';$('um-block')?.addEventListener('click',async()=>{const reason=prompt('Enter the English message shown to this user:','Your account has been temporarily restricted due to a violation of INVESTORA system rules. You may contact INVESTORA Support for assistance.');if(reason===null)return;try{await callApi('user_management_set_status',{profileId:id,blocked:true,reason});tg.showAlert('User account blocked.');await openUserManagementDetail(id);}catch(e){tg.showAlert('Unable to block user: '+e.message);}});$('um-unblock')?.addEventListener('click',async()=>{if(!confirm('Unblock this user account?'))return;try{await callApi('user_management_set_status',{profileId:id,blocked:false});tg.showAlert('User account reactivated.');await openUserManagementDetail(id);}catch(e){tg.showAlert('Unable to unblock user: '+e.message);}});}catch(e){content.innerHTML='<div class="support-empty">Unable to load user: '+umEscape(e.message)+'</div>';}}
       $("um-search-btn")?.addEventListener("click",()=>{umQuery=$("um-search-input").value.trim();loadUserManagement();});
       $("um-search-input")?.addEventListener("keydown",e=>{if(e.key==="Enter"){umQuery=e.currentTarget.value.trim();loadUserManagement();}});
       $("um-refresh")?.addEventListener("click",()=>{umQuery=$("um-search-input").value.trim();loadUserManagement();});
