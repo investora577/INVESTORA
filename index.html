@@ -168,6 +168,13 @@
     #plans-view .metric{background:var(--plan-tint)}
     #plans-view .metric b{color:var(--plan-color)}
     #plans-view .outline-btn{background:var(--plan-tint);border-color:transparent;color:var(--plan-color)}
+    .stake-position-card{width:100%;text-align:left;padding:13px;border:1px solid #dcecf6;border-radius:15px;background:linear-gradient(145deg,#fff,#f7fcff);display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;color:#173f60;box-shadow:0 5px 15px #164d7108}
+    .stake-position-card b{font-size:12px}.stake-position-card small{display:block;color:#8298a8;font-size:10px;margin-top:4px}
+    .stake-detail-hero{padding:17px;border-radius:18px;background:linear-gradient(135deg,#123e65,#167e9d);color:#fff;margin:12px 0}
+    .stake-detail-hero small{display:block;color:#d5edf6;font-size:10px}.stake-detail-hero strong{display:block;font-size:27px;margin:5px 0}
+    .stake-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+    .stake-detail-metric{padding:12px;border:1px solid #e3edf4;border-radius:13px;background:#fff}.stake-detail-metric small{display:block;color:#8195a4;font-size:9px}.stake-detail-metric b{display:block;color:#174464;font-size:15px;margin-top:5px;overflow-wrap:anywhere}
+    .stake-accrual-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #edf2f5;font-size:11px}
     #referral-view .section-head .section-title{color:#16865e}
     #referral-view .panel{border-color:#d9f0e5;background:linear-gradient(145deg,#fff 0%,#f7fffb 100%)}
     #referral-view .panel:first-of-type{border-top:3px solid #20a879}
@@ -601,6 +608,11 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       <div class="risk-note"><b>Risk disclosure:</b> Trading and investment outcomes can be positive or negative. Returns are not guaranteed; the value of your principal may decrease or be lost.</div>
     </section>
 
+    <section id="stake-detail-view" class="view">
+      <div class="section-head"><button type="button" class="outline-btn" id="stake-detail-back">‹ Back to Plans</button><span class="plan-tag">POSITION DETAILS</span></div>
+      <div id="stake-detail-content"><div class="empty-state">Select a staking position to review its details.</div></div>
+    </section>
+
     <section id="referral-view" class="view">
       <div class="section-head"><div><div class="section-kicker">Invite · Connect · Earn</div><div class="section-title">Referral Program</div></div><span class="plan-tag">3 LEVELS</span></div>
       <div class="panel"><div class="panel-label">YOUR REFERRAL LINK</div><div class="copy-row" style="margin-top:9px"><input id="referral-link" class="field" readonly value="Loading referral link…"><button id="copy-referral" class="outline-btn">Copy</button></div><div class="small-muted">Invite friends using your personal Telegram referral link.</div></div>
@@ -681,7 +693,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       <div class="profile-card profile-services-card profile-info-services">
         <div class="profile-service-row"><span class="profile-service-icon service-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span><span class="profile-service-copy"><b>About INVESTORA</b><small>Your account identity is provided securely through Telegram Mini App authentication.</small></span></div>
         <div class="profile-service-row"><span class="profile-service-icon service-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="profile-service-copy"><b>Daily Profit Schedule</b><small>Daily staking profit calculation is scheduled for 4:00 PM Afghanistan time.</small></span></div>
-        <div class="profile-service-row"><span class="profile-service-icon service-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c.4-3.5 2.4-5.2 6-5.2s5.6 1.7 6 5.2M15 15c3.2-.7 5.4 1 6 4"/></svg></span><span class="profile-service-copy"><b>Referral Program</b><small>Level 1 — 8%, Level 2 — 2%, Level 3 — 1%. Half is allocated to referral staking; the remaining half is subject to the required staking condition.</small></span></div>
+        <div class="profile-service-row"><span class="profile-service-icon service-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c.4-3.5 2.4-5.2 6-5.2s5.6 1.7 6 5.2M15 15c3.2-.7 5.4 1 6 4"/></svg></span><span class="profile-service-copy"><b>Referral Program</b><small>Level 1 — 8%, Level 2 — 2%, Level 3 — 1%. 100% of recorded referral earnings is freely available in your Main USDT Wallet.</small></span></div>
       </div>
 
       <div class="profile-section-heading">Frequently Asked Questions <span class="profile-section-rule"></span></div>
@@ -799,7 +811,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
         <section class="admin-page" data-admin-page="referrals">
           <div class="admin-inner-head"><button class="admin-home-link" type="button" data-admin-home>‹ Dashboard</button><span class="admin-page-icon gold">♧</span></div>
           <div style="display:flex;align-items:center;gap:9px;margin:0 0 5px"><h1 style="font-size:16px;margin:0">Referral Management</h1><span id="ref-list-count" style="font-size:11px;color:#8297a8">— users</span></div>
-          <p class="admin-page-description">Manage referral relationships, staking qualification and referral income.</p>
+          <p class="admin-page-description">Manage referral relationships and total freely available referral earnings.</p>
           <div id="ref-directory-view">
             <div class="admin-panel-card" style="padding:13px;margin-bottom:12px">
               <label for="ref-search" style="display:block;font-size:10px;font-weight:850;letter-spacing:.08em;color:#9a8149;margin-bottom:7px">FIND A USER</label>
@@ -1112,11 +1124,11 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
           <div style="border-top:1px solid #e8eef3;margin-top:14px;padding-top:13px">
             <b style="font-size:12px;color:#173f66">Link a referral account</b>
             <div style="display:flex;gap:7px;margin-top:8px"><input id="ref-link-telegram" inputmode="numeric" placeholder="Referred user's Telegram ID" style="min-width:0;flex:1;border:1px solid #dce6ed;border-radius:9px;padding:10px;font:inherit;font-size:12px"><button id="ref-link-btn" type="button" style="border:0;border-radius:9px;padding:0 13px;background:#16845b;color:white;font-weight:800">Link</button></div>
-            <small style="display:block;color:#8192a0;margin-top:5px">If the user already has a referrer, this changes the referral link to this account.</small>
+            <small style="display:block;color:#8192a0;margin-top:5px">If the user already has a referrer, this changes the referral link to this account. Referral income already earned is not deleted.</small>
           </div>
           <div style="border-top:1px solid #e8eef3;margin-top:14px;padding-top:13px">
-            <b style="font-size:12px;color:#173f66">Adjust referral commission balance</b>
-            <small style="display:block;color:#8192a0;margin-top:4px">Adjust the user's Main USDT wallet. Referral earnings are no longer split or locked.</small>
+            <b style="font-size:12px;color:#173f66">Adjust Referral Earnings + Main Wallet</b>
+            <small style="display:block;color:#8192a0;margin-top:4px">This adjustment changes both the user's Main USDT Wallet and their total Referral Earnings.</small>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px"><input id="ref-balance-amount" type="number" min="0.00000001" step="0.00000001" placeholder="Amount (USDT)" style="min-width:0;border:1px solid #dce6ed;border-radius:9px;padding:10px;font:inherit;font-size:12px"><input id="ref-balance-reason" placeholder="Reason (3+ characters)" style="min-width:0;border:1px solid #dce6ed;border-radius:9px;padding:10px;font:inherit;font-size:12px"></div>
             <div style="display:flex;gap:7px;margin-top:8px"><button id="ref-credit-btn" type="button" style="flex:1;border:0;border-radius:9px;padding:11px;background:#16845b;color:#fff;font-weight:850">Add balance</button><button id="ref-debit-btn" type="button" style="flex:1;border:1px solid #efcccc;border-radius:9px;padding:11px;background:#fff7f7;color:#b34d4d;font-weight:850">Deduct balance</button></div>
             <div id="ref-adjust-status" style="font-size:10px;color:#8192a0;margin-top:7px"></div>
@@ -1147,11 +1159,50 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       function renderPlans(){
         const palette=[["#168fc5","#e7f7ff","#d9eff8"],["#19a47b","#e8faf3","#d6f2e5"],["#8064d8","#f0ecff","#e4dcff"],["#e28b36","#fff3e6","#f7e3cc"],["#d35e87","#fff0f5","#f5dce6"],["#3984bf","#eaf4ff","#dceafa"]];
         $("staking-plans").innerHTML = currentPlans.map((p,i)=>`<article class="stake-plan"><div class="stake-plan-top"><div class="stake-plan-name">${p.name}</div><span class="plan-tag">${p.duration} DAYS</span></div><div class="plan-metrics"><div class="metric"><b>$${p.principal}</b><span>Principal · USDT</span></div><div class="metric"><b>$${Number(p.daily).toFixed(2)}</b><span>Calculated daily</span></div><div class="metric"><b>${p.duration}</b><span>Duration days</span></div></div><div class="small-muted">USDT accounting calculation only. Actual outcomes may differ; returns are not guaranteed.</div><button class="outline-btn" style="width:100%;margin-top:12px" data-plan-index="${i}" ${p.id?'':'disabled'}>Review & stake</button></article>`).join("");
-        $("dashboard-plans").innerHTML = currentPlans.map((p,i)=>`<article class="dashboard-plan" style="--plan-color:${palette[i][0]};--plan-tint:${palette[i][1]};--plan-border:${palette[i][2]}"><div class="dp-name">${p.name}</div><div class="dp-principal">$${p.principal} <span style="font-size:10px">USDT</span></div><div class="dp-meta">${p.duration} days duration</div><div class="dp-daily">$${Number(p.daily).toFixed(2)} calculated / day</div><button class="dp-open" data-dashboard-plan="${i}">View details</button></article>`).join("");
+        $("dashboard-plans").innerHTML = currentPlans.slice(0,2).map((p,i)=>`<article class="dashboard-plan" style="--plan-color:${palette[i%palette.length][0]};--plan-tint:${palette[i%palette.length][1]};--plan-border:${palette[i%palette.length][2]}"><div class="dp-name">${escapeHtml(p.name)}</div><div class="dp-principal">$${p.principal} <span style="font-size:10px">USDT</span></div><div class="dp-meta">${p.duration} days duration</div><div class="dp-daily">$${Number(p.daily).toFixed(2)} calculated / day</div><button class="dp-open" data-dashboard-plan="${i}">View details</button></article>`).join("");
         document.querySelectorAll("[data-plan-index]").forEach(b=>b.addEventListener("click",()=>openStake(Number(b.dataset.planIndex))));
         document.querySelectorAll("[data-dashboard-plan]").forEach(b=>b.addEventListener("click",()=>{switchView("Plans");openStake(Number(b.dataset.dashboardPlan));}));
       }
       function openStake(i){selectedPlan=currentPlans[i];if(!selectedPlan || !selectedPlan.id){tg.showAlert("The staking plan is not available from the server.");return;}$("stake-modal-title").textContent=selectedPlan.name;$("stake-modal-copy").textContent=`Stake: ${selectedPlan.principal} USDT · Calculated daily: ${Number(selectedPlan.daily).toFixed(2)} USDT · Duration: ${selectedPlan.duration} days. This is an accounting calculation, not a guaranteed payment.`;$("stake-amount").value=selectedPlan.principal;$("stake-amount").readOnly=true;$("stake-modal-backdrop").classList.add("open");}
+      function openStakePosition(stakeId){
+        const stakes=window.investoraStakeRows||[],accruals=window.investoraStakeAccruals||[],profitLedger=window.investoraStakeProfitLedger||[];
+        const stake=stakes.find(x=>x.id===stakeId);if(!stake){tg.showAlert("This staking position could not be found. Refresh your account and try again.");return;}
+        const plan=currentPlans.find(x=>x.id===stake.plan_id)||{};
+        const related=accruals.filter(x=>x.stake_id===stake.id).sort((a,b)=>String(b.accrual_date).localeCompare(String(a.accrual_date)));
+        const creditedByAccrual=new Map(profitLedger.map(x=>[x.reference_id,Number(x.amount||0)]));
+        const calculated=related.reduce((n,x)=>n+Number(x.amount||0),0);
+        const credited=related.reduce((n,x)=>n+(creditedByAccrual.get(x.id)||0),0);
+        const snap=stake.terms_snapshot||{};const duration=Number(snap.duration_days||plan.duration||0);
+        const daily=Number(stake.daily_profit_amount??snap.daily_profit??plan.daily??0);
+        const total=Number(stake.total_profit_amount??(daily*duration));
+        const start=stake.started_at?new Date(stake.started_at):null,maturity=stake.matures_at?new Date(stake.matures_at):null;
+        const elapsed=start?Math.max(0,Math.min(duration,Math.floor((Date.now()-start.getTime())/86400000))):0;
+        const progress=duration?Math.min(100,Math.round(elapsed/duration*100)):0;
+        const fmtDate=x=>x?new Date(x).toLocaleString():"—";
+        const content=$("stake-detail-content");
+        content.innerHTML=`<div class="stake-detail-hero"><small>${escapeHtml(plan.name||snap.plan_code||"INVESTORA Staking Position")} · ${escapeHtml(stake.status||"unknown").toUpperCase()}</small><strong>${Number(stake.principal).toFixed(2)} USDT</strong><small>Position principal · Internal USDT accounting record</small></div>
+          <div class="stake-detail-grid">
+            <div class="stake-detail-metric"><small>Calculated daily profit</small><b>${daily.toFixed(4)} USDT</b></div>
+            <div class="stake-detail-metric"><small>Total planned profit</small><b>${total.toFixed(4)} USDT</b></div>
+            <div class="stake-detail-metric"><small>Profit calculated to date</small><b>${calculated.toFixed(4)} USDT</b></div>
+            <div class="stake-detail-metric"><small>Profit credited to Main Wallet</small><b>${credited.toFixed(4)} USDT</b></div>
+            <div class="stake-detail-metric"><small>Plan duration</small><b>${duration||"—"} days</b></div>
+            <div class="stake-detail-metric"><small>Elapsed time (estimate)</small><b>${elapsed} / ${duration||"—"} days</b></div>
+          </div>
+          <div class="panel"><b style="font-size:12px;color:#173f60">Position progress</b><div style="height:9px;background:#e8f0f5;border-radius:20px;overflow:hidden;margin:10px 0"><div style="height:100%;width:${progress}%;background:linear-gradient(90deg,#168fc5,#19a47b);border-radius:20px"></div></div><small style="color:#8296a5;font-size:10px">${progress}% elapsed by calendar estimate. Actual settlement follows the platform's recorded status.</small></div>
+          <div class="panel"><b style="font-size:12px;color:#173f60">Position information</b>
+            <div class="stake-accrual-row"><span>Position ID</span><b>${escapeHtml(stake.id)}</b></div>
+            <div class="stake-accrual-row"><span>Plan code</span><b>${escapeHtml(snap.plan_code||plan.plan_code||"—")}</b></div>
+            <div class="stake-accrual-row"><span>Started</span><b>${escapeHtml(fmtDate(stake.started_at))}</b></div>
+            <div class="stake-accrual-row"><span>Maturity date</span><b>${escapeHtml(fmtDate(stake.matures_at))}</b></div>
+            <div class="stake-accrual-row"><span>Source</span><b>Main USDT Wallet</b></div>
+            <div class="stake-accrual-row"><span>Terms version</span><b>${escapeHtml(stake.terms_version??"—")}</b></div>
+          </div>
+          <div class="panel"><b style="font-size:12px;color:#173f60">Daily profit records</b>${related.length?related.map(x=>`<div class="stake-accrual-row"><span>${escapeHtml(x.accrual_date||"—")}<small style="display:block;color:#8799a7;margin-top:3px">${escapeHtml(x.status||"recorded")}</small></span><span style="text-align:right"><b>${Number(x.amount).toFixed(6)} USDT</b><small style="display:block;color:${creditedByAccrual.has(x.id)?"#16845b":"#8799a7"};margin-top:3px">${creditedByAccrual.has(x.id)?"Credited to wallet":"Calculated / pending"}</small></span></div>`).join(""):'<div class="empty-state">No daily profit records have been created for this position yet.</div>'}</div>
+          <div class="risk-note">All figures are based on recorded platform accounting entries and plan terms. Estimated returns are not guaranteed payments, and investment principal may be lost.</div>`;
+        switchView("StakeDetail");
+      }
+      $("stake-detail-back")?.addEventListener("click",()=>switchView("Plans"));
       let lastNormalTab = "Profile";
       window.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("admin-view")?.classList.contains("open"))exitAdminPanel();});
       let adminPreviousTab = "Profile";
@@ -1188,7 +1239,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       }
       function switchView(tab){
         if(tab==="Admin"){enterAdminPanel();return;}
-        if(!["Home","Plans","Referral","History","Deposit","Withdraw","Profile","Support"].includes(tab))return;
+        if(!["Home","Plans","StakeDetail","Referral","History","Deposit","Withdraw","Profile","Support"].includes(tab))return;
         lastNormalTab=tab;
         const floatingSupportButton=$("floating-support");
         if(floatingSupportButton) floatingSupportButton.classList.toggle("is-hidden",tab==="Support");
@@ -1198,7 +1249,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
         document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));
         document.querySelectorAll("#dashboard .view").forEach(x=>x.classList.remove("active"));
         if(tab==="Home"){window.scrollTo({top:0,behavior:"auto"});return;}
-        const target=$(tab.toLowerCase()+"-view");if(target)target.classList.add("active");
+        const target=$(tab==="StakeDetail"?"stake-detail-view":tab.toLowerCase()+"-view");if(target)target.classList.add("active");
         if(standalone){window.scrollTo({top:0,behavior:"auto"});loadSupport();}
         else if(target){window.scrollTo({top:0,behavior:"auto"});if(tab==="Withdraw")loadWithdrawalStatus();}
       }
@@ -1287,7 +1338,11 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
           document.querySelector(".stats .stat:first-child .stat-value").textContent="$"+profit.toFixed(2);
           document.querySelector(".stats .stat:last-child .stat-value").textContent=String(active);
           const stakeRows=result.data.stakes||[];
-          $("my-stakes-empty").innerHTML=stakeRows.length?stakeRows.map(s=>{const plan=currentPlans.find(p=>p.id===s.plan_id);return `<div class="level-row"><div><b>${plan?.name||"Staking plan"}</b><div class="level-sub">${s.status} · ${new Date(s.started_at).toLocaleDateString()}</div></div><b>${Number(s.principal).toFixed(2)} USDT</b></div>`}).join(""):"No stakes recorded yet.";
+          const accrualRows=result.data.profit_accruals||[];
+          const profitLedger=result.data.profit_ledger||[];
+          window.investoraStakeRows=stakeRows;window.investoraStakeAccruals=accrualRows;window.investoraStakeProfitLedger=profitLedger;
+          $("my-stakes-empty").innerHTML=stakeRows.length?stakeRows.map(s=>{const plan=currentPlans.find(p=>p.id===s.plan_id);return `<button type="button" class="stake-position-card" data-open-stake-position="${escapeHtml(s.id)}"><span><b>${escapeHtml(plan?.name||s.terms_snapshot?.plan_code||"Staking position")}</b><small>${escapeHtml(s.status)} · Started ${s.started_at?new Date(s.started_at).toLocaleDateString():"—"}</small><small>Position ID: ${escapeHtml(String(s.id).slice(0,8))}…</small></span><span style="text-align:right"><b>${Number(s.principal).toFixed(2)} USDT</b><small>View position ›</small></span></button>`}).join(""):"No stakes recorded yet.";
+          $("my-stakes-empty").querySelectorAll("[data-open-stake-position]").forEach(b=>b.addEventListener("click",()=>openStakePosition(b.dataset.openStakePosition)));
         }catch(e){console.warn("Staking dashboard:",e.message);}
         try{
           const result=await callApi("referral_dashboard");const d=result.data;
