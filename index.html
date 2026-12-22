@@ -1066,10 +1066,10 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
 
       let refUsers=[],refQuery="",refSelected=null,refBusy=false;
       function renderReferralUser(u){
-        return `<button type="button" class="um-user-row" data-open-ref-user="${escapeSupportText(u.id)}" style="width:100%;text-align:left">
-          <span style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:grid;place-items:center;background:#fff5dc;color:#99752d;font-weight:900">${escapeSupportText((u.full_name||"U").trim().charAt(0).toUpperCase())}</span>
-          <span style="min-width:0;flex:1"><b style="display:block;font-size:13px">${escapeSupportText(u.full_name||"INVESTORA User")}</b><small style="display:block;color:#718294;margin-top:3px">${escapeSupportText(u.username?"@"+u.username:"No username")} · ID ${escapeSupportText(u.telegram_id)}</small></span>
-          <span style="text-align:right;min-width:58px"><b style="display:block;color:#16845b;font-size:15px">${Number(u.referral_count||0)}</b><small style="font-size:9px;color:#8297a8">REFERRALS</small><small style="display:block;font-size:9px;color:#16845b">${Number(u.active_referral_count||0)} active</small></span><span style="color:#16845b;font-size:20px">›</span></button>`;
+        return `<button type="button" data-open-ref-user="${escapeSupportText(u.id)}" style="display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:12px 13px;border:1px solid #e5edf2;border-radius:15px;background:linear-gradient(110deg,#fff 0%,#fbfdff 100%);box-shadow:0 2px 8px rgba(22,55,78,.045)">
+          <span style="width:43px;height:43px;flex:0 0 43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#fff1ce,#f8df9f);color:#946c22;font-weight:900;font-size:16px">${escapeSupportText((u.full_name||"U").trim().charAt(0).toUpperCase())}</span>
+          <span style="min-width:0;flex:1"><b style="display:block;font-size:13px;color:#173f66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeSupportText(u.full_name||"INVESTORA User")}</b><small style="display:block;color:#718294;margin-top:4px;font-size:10px">${escapeSupportText(u.username?"@"+u.username:"No username")} · ID ${escapeSupportText(u.telegram_id)}</small><span style="display:flex;gap:8px;margin-top:6px;font-size:9px;color:#16845b"><span>${Number(u.active_referral_count||0)} Active</span><span style="color:#8b98a3">${Number(u.non_active_referral_count||0)} Inactive</span></span></span>
+          <span style="min-width:54px;text-align:center;border-radius:11px;background:#effaf4;border:1px solid #d9f1e4;padding:7px 5px"><b style="display:block;color:#16845b;font-size:17px;line-height:1.1">${Number(u.referral_count||0)}</b><small style="font-size:8px;letter-spacing:.06em;color:#6f8e7d">TOTAL</small></span><span style="color:#8a9ba8;font-size:20px">›</span></button>`;
       }
       async function loadAdminReferrals(){
         const list=$("ref-user-list"),status=$("ref-list-status");if(!list||refBusy)return;refBusy=true;
@@ -1106,7 +1106,8 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
             <div style="background:#effaf4;border:1px solid #d9f1e4;border-radius:11px;padding:11px"><small style="color:#6f8e7d">Total referrals</small><b style="display:block;font-size:20px;color:#16845b">${Number(d.referrals?.length||0)}</b></div>
             <div style="background:#effaf4;border:1px solid #d9f1e4;border-radius:11px;padding:11px"><small style="color:#6f8e7d">Active (staked)</small><b style="display:block;font-size:20px;color:#16845b">${Number(d.active_count||0)}</b></div>
             <div style="background:#f5f7fa;border:1px solid #e6ebef;border-radius:11px;padding:11px"><small style="color:#7c8994">Inactive</small><b style="display:block;font-size:20px;color:#607080">${Number(d.inactive_count||0)}</b></div>
-            <div style="background:#f5f0ff;border:1px solid #e8e0fb;border-radius:11px;padding:11px"><small style="color:#8173a4">Current referral balance</small><b style="display:block;font-size:16px;color:#765bd0">${txMoney(d.available_income)} USDT</b></div>
+            <div style="background:#f5f0ff;border:1px solid #e8e0fb;border-radius:11px;padding:11px"><small style="color:#8173a4">Available-use 50% balance</small><b style="display:block;font-size:16px;color:#765bd0">${txMoney(d.available_income)} USDT</b></div>
+            <div style="background:#eff7ff;border:1px solid #dceafb;border-radius:11px;padding:11px"><small style="color:#5d7d9c">Stake-eligible 50% balance</small><b style="display:block;font-size:16px;color:#24699f">${txMoney(d.stake_income)} USDT</b></div>
           </div>
           <div style="border:1px solid #e8eef3;border-radius:11px;padding:11px;margin-bottom:12px"><small style="color:#8192a0">Total earned referral income</small><b style="display:block;font-size:18px;color:#173f66">${txMoney(d.total_earned)} USDT</b></div>
           <div style="font-weight:850;font-size:12px;color:#173f66;margin:13px 0 5px">Referral accounts</div><div id="ref-detail-rows">${renderReferralRows(d.referrals||[])}</div>
@@ -1116,7 +1117,9 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
             <small style="display:block;color:#8192a0;margin-top:5px">If the user already has a referrer, this changes the referral link to this account.</small>
           </div>
           <div style="border-top:1px solid #e8eef3;margin-top:14px;padding-top:13px">
-            <b style="font-size:12px;color:#173f66">Adjust referral balance</b>
+            <b style="font-size:12px;color:#173f66">Adjust referral commission balance</b>
+            <small style="display:block;color:#8192a0;margin-top:4px">Choose which 50% commission balance to adjust. Each balance is handled separately.</small>
+            <select id="ref-balance-bucket" style="width:100%;margin-top:8px;border:1px solid #dce6ed;border-radius:9px;padding:10px;background:#fff;color:#173f66;font:inherit;font-size:12px"><option value="referral_stake">Stake-eligible 50% commission</option><option value="referral_available">Available-use 50% commission</option></select>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px"><input id="ref-balance-amount" type="number" min="0.00000001" step="0.00000001" placeholder="Amount (USDT)" style="min-width:0;border:1px solid #dce6ed;border-radius:9px;padding:10px;font:inherit;font-size:12px"><input id="ref-balance-reason" placeholder="Admin reason" style="min-width:0;border:1px solid #dce6ed;border-radius:9px;padding:10px;font:inherit;font-size:12px"></div>
             <div style="display:flex;gap:7px;margin-top:8px"><button id="ref-credit-btn" type="button" style="flex:1;border:0;border-radius:9px;padding:11px;background:#16845b;color:#fff;font-weight:850">Add balance</button><button id="ref-debit-btn" type="button" style="flex:1;border:1px solid #efcccc;border-radius:9px;padding:11px;background:#fff7f7;color:#b34d4d;font-weight:850">Deduct balance</button></div>
             <div id="ref-adjust-status" style="font-size:10px;color:#8192a0;margin-top:7px"></div>
@@ -1128,15 +1131,17 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
         }catch(e){box.innerHTML='<div class="support-empty">Unable to load referral details: '+escapeSupportText(e.message)+'</div>';}
       }
       async function linkAdminReferral(){
-        const telegramId=$("ref-link-telegram").value.trim();if(!/^\d{5,20}$/.test(telegramId)){tg.showAlert("Enter a valid Telegram ID.");return;}
-        const btn=$("ref-link-btn");btn.disabled=true;try{await callApi("admin_referral_link",{profileId:refSelected,referredTelegramId:telegramId});await openAdminReferralDetail(refSelected);await loadAdminReferrals();}catch(e){tg.showAlert("Unable to link referral: "+e.message);}finally{btn.disabled=false;}
+        const input=$("ref-link-telegram").value.trim();const isTelegram=/^\d{5,20}$/.test(input),isUuid=/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(input);if(!isTelegram&&!isUuid){tg.showAlert("Enter a valid Telegram ID or User UUID.");return;}
+        const btn=$("ref-link-btn");btn.disabled=true;try{const result=await callApi("admin_referral_link",{profileId:refSelected,...(isTelegram?{referredTelegramId:input}:{referredProfileId:input})});if(result?.success===false)throw new Error(result.error||"Referral link failed");await openAdminReferralDetail(refSelected);await loadAdminReferrals();tg.showAlert("Referral account linked successfully.");}catch(e){tg.showAlert("Unable to link referral: "+(e.message||"Please check the user ID and try again."));}finally{btn.disabled=false;}
       }
       async function adjustAdminReferralBalance(direction){
-        const amount=Number($("ref-balance-amount").value),reason=$("ref-balance-reason").value.trim();if(!Number.isFinite(amount)||amount<=0||reason.length<3){tg.showAlert("Enter a valid amount and a reason (at least 3 characters).");return;}
-        if(!confirm(`${direction==="credit"?"Add":"Deduct"} ${amount} USDT from referral available balance?`))return;
+        const amount=Number($("ref-balance-amount").value),reason=$("ref-balance-reason").value.trim(),bucket=$("ref-balance-bucket").value;
+        const bucketName=bucket==="referral_stake"?"Stake-eligible 50% commission":"Available-use 50% commission";
+        if(!Number.isFinite(amount)||amount<=0||amount>100000000||reason.length<3){tg.showAlert("Enter a valid amount and a reason (at least 3 characters).");return;}
+        if(!confirm(`${direction==="credit"?"Add":"Deduct"} ${amount} USDT from ${bucketName}?`))return;
         const buttons=[$("ref-credit-btn"),$("ref-debit-btn")];buttons.forEach(b=>b.disabled=true);
-        try{await callApi("admin_referral_balance_adjust",{profileId:refSelected,amount,direction,reason});await openAdminReferralDetail(refSelected);await loadAdminReferrals();}
-        catch(e){tg.showAlert("Unable to adjust referral balance: "+e.message);}
+        try{const idempotencyKey="ref-admin:"+crypto.randomUUID();const result=await callApi("admin_referral_balance_adjust",{profileId:refSelected,amount,direction,reason,bucket,idempotencyKey});if(result?.success===false)throw new Error(result.error||"Balance adjustment failed");await openAdminReferralDetail(refSelected);await loadAdminReferrals();tg.showAlert("Referral balance updated successfully.");}
+        catch(e){tg.showAlert("Unable to adjust referral balance: "+(e.message||"Please try again."));}
         finally{buttons.forEach(b=>b.disabled=false);}
       }
       $("ref-detail-back")?.addEventListener("click",()=>{$("ref-detail-view").hidden=true;$("ref-directory-view").hidden=false;});
