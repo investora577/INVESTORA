@@ -2536,7 +2536,8 @@ body[data-theme="dark"] #profile-view .profile-account-inline .profile-detail-ro
       $("profile-copy-referral").addEventListener("click",async()=>{const value=$("profile-referral-link").value;try{await navigator.clipboard.writeText(value);tg.showAlert("Referral link copied.");}catch(e){$("profile-referral-link").select();tg.showAlert("Select and copy your referral link.");}});
 
       // KAVAR dual-theme and multilingual preferences. Stored locally on this device.
-      const KAVAR_PREF_KEY="kavar_ui_preferences_v1";
+      // Keep language/theme preferences per Telegram account, not shared across users on one device.
+      const KAVAR_PREF_KEY="kavar_ui_preferences_v2_"+String(tg?.initDataUnsafe?.user?.id||"guest");
       const KAVAR_TRANSLATIONS={
         ps:{preferences:"غوره‌توبونه",customize_app:"د اپلیکیشن بڼه او تجربه تنظیم کړئ",appearance:"بڼه",choose_theme:"روښانه یا تیاره بڼه وټاکئ",light:"روښانه",dark:"تیاره",system:"د موبایل له مخې",language:"ژبه",select_language:"خپله خوښه ژبه وټاکئ","Home":"کور","Staking":"سټېکینګ","Referral":"ریفریل","Profile":"پروفایل","My Profile":"زما پروفایل","ACCOUNT CENTER":"د حساب مرکز","Manage your KAVAR COIN account":"خپل KAVAR COIN حساب تنظیم کړئ","Account Information":"د حساب معلومات","Full Name":"بشپړ نوم","Username":"کارن نوم","Platform":"پلېټفارم","Telegram Mini App":"ټیلیګرام میني اپ","Referral Program":"د ریفرل پروګرام","Invite friends and grow your referral network.":"ملګري راوبلئ او خپل ریفرل شبکه پراخه کړئ.","YOUR PERSONAL REFERRAL LINK":"ستاسو شخصي ریفرل لینک","Copy":"کاپي","Account Services":"د حساب خدمتونه","Customer Support":"د پېرودونکو ملاتړ","Contact our support team":"زموږ د ملاتړ له ډلې سره اړیکه ونیسئ","Account Security":"د حساب امنیت","Admin Control Panel":"د اډمین کنټرول پینل","Authorized administrators only":"یوازې د مجاز اډمینانو لپاره","Preferences":"غوره‌توبونه","Customize your app experience":"د اپلیکیشن بڼه او تجربه تنظیم کړئ","Appearance":"بڼه","Choose light or dark theme":"روښانه یا تیاره بڼه وټاکئ","Light":"روښانه","Dark":"تیاره","System":"د موبایل له مخې","Language":"ژبه","Select your preferred language":"خپله خوښه ژبه وټاکئ","Telegram Connected":"ټیلیګرام وصل دی","TELEGRAM USER ID":"د ټیلیګرام کارن پېژندشمېره"},
         fa:{preferences:"تنظیمات دلخواه",customize_app:"ظاهر و تجربه برنامه را تنظیم کنید",appearance:"ظاهر برنامه",choose_theme:"پوسته روشن یا تاریک را انتخاب کنید",light:"روشن",dark:"تاریک",system:"مطابق سیستم",language:"زبان",select_language:"زبان دلخواه خود را انتخاب کنید","Home":"خانه","Staking":"استیکینگ","Referral":"دعوت دوستان","Profile":"پروفایل","My Profile":"پروفایل من","ACCOUNT CENTER":"مرکز حساب","Manage your KAVAR COIN account":"مدیریت حساب KAVAR COIN","Account Information":"اطلاعات حساب","Full Name":"نام کامل","Username":"نام کاربری","Platform":"پلتفرم","Telegram Mini App":"مینی‌اپ تلگرام","Referral Program":"برنامه دعوت دوستان","Invite friends and grow your referral network.":"دوستان خود را دعوت کنید و شبکه دعوت خود را گسترش دهید.","YOUR PERSONAL REFERRAL LINK":"لینک دعوت اختصاصی شما","Copy":"کپی","Account Services":"خدمات حساب","Customer Support":"پشتیبانی مشتریان","Contact our support team":"با تیم پشتیبانی ما تماس بگیرید","Account Security":"امنیت حساب","Admin Control Panel":"پنل مدیریت","Authorized administrators only":"فقط برای مدیران مجاز","Preferences":"تنظیمات دلخواه","Customize your app experience":"ظاهر و تجربه برنامه را تنظیم کنید","Appearance":"ظاهر برنامه","Choose light or dark theme":"پوسته روشن یا تاریک را انتخاب کنید","Light":"روشن","Dark":"تاریک","System":"مطابق سیستم","Language":"زبان","Select your preferred language":"زبان دلخواه خود را انتخاب کنید","Telegram Connected":"تلگرام متصل است","TELEGRAM USER ID":"شناسه کاربری تلگرام"},
@@ -2688,17 +2689,29 @@ body[data-theme="dark"] #profile-view .profile-account-inline .profile-detail-ro
       // Bind both controls directly and through delegation for Telegram WebView compatibility.
       function kavarBindLanguageControls(){
         [$("kavar-language-top"),$("kavar-language-profile")].forEach(el=>{
-          if(!el||el.dataset.kavarLanguageBound==="1")return;
-          el.dataset.kavarLanguageBound="1";
-          const apply=()=>{const next=String(el.value||"en");kavarSetLanguage(next);};
-          el.addEventListener("change",apply,{passive:true});
-          el.addEventListener("input",apply,{passive:true});
+          if(!el)return;
+          // Assign native handlers as well as delegated listeners for Telegram Android WebView.
+          const apply=()=>{const next=String(el.value||"en").trim().toLowerCase();if(["en","ps","fa","ur"].includes(next))kavarSetLanguage(next);};
+          el.onchange=apply;
+          el.oninput=apply;
+          if(el.dataset.kavarLanguageBound!=="1"){
+            el.dataset.kavarLanguageBound="1";
+            el.addEventListener("change",apply,true);
+            el.addEventListener("input",apply,true);
+            el.addEventListener("blur",apply,true);
+          }
         });
       }
-      document.addEventListener("change",e=>{
+      window.kavarSetLanguage=kavarSetLanguage;
+      const handleKavarLanguageEvent=e=>{
         const target=e.target;
-        if(target&& (target.id==="kavar-language-top"||target.id==="kavar-language-profile"))kavarSetLanguage(target.value);
-      },true);
+        if(target&&(target.id==="kavar-language-top"||target.id==="kavar-language-profile")){
+          const next=String(target.value||"en").trim().toLowerCase();
+          if(["en","ps","fa","ur"].includes(next))kavarSetLanguage(next);
+        }
+      };
+      document.addEventListener("change",handleKavarLanguageEvent,true);
+      document.addEventListener("input",handleKavarLanguageEvent,true);
       kavarBindLanguageControls();
       document.querySelectorAll("[data-theme-choice]").forEach(b=>b.addEventListener("click",()=>kavarSetTheme(b.dataset.themeChoice)));
       $("kavar-theme-top")?.addEventListener("click",()=>kavarSetTheme((document.body.dataset.theme||"light")==="dark"?"light":"dark"));
