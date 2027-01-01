@@ -2160,9 +2160,20 @@ body[data-theme="dark"] #profile-view .profile-account-inline .profile-detail-ro
       }));
       document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.tab)));
       $("stake-cancel").addEventListener("click",()=>$("stake-modal-backdrop").classList.remove("open"));
+      async function refreshConversionWalletBalances(){
+        const result=await callApi("staking_dashboard");
+        const balances=result.data?.balances||{};
+        const usdt=Number(balances.usdt_main||0),kvr=Number(balances.kvr_main||0);
+        window.kavarWalletBalances={USDT:usdt,KVR:kvr};
+        if($("kavar-wallet-balance"))$("kavar-wallet-balance").textContent=kvr.toLocaleString(undefined,{maximumFractionDigits:8});
+        if($("profile-kvr-balance"))$("profile-kvr-balance").textContent=kvr.toLocaleString(undefined,{maximumFractionDigits:8})+" KVR";
+        if($("usdt-wallet-balance"))$("usdt-wallet-balance").textContent=usdt.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:8});
+        return window.kavarWalletBalances;
+      }
       function openConvertModal(){
         const modal=$("convert-modal-backdrop");if(!modal)return;
-        $("convert-amount").value="";$("convert-status").textContent="";updateConvertPreview();modal.classList.add("open");
+        $("convert-amount").value="";$("convert-status").textContent="Refreshing wallet balances…";updateConvertPreview();modal.classList.add("open");
+        refreshConversionWalletBalances().then(()=>{$("convert-status").textContent="Wallet balances updated.";}).catch(e=>{$("convert-status").textContent="Could not refresh balances. Please try again.";console.warn("Convert wallet refresh:",e.message);});
       }
       function updateConvertPreview(){
         const from=$("convert-from-asset").value,amount=Number($("convert-amount").value),rate=Number(window.kavarStakingSettings?.usdt_per_kvr??0.000155),feeRate=Number(window.kavarStakingSettings?.conversion_fee_percent??1)/100;
@@ -2179,7 +2190,7 @@ body[data-theme="dark"] #profile-view .profile-account-inline .profile-detail-ro
         const available=Number(window.kavarWalletBalances?.[fromAsset]||0);if(amount>available){tg.showAlert("Insufficient "+fromAsset+" balance.");return;}
         if(!confirm(`Convert ${amount} ${fromAsset}? A ${Number(window.kavarStakingSettings?.conversion_fee_percent??1)}% fee will be deducted in ${fromAsset}.`))return;
         button.disabled=true;button.textContent="Converting…";status.textContent="Processing secure internal conversion…";
-        try{const result=await callApi("convert_assets",{fromAsset,amount,idempotencyKey:crypto.randomUUID()});if(!result.success)throw new Error(result.error||"CONVERSION_FAILED");status.textContent=`Success: ${Number(result.data.output_amount).toLocaleString(undefined,{maximumFractionDigits:8})} ${result.data.to_asset} received. Fee: ${Number(result.data.fee_amount||0).toLocaleString(undefined,{maximumFractionDigits:8})} ${result.data.fee_asset}.`;tg.showAlert(`Converted successfully. Received ${Number(result.data.output_amount).toLocaleString(undefined,{maximumFractionDigits:8})} ${result.data.to_asset}. Fee: ${Number(result.data.fee_amount||0).toLocaleString(undefined,{maximumFractionDigits:8})} ${result.data.fee_asset}.`);await refreshFinancialViews();setTimeout(()=>$("convert-modal-backdrop").classList.remove("open"),500);}
+        try{const result=await callApi("convert_assets",{fromAsset,amount,idempotencyKey:crypto.randomUUID()});if(!result.success)throw new Error(result.error||"CONVERSION_FAILED");const converted=result.data||{};if(converted.balances){const usdt=Number(converted.balances.usdt||0),kvr=Number(converted.balances.kvr||0);window.kavarWalletBalances={USDT:usdt,KVR:kvr};if($("kavar-wallet-balance"))$("kavar-wallet-balance").textContent=kvr.toLocaleString(undefined,{maximumFractionDigits:8});if($("profile-kvr-balance"))$("profile-kvr-balance").textContent=kvr.toLocaleString(undefined,{maximumFractionDigits:8})+" KVR";if($("usdt-wallet-balance"))$("usdt-wallet-balance").textContent=usdt.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:8});}status.textContent=`Success: ${Number(converted.output_amount).toLocaleString(undefined,{maximumFractionDigits:8})} ${converted.to_asset} received. Fee: ${Number(converted.fee_amount||0).toLocaleString(undefined,{maximumFractionDigits:8})} ${converted.fee_asset}.`;tg.showAlert(`Converted successfully. Received ${Number(converted.output_amount).toLocaleString(undefined,{maximumFractionDigits:8})} ${converted.to_asset}. Fee: ${Number(converted.fee_amount||0).toLocaleString(undefined,{maximumFractionDigits:8})} ${converted.fee_asset}.`);await refreshFinancialViews();await loadHistory();setTimeout(()=>$("convert-modal-backdrop").classList.remove("open"),500);}
         catch(e){const messages={INSUFFICIENT_USDT_BALANCE:"Insufficient USDT balance.",INSUFFICIENT_KVR_BALANCE:"Insufficient KVR balance.",CONVERSION_AMOUNT_TOO_SMALL:"Amount is too small to convert.",CONVERSION_RATE_UNAVAILABLE:"Conversion rate is unavailable."};status.textContent=messages[e.message]||("Conversion failed: "+e.message);tg.showAlert(status.textContent);}
         finally{button.disabled=false;button.textContent="Confirm Conversion";}
       });
