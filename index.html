@@ -555,6 +555,135 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
     .profit-timer .timer-clock{color:#5b9c00!important}
 
   </style>
+<style id="kavar-staking-profile-polish">
+.staking-workspace{padding-bottom:22px}
+.staking-page-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:4px 0 18px;padding:17px 16px;border:1px solid rgba(27,111,157,.14);border-radius:20px;background:linear-gradient(135deg,#f5fbff,#edf6fc)}
+.staking-page-head .section-title{font-size:22px;letter-spacing:-.5px}
+.staking-page-head p{margin:5px 0 0;color:#71879a;font-size:11px;line-height:1.5}
+.staking-head-mark{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:16px;background:#dff1fb;color:#168fc5;font-size:25px}
+.staking-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.staking-summary-card{min-width:0;padding:12px 10px;border:1px solid #e1edf4;border-radius:15px;background:#fff;box-shadow:0 5px 18px rgba(28,87,120,.045)}
+.staking-summary-card span,.staking-summary-card small{display:block;color:#8296a5;font-size:9px;line-height:1.35}
+.staking-summary-card b{display:block;margin:7px 0 4px;color:#174d70;font-size:clamp(12px,3.4vw,16px);overflow-wrap:anywhere}
+.staking-next-profit{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #dcebf3;border-radius:15px;background:#f7fbfe;margin-bottom:22px}
+.staking-next-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:12px;background:#e2f2fb;color:#168fc5;font-size:18px}
+.staking-next-profit div{flex:1;min-width:0}
+.staking-next-profit b,.staking-next-profit small{display:block}
+.staking-next-profit b{font-size:11px;color:#244b64}
+.staking-next-profit small{font-size:9px;color:#8296a5;margin-top:3px}
+.staking-next-profit strong{font-size:12px;color:#168fc5;white-space:nowrap}
+.staking-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 1px 10px}
+.staking-section-head>div{display:flex;align-items:center;gap:9px;min-width:0}
+.staking-section-head>div>span{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#e7f4fb;color:#168fc5;font-size:10px;font-weight:850}
+.staking-section-head b,.staking-section-head small{display:block}
+.staking-section-head b{font-size:13px;color:#1b405a}
+.staking-section-head small{font-size:9px;color:#8799a7;margin-top:3px}
+.staking-section-head em{font-style:normal;font-size:9px;color:#7892a7;white-space:nowrap}
+.staking-plan-list{display:grid;grid-template-columns:1fr;gap:11px}
+.staking-plan-card{border:1px solid #dceaf2!important;border-radius:17px!important;padding:14px!important;background:#fff!important;box-shadow:0 7px 22px rgba(30,91,126,.055)}
+.staking-plan-eyebrow{display:block;font-size:8px;letter-spacing:1px;color:#8ba0af;font-weight:800;margin-bottom:4px}
+.staking-plan-card .stake-plan-name{font-size:15px;color:#204b67}
+.staking-plan-highlight{display:flex;align-items:baseline;gap:8px;padding:11px 12px;margin:12px 0;border-radius:12px;background:#eff8fc}
+.staking-plan-highlight b{font-size:25px;color:#168fc5}
+.staking-plan-highlight span{font-size:10px;color:#71889a}
+.staking-plan-card .plan-metrics{gap:6px}
+.staking-plan-card .metric{padding:9px 7px;border:1px solid #eaf1f5;border-radius:10px;background:#fbfdfe}
+.staking-plan-card .metric b{font-size:10px;color:#244e68}
+.staking-plan-card .metric span{font-size:8px}
+.staking-plan-card .small-muted{margin-top:11px;line-height:1.55;font-size:9px}
+.staking-plan-action{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:13px;padding:12px;border:0;border-radius:12px;font-size:11px;font-weight:800}
+.staking-plan-action span{font-size:16px}
+.staking-positions-list,.staking-history-card{padding:12px;border:1px solid #e1edf4;border-radius:16px;background:#fff}
+.stake-position-card{width:100%;display:flex;align-items:center;gap:12px;padding:12px 2px;border:0;border-bottom:1px solid #edf2f5;background:transparent;text-align:left}
+.stake-position-card:last-child{border-bottom:0}
+.stake-position-card>span:first-child{flex:1;min-width:0}
+.stake-position-card b,.stake-position-card small{display:block}
+.stake-position-card b{font-size:11px;color:#244b64}
+.stake-position-card small{font-size:9px;color:#8296a5;margin-top:4px}
+.stake-position-card>span:last-child b{color:#168fc5;font-size:12px}
+.staking-history-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #edf2f5}
+.staking-history-row:last-child{border-bottom:0}
+.staking-history-row b,.staking-history-row small{display:block}
+.staking-history-row b{font-size:10px;color:#35556b}
+.staking-history-row small{font-size:9px;color:#8799a7;margin-top:3px}
+.staking-history-row strong{font-size:10px;color:#16845b;white-space:nowrap}
+.staking-empty-state{display:grid;gap:5px;justify-items:center;text-align:center;padding:22px 12px;color:#8498a7}
+.staking-empty-state b{font-size:11px;color:#47677c}
+.staking-empty-state span{font-size:9px;line-height:1.5}
+.profile-page{padding-bottom:24px}
+.profile-page-heading{margin-bottom:15px}
+.profile-identity-card,.profile-account-card,.profile-referral-card,.profile-services-card{border-radius:17px!important;border-color:#e1ebf1!important;box-shadow:0 6px 20px rgba(24,75,105,.045)}
+.profile-section-heading{display:flex;align-items:center;gap:10px;margin:20px 2px 9px;font-size:11px;font-weight:850;color:#31556d;letter-spacing:.1px}
+.profile-section-rule{height:1px;flex:1;background:#e6eef3}
+.profile-detail-row{min-height:48px}
+.profile-service-row{min-height:62px}
+.profile-faq{border:1px solid #e2ebf1!important;border-radius:13px!important;margin:7px 0!important;background:#fff!important}
+.profile-disclaimer{border-radius:13px!important;line-height:1.55}
+@media(min-width:520px){.staking-plan-list{grid-template-columns:repeat(2,minmax(0,1fr))}.staking-summary-card{padding:14px}.staking-summary-card b{font-size:17px}}
+
+
+    /* KAVAR Profile refinement: layout-only, preserving existing IDs and actions. */
+    #profile-view.profile-redesign{padding:12px 0 34px!important;color:#17334f}
+    #profile-view .profile-page-heading{padding:2px 3px 5px;margin-bottom:16px;gap:12px}
+    #profile-view .profile-page-heading .section-kicker{font-size:9px;letter-spacing:.16em;font-weight:900;color:#168dbb}
+    #profile-view .profile-page-heading .section-title{font-size:25px;line-height:1.15;font-weight:900;color:#123c66!important}
+    #profile-view .profile-page-heading p{font-size:11px;line-height:1.5;color:#72879a;margin-top:5px}
+    #profile-view .profile-heading-icon{width:46px;height:46px;flex:0 0 46px;border-radius:15px;background:#e8f4fb;color:#147eae;border:1px solid #d7eaf5}
+    #profile-view .profile-card{border-radius:19px;box-shadow:0 7px 24px rgba(22,66,102,.055);border-color:#e1ebf2}
+    #profile-view .profile-identity-card{padding:17px!important;background:linear-gradient(145deg,#fff 0%,#f0f7fc 100%)!important;border-color:#dceaf4!important}
+    #profile-view .profile-identity-inner{gap:14px;align-items:center}
+    #profile-view .profile-avatar-wrap{width:72px;height:72px;flex-basis:72px;padding:3px;border-radius:21px;background:linear-gradient(145deg,#168fbd,#7dc5dc,#e8c95d)}
+    #profile-view .profile-large-avatar{border-radius:18px}
+    #profile-view .profile-hero-name{font-size:17px;line-height:1.25;color:#123b61}
+    #profile-view .profile-hero-username{font-size:11px;line-height:1.4;color:#71869a;overflow-wrap:anywhere}
+    #profile-view .profile-connected{display:inline-flex;width:max-content;max-width:100%;align-items:center;gap:6px;font-size:9px;letter-spacing:.02em}
+    #profile-view .profile-id-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px;padding:11px 12px;border-radius:12px;background:#f5f9fc;border:1px solid #e5edf3}
+    #profile-view .profile-id-strip span{font-size:9px;letter-spacing:.08em;color:#71879b}
+    #profile-view .profile-id-strip b{font-size:11px;color:#244a6b;overflow-wrap:anywhere}
+    #profile-view .profile-section-heading{display:flex;align-items:center;gap:10px;margin:22px 3px 10px;font-size:12px;font-weight:900;letter-spacing:.01em;color:#173e62}
+    #profile-view .profile-section-rule{height:1px;flex:1;background:linear-gradient(90deg,#d9e7f0,transparent)}
+    #profile-view .profile-account-card{padding:3px 13px!important}
+    #profile-view .profile-detail-row{display:grid;grid-template-columns:35px minmax(72px,.75fr) minmax(0,1.25fr);align-items:center;gap:9px;padding:12px 0;border-bottom:1px solid #edf2f6}
+    #profile-view .profile-detail-row:last-child{border-bottom:0}
+    #profile-view .profile-detail-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#edf6fb;color:#1689b7}
+    #profile-view .profile-detail-label{font-size:10px;color:#788b9d;font-weight:700}
+    #profile-view .profile-detail-row b{font-size:11px;line-height:1.4;color:#234763;text-align:right;overflow-wrap:anywhere}
+    #profile-view .profile-referral-card{padding:15px!important;background:linear-gradient(145deg,#fff,#f5faff)!important}
+    #profile-view .profile-referral-card p{margin:0 0 12px;color:#71869a;font-size:11px;line-height:1.55}
+    #profile-view .profile-referral-card label{display:block;margin-bottom:7px;color:#668197;font-size:9px;font-weight:900;letter-spacing:.08em}
+    #profile-view .profile-copy-row{display:flex;gap:7px;align-items:center}
+    #profile-view .profile-copy-row input{min-width:0;flex:1;height:40px;border:1px solid #dce8f0;border-radius:11px;background:#f8fbfd;padding:0 10px;color:#31536e;font-size:10px}
+    #profile-view .profile-copy-row button{height:40px;flex:0 0 auto;border:0;border-radius:11px;padding:0 13px;background:#147eae;color:white;font-size:11px;font-weight:850}
+    #profile-view .profile-services-card{padding:3px 13px!important;overflow:hidden}
+    #profile-view .profile-service-row{display:flex;align-items:center;gap:11px;min-height:69px;padding:12px 0;border-bottom:1px solid #edf2f6;background:transparent;color:inherit;text-decoration:none}
+    #profile-view .profile-service-row:last-child{border-bottom:0}
+    #profile-view button.profile-service-row{width:100%;text-align:left;cursor:pointer}
+    #profile-view .profile-service-icon{width:39px;height:39px;flex:0 0 39px;border-radius:13px;display:grid;place-items:center}
+    #profile-view .profile-service-copy{display:grid;gap:4px;flex:1;min-width:0}
+    #profile-view .profile-service-copy b{font-size:11px;font-weight:850;color:#244762}
+    #profile-view .profile-service-copy small{font-size:9px;line-height:1.5;color:#7a8d9e}
+    #profile-view .profile-service-arrow{font-size:20px;color:#9aafbf;flex:0 0 auto}
+    #profile-view .profile-faq-list{display:grid;gap:8px}
+    #profile-view .profile-faq{border:1px solid #e2ebf2;border-radius:14px;background:#fff;padding:0 13px;box-shadow:0 4px 15px rgba(22,66,102,.035)}
+    #profile-view .profile-faq summary{padding:13px 0;color:#244762;font-size:11px;font-weight:850;cursor:pointer;list-style:none}
+    #profile-view .profile-faq summary::-webkit-details-marker{display:none}
+    #profile-view .profile-faq summary:after{content:'+';float:right;color:#1689b7;font-size:16px;line-height:12px}
+    #profile-view .profile-faq[open] summary:after{content:'−'}
+    #profile-view .profile-faq p{margin:0;padding:0 0 13px;color:#71869a;font-size:10px;line-height:1.65}
+    #profile-view .profile-disclaimer{display:grid;gap:5px;margin-top:16px;padding:13px 14px;border:1px solid #f0e5bd;border-radius:14px;background:#fffaf0;color:#78633a}
+    #profile-view .profile-disclaimer b{font-size:10px}
+    #profile-view .profile-disclaimer span{font-size:9px;line-height:1.6}
+    #profile-view .profile-footer-brand{margin-top:20px;text-align:center;color:#8ca0b1;font-size:9px;font-weight:900;letter-spacing:.13em}
+    /* Admin access is fail-closed: ordinary profiles never render an Admin entry. */
+    body:not(.admin-authorized) #profile-view #profile-open-admin{display:none!important;visibility:hidden!important;pointer-events:none!important}
+    body.admin-authorized #profile-view #profile-open-admin:not(.visible){display:none!important;visibility:hidden!important}
+    body.admin-authorized #profile-view #profile-open-admin.visible{display:flex!important;visibility:visible!important;pointer-events:auto!important}
+    @media(max-width:380px){
+      #profile-view .profile-detail-row{grid-template-columns:33px minmax(60px,.7fr) minmax(0,1.3fr);gap:7px}
+      #profile-view .profile-detail-row b{font-size:10px}
+      #profile-view .profile-copy-row button{padding:0 10px}
+    }
+</style>
 </head>
 <body>
   <section id="loading" class="gate-wrap">
@@ -645,13 +774,24 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
     </section>
     <div class="notice"><strong>Important Information</strong>Investment activity involves risk, including possible loss of principal. Plan details are informational until approved and enabled by the platform.</div>
 
-    <section id="plans-view" class="view">
-      <div class="section-head"><div><div class="section-kicker">Build your portfolio</div><div class="section-title">KVR Staking</div></div><span class="plan-tag">USDT</span></div>
-      <p class="small-muted">Stake any amount from 10,000 KVR upward. KVR is an internal Mini App accounting unit; USDT remains the deposit and withdrawal asset.</p>
-      <div id="staking-plans" class="plan-grid"></div>
-      <div class="section-head"><div class="section-title">My Stakes</div></div>
-      <div class="panel"><div class="empty-state" id="my-stakes-empty">Your KVR staking positions will appear here after loading your account.</div></div>
-      <div class="risk-note"><b>Risk disclosure:</b> Trading and investment outcomes can be positive or negative. Returns are not guaranteed; the value of your principal may decrease or be lost.</div>
+    <section id="plans-view" class="view staking-workspace">
+      <div class="staking-page-head">
+        <div><div class="section-kicker">KAVAR COIN · INVESTMENT CENTER</div><div class="section-title">KVR Staking</div><p>Choose a plan, review its terms and manage your active positions.</p></div>
+        <span class="staking-head-mark" aria-hidden="true">◈</span>
+      </div>
+      <div class="staking-summary-grid">
+        <article class="staking-summary-card"><span>Total Staked</span><b id="staking-total-staked">0 KVR</b><small>Active principal</small></article>
+        <article class="staking-summary-card"><span>Active Positions</span><b id="staking-active-count">0</b><small>Open staking records</small></article>
+        <article class="staking-summary-card"><span>Recorded Profit</span><b id="staking-total-profit">0 KVR</b><small>Calculated to date</small></article>
+      </div>
+      <div class="staking-next-profit"><span class="staking-next-icon">◷</span><div><b>Next daily calculation</b><small>Daily schedule · 4:00 PM Afghanistan time</small></div><strong id="staking-next-profit-time">--:--:--</strong></div>
+      <div class="staking-section-head"><div><span>01</span><div><b>Available staking plans</b><small>Each plan has its own duration, rate and minimum.</small></div></div><em id="staking-plan-count">0 plans</em></div>
+      <div id="staking-plans" class="plan-grid staking-plan-list"><div class="empty-state">Loading available plans…</div></div>
+      <div class="staking-section-head"><div><span>02</span><div><b>My staking positions</b><small>Open a position to see its full details.</small></div></div></div>
+      <div class="staking-positions-list"><div class="empty-state" id="my-stakes-empty">Your KVR staking positions will appear here after loading your account.</div></div>
+      <div class="staking-section-head"><div><span>03</span><div><b>Daily profit history</b><small>Recorded KVR profit accruals for your positions.</small></div></div></div>
+      <div class="staking-history-card" id="staking-profit-history"><div class="empty-state">Profit history will appear here after loading your account.</div></div>
+      <div class="risk-note"><b>Important risk information</b> Profit figures are calculated from each plan's saved terms and are not guaranteed payments. KVR is an internal accounting unit only; no external token transfer is made by staking.</div>
     </section>
 
     <section id="stake-detail-view" class="view">
@@ -731,6 +871,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       <div class="profile-section-heading">Account Services <span class="profile-section-rule"></span></div>
       <div class="profile-card profile-services-card">
         <button id="profile-open-support" class="profile-service-row" type="button"><span class="profile-service-icon service-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v11H4z"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></span><span class="profile-service-copy"><b>Customer Support</b><small>Contact our support team</small></span><span class="profile-service-arrow">›</span></button>
+        <div class="profile-service-row"><span class="profile-service-icon service-purple" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 4.5-2.8 7.7-7 10-4.2-2.3-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="profile-service-copy"><b>Account Security</b><small>Protect your Telegram account, enable two-step verification and review active sessions in Telegram settings.</small></span></div>
         <button id="profile-open-admin" class="profile-service-row admin-entry hidden" type="button" hidden aria-hidden="true"><span class="profile-service-icon service-purple" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 4.5-2.8 7.7-7 10-4.2-2.3-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="profile-service-copy"><b>Admin Control Panel</b><small>Authorized administrators only</small></span><span class="profile-service-arrow">›</span></button>
         <a class="profile-service-row" href="https://t.me/KavarCoinOfficial" target="_blank" rel="noopener"><span class="profile-service-icon service-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5"/><path d="m21 3-6.5 18-4-7.5L3 9.5z"/></svg></span><span class="profile-service-copy"><b>Official Telegram Channel</b><small>News and platform announcements</small></span><span class="profile-service-arrow">↗</span></a>
       </div>
@@ -739,7 +880,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       <div class="profile-card profile-services-card profile-info-services">
         <div class="profile-service-row"><span class="profile-service-icon service-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span><span class="profile-service-copy"><b>About KAVAR COIN</b><small>Your account identity is provided securely through Telegram Mini App authentication.</small></span></div>
         <div class="profile-service-row"><span class="profile-service-icon service-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="profile-service-copy"><b>Daily Profit Schedule</b><small>Daily staking profit calculation is scheduled for 4:00 PM Afghanistan time.</small></span></div>
-        <div class="profile-service-row"><span class="profile-service-icon service-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c.4-3.5 2.4-5.2 6-5.2s5.6 1.7 6 5.2M15 15c3.2-.7 5.4 1 6 4"/></svg></span><span class="profile-service-copy"><b>Referral Program</b><small>Level 1 — 8%, Level 2 — 2%, Level 3 — 1%. 100% of recorded referral earnings is freely available in your Main USDT Wallet.</small></span></div>
+        <div class="profile-service-row"><span class="profile-service-icon service-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c.4-3.5 2.4-5.2 6-5.2s5.6 1.7 6 5.2M15 15c3.2-.7 5.4 1 6 4"/></svg></span><span class="profile-service-copy"><b>Referral Program</b><small>Level 1 — 8%, Level 2 — 2%, Level 3 — 1%. 100% of recorded referral earnings is credited to your freely available Main KVR Wallet.</small></span></div>
       </div>
 
       <div class="profile-section-heading">Frequently Asked Questions <span class="profile-section-rule"></span></div>
@@ -967,7 +1108,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
 
   <nav id="bottom-nav" class="bottom hidden">
     <button class="nav-item active" data-tab="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-    <button class="nav-item" data-tab="Plans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17M8 15l4-4 3 2 5-7"/></svg>Plans</button>
+    <button class="nav-item" data-tab="Plans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17M8 15l4-4 3 2 5-7"/></svg>Staking</button>
     <button class="nav-item" data-tab="Referral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1m2-9a3 3 0 1 0 0-6"/></svg>Referral</button>
     <button class="nav-item" data-tab="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</button>
   </nav>
@@ -1090,7 +1231,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
             const notice = $("blocked-account-notice");
             if (notice) notice.textContent = data.blocked_message || "Your KAVAR COIN account has been blocked. Access to platform services is disabled. You may contact KAVAR COIN Support for assistance.";
             const adminEntry = $("profile-open-admin");
-            if (adminEntry) { adminEntry.hidden = true; adminEntry.classList.remove("visible"); adminEntry.setAttribute("aria-hidden","true"); }
+            if (adminEntry) { adminEntry.hidden = true; adminEntry.classList.remove("visible"); adminEntry.classList.add("hidden"); adminEntry.setAttribute("aria-hidden","true"); adminEntry.style.setProperty("display","none","important"); adminEntry.tabIndex=-1; }
             document.body.classList.add("blocked-user");
             show("dashboard");
             switchView("Support");
@@ -1135,7 +1276,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
               const notice = $("blocked-account-notice");
               if (notice) notice.textContent = data.blocked_message || "Your KAVAR COIN account has been blocked. Access to platform services is disabled. You may contact KAVAR COIN Support for assistance.";
               const adminEntry = $("profile-open-admin");
-              if (adminEntry) { adminEntry.hidden = true; adminEntry.classList.remove("visible"); adminEntry.setAttribute("aria-hidden","true"); }
+              if (adminEntry) { adminEntry.hidden = true; adminEntry.classList.remove("visible"); adminEntry.classList.add("hidden"); adminEntry.setAttribute("aria-hidden","true"); adminEntry.style.setProperty("display","none","important"); adminEntry.tabIndex=-1; }
               document.body.classList.add("blocked-user"); show("dashboard"); switchView("Support"); await loadSupport(); return;
             }
             document.body.classList.remove("blocked-user");
@@ -1287,27 +1428,28 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       let refSearchTimer=null;$("ref-search")?.addEventListener("input",()=>{refQuery=$("ref-search").value.trim();if(refSearchTimer)clearTimeout(refSearchTimer);refSearchTimer=setTimeout(()=>{refBusy=false;loadAdminReferrals();},220);});
 
       function renderPlans(){
-        const plan=currentPlans[0];
-        const min=Number(window.kavarStakingSettings?.minimum_stake??10000);
-        const rate=Number(window.kavarStakingSettings?.daily_profit_rate??0.01)*100;
-        const days=Number(window.kavarStakingSettings?.duration_days??360);
-        const rateText=Number(window.kavarStakingSettings?.usdt_per_kvr??0.000155).toFixed(6);
-        const card=`<article class="stake-plan"><div class="stake-plan-top"><div class="stake-plan-name">KAVAR COIN Staking</div><span class="plan-tag">${days} DAYS</span></div>
-          <div class="plan-metrics"><div class="metric"><b>${min.toLocaleString()} KVR</b><span>Minimum stake</span></div><div class="metric"><b>${rate.toFixed(2)}%</b><span>Calculated daily rate</span></div><div class="metric"><b>$${(min*Number(window.kavarStakingSettings?.usdt_per_kvr??0.000155)).toFixed(2)}</b><span>Reference value · USDT</span></div></div>
-          <div class="small-muted">Internal KVR accounting only. 1 KVR reference value: $${rateText} USDT. Returns are not guaranteed.</div>
-          <button class="outline-btn" style="width:100%;margin-top:12px" data-plan-index="0" ${plan?.id?'':'disabled'}>Review & stake</button></article>`;
-        $("staking-plans").innerHTML=card;
-        $("dashboard-plans").innerHTML=card;
-        document.querySelectorAll("[data-plan-index]").forEach(b=>b.addEventListener("click",()=>openStake(0)));
+        const rateValue=Number(window.kavarStakingSettings?.usdt_per_kvr??0.000155);
+        const plans=currentPlans||[];
+        const makeCard=(p,i)=>{const min=Number(p.minimum||p.principal||0),rate=Number(p.dailyRate||0)*100,days=Number(p.duration||0),daily=min*Number(p.dailyRate||0);
+          return `<article class="stake-plan staking-plan-card"><div class="stake-plan-top"><div><span class="staking-plan-eyebrow">KAVAR STAKING PLAN</span><div class="stake-plan-name">${escapeHtml(p.name||"KVR Staking")}</div></div><span class="plan-tag">${days} DAYS</span></div>
+            <div class="staking-plan-highlight"><b>${rate.toFixed(2)}%</b><span>Calculated daily rate</span></div>
+            <div class="plan-metrics"><div class="metric"><b>${min.toLocaleString()} KVR</b><span>Minimum stake</span></div><div class="metric"><b>${daily.toLocaleString(undefined,{maximumFractionDigits:4})} KVR</b><span>Daily profit at minimum</span></div><div class="metric"><b>${(daily*days).toLocaleString(undefined,{maximumFractionDigits:3})} KVR</b><span>Planned total at minimum</span></div></div>
+            <div class="small-muted">${escapeHtml(p.plan_code||"")} · 1 KVR reference value: $${rateValue.toFixed(6)} USDT. ${escapeHtml(p.terms_disclosure||"KVR internal accounting only.")}</div>
+            <button class="primary staking-plan-action" type="button" data-plan-index="${i}">Review plan &amp; stake <span>→</span></button></article>`;
+        };
+        $("staking-plans").innerHTML=plans.length?plans.map(makeCard).join(""):'<div class="staking-empty-state"><b>No active staking plans</b><span>New plans will appear here when the administrator enables them.</span></div>';
+        $("dashboard-plans").innerHTML=plans.slice(0,2).map(makeCard).join("")||'<div class="small-muted">No staking plans are currently available.</div>';
+        const count=$("staking-plan-count");if(count)count.textContent=plans.length+" active plan"+(plans.length===1?"":"s");
+        document.querySelectorAll("[data-plan-index]").forEach(b=>b.addEventListener("click",()=>openStake(Number(b.dataset.planIndex))));
       }
       function openStake(i){
         selectedPlan=currentPlans[i];
         if(!selectedPlan || !selectedPlan.id){tg.showAlert("KVR staking backend is not yet enabled. No USDT stake will be created.");return;}
-        const settings=window.kavarStakingSettings||{};
-        $("stake-modal-title").textContent="Stake KAVAR COIN";
-        $("stake-modal-copy").textContent=`Minimum: ${Number(settings.minimum_stake??10000).toLocaleString()} KVR · Daily calculation: ${(Number(settings.daily_profit_rate??0.01)*100).toFixed(2)}% · Duration: ${Number(settings.duration_days??360)} days. KVR is an internal accounting unit, not an external token transfer.`;
-        $("stake-amount").value=Number(settings.minimum_stake??10000);
-        $("stake-amount").min=Number(settings.minimum_stake??10000);
+        const minimum=Number(selectedPlan.minimum??selectedPlan.principal??0),rate=Number(selectedPlan.dailyRate??0),days=Number(selectedPlan.duration??0);
+        $("stake-modal-title").textContent=selectedPlan.name||"Stake KAVAR COIN";
+        $("stake-modal-copy").textContent=`Plan: ${selectedPlan.plan_code||selectedPlan.name} · Minimum: ${minimum.toLocaleString()} KVR · Daily calculation: ${(rate*100).toFixed(2)}% · Duration: ${days} days. KVR is an internal accounting unit, not an external token transfer.`;
+        $("stake-amount").value=minimum;
+        $("stake-amount").min=minimum;
         $("stake-amount").step="0.00000001";
         $("stake-amount").readOnly=false;
         $("stake-modal-backdrop").classList.add("open");
@@ -1552,7 +1694,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       async function refreshFinancialViews(){
         try{
           const result=await callApi("staking_dashboard");currentStakingData=result.data;
-          window.kavarStakingSettings=result.data.staking_settings||window.kavarStakingSettings||{project_name:"KAVAR COIN",staking_asset:"KVR",usdt_per_kvr:0.000155,minimum_stake:10000,duration_days:360,daily_profit_rate:0.01,profit_distribution_mode:"unset"};currentPlans=(result.data.plans||[]).filter(p=>String(p.asset||"").toUpperCase()==="KVR").map(p=>({id:p.id,plan_code:p.plan_code,name:p.name,principal:Number(p.min_amount),minimum:Number(p.min_amount),dailyRate:Number(p.daily_return_rate),daily:Number((Number(p.min_amount)*Number(p.daily_return_rate)).toFixed(8)),duration:Number(p.duration_days),asset:"KVR"}));
+          window.kavarStakingSettings=result.data.staking_settings||window.kavarStakingSettings||{project_name:"KAVAR COIN",staking_asset:"KVR",usdt_per_kvr:0.000155,minimum_stake:10000,duration_days:360,daily_profit_rate:0.01,profit_distribution_mode:"unset"};currentPlans=(result.data.plans||[]).filter(p=>String(p.asset||"").toUpperCase()==="KVR"&&p.enabled!==false).map(p=>({id:p.id,plan_code:p.plan_code,name:p.name,terms_disclosure:p.terms_disclosure,principal:Number(p.min_amount),minimum:Number(p.min_amount),max:Number(p.max_amount),dailyRate:Number(p.daily_return_rate),daily:Number((Number(p.min_amount)*Number(p.daily_return_rate)).toFixed(8)),duration:Number(p.duration_days),asset:"KVR"}));
           renderPlans();
           const active=(result.data.stakes||[]).filter(x=>x.status==="active").length;
           const profit=Number(result.data.calculated_profit_total_kvr??result.data.calculated_profit_total??0);setProfitTarget(result.data.next_profit_at);
@@ -1561,10 +1703,20 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
           document.querySelector(".stats .stat:last-child .stat-value").textContent=String(active);
           const stakeRows=result.data.stakes||[];
           const accrualRows=result.data.profit_accruals||[];
+          const summary=result.data.summary||{};
+          if($("staking-total-staked"))$("staking-total-staked").textContent=Number(summary.total_staked||0).toLocaleString(undefined,{maximumFractionDigits:4})+" KVR";
+          if($("staking-active-count"))$("staking-active-count").textContent=String(stakeRows.filter(x=>x.status==="active").length);
+          if($("staking-total-profit"))$("staking-total-profit").textContent=Number(profit).toLocaleString(undefined,{maximumFractionDigits:4})+" KVR";
+          if($("staking-next-profit-time"))$("staking-next-profit-time").textContent="16:00";
+
           const profitLedger=result.data.profit_ledger||[];
           window.investoraStakeRows=stakeRows;window.investoraStakeAccruals=accrualRows;window.investoraStakeProfitLedger=profitLedger;
           $("my-stakes-empty").innerHTML=stakeRows.length?stakeRows.map(s=>{const plan=currentPlans.find(p=>p.id===s.plan_id);return `<button type="button" class="stake-position-card" data-open-stake-position="${escapeHtml(s.id)}"><span><b>${escapeHtml(plan?.name||s.terms_snapshot?.plan_code||"Staking position")}</b><small>${escapeHtml(s.status)} · Started ${s.started_at?new Date(s.started_at).toLocaleDateString():"—"}</small><small>Position ID: ${escapeHtml(String(s.id).slice(0,8))}…</small></span><span style="text-align:right"><b>${Number(s.principal).toFixed(2)} ${escapeHtml(s.asset||"KVR")}</b><small>View position ›</small></span></button>`}).join(""):"No stakes recorded yet.";
           $("my-stakes-empty").querySelectorAll("[data-open-stake-position]").forEach(b=>b.addEventListener("click",()=>openStakePosition(b.dataset.openStakePosition)));
+          const historyBox=$("staking-profit-history");
+          if(historyBox){const recent=[...accrualRows].sort((a,b)=>String(b.accrual_date).localeCompare(String(a.accrual_date))).slice(0,20);
+            historyBox.innerHTML=recent.length?recent.map(x=>`<div class="staking-history-row"><span><b>${escapeHtml(x.accrual_date||"—")}</b><small>${escapeHtml(x.status||"recorded")}</small></span><strong>+${Number(x.amount||0).toLocaleString(undefined,{maximumFractionDigits:6})} KVR</strong></div>`).join(""):'<div class="staking-empty-state"><b>No profit records yet</b><span>Daily profit entries will be listed here when recorded.</span></div>';}
+
         }catch(e){console.warn("Staking dashboard:",e.message);}
         try{
           const result=await callApi("referral_dashboard");const d=result.data;
