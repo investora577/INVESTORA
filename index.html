@@ -674,6 +674,45 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
     #profile-view .profile-disclaimer b{font-size:10px}
     #profile-view .profile-disclaimer span{font-size:9px;line-height:1.6}
     #profile-view .profile-footer-brand{margin-top:20px;text-align:center;color:#8ca0b1;font-size:9px;font-weight:900;letter-spacing:.13em}
+
+    /* Home welcome reward card */
+    .free-bonus-wrap{margin:20px 0 18px}
+    .free-bonus-heading{display:flex;align-items:center;gap:10px;margin:0 2px 11px;color:var(--text,#173e62)}
+    .free-bonus-heading-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:#fff2d9;color:#d28a16;font-size:19px;box-shadow:0 4px 12px rgba(210,138,22,.10)}
+    .free-bonus-heading>div{display:grid;gap:2px;flex:1}.free-bonus-heading small{font-size:8px;letter-spacing:.12em;font-weight:900;color:#9a7a38}.free-bonus-heading b{font-size:15px;font-weight:900}.free-bonus-gift{font-size:25px}
+    .free-bonus-card{position:relative;overflow:hidden;padding:17px;border-radius:21px;border:1px solid #f0dfb5;background:linear-gradient(145deg,#fffdf7 0%,#fff7e6 58%,#fff 100%);box-shadow:0 10px 28px rgba(126,91,30,.08)}
+    .free-bonus-card:after{content:'✦';position:absolute;right:17px;top:44px;font-size:72px;line-height:1;color:rgba(224,177,78,.10);pointer-events:none}
+    .free-bonus-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px}.free-bonus-pill{padding:5px 9px;border-radius:20px;background:#e9f8ed;color:#25814a;font-size:9px;font-weight:950;letter-spacing:.06em}.free-bonus-once{font-size:9px;color:#8b7b5a;font-weight:750}
+    .free-bonus-amount{position:relative;z-index:1;display:flex;align-items:baseline;gap:9px;margin:13px 0 12px}.free-bonus-amount span{font-size:31px;line-height:1;font-weight:950;letter-spacing:-.04em;color:#b87912}.free-bonus-amount small{font-size:10px;color:#8d7a54;font-weight:750}
+    .free-bonus-metrics{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.free-bonus-metrics>div{padding:10px 8px;border:1px solid #f0e6ce;border-radius:13px;background:rgba(255,255,255,.78);display:grid;gap:4px}.free-bonus-metrics b{font-size:15px;color:#72501c}.free-bonus-metrics small{font-size:8px;line-height:1.35;color:#95866a}
+    .free-bonus-progress{position:relative;z-index:1;margin-top:14px}.free-bonus-progress-label{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;color:#81704e;font-size:9px;font-weight:800}.free-bonus-progress-label b{color:#8b5e16}.free-bonus-progress-track{height:7px;border-radius:20px;background:#f0e6d0;overflow:hidden}.free-bonus-progress-track i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#e8ad42,#c88a1e);transition:width .25s ease}
+    .free-bonus-status{position:relative;z-index:1;margin:11px 0 12px;color:#7c715c;font-size:10px;line-height:1.55}.free-bonus-claim{position:relative;z-index:1;width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:13px;background:linear-gradient(100deg,#d99a2d,#efbd5c);color:#3f2a09;font-size:12px;font-weight:900;box-shadow:0 6px 14px rgba(191,132,28,.18)}.free-bonus-claim:disabled{opacity:.55;box-shadow:none;cursor:not-allowed}.free-bonus-foot{position:relative;z-index:1;margin-top:10px;color:#9a8a6b;font-size:8px;line-height:1.5;text-align:center}
+    /* Refined standalone profile layout */
+    #profile-view{padding:18px 15px 28px!important}
+    #profile-view .profile-page-heading{margin:4px 2px 17px;align-items:center}
+    #profile-view .profile-identity-card{position:relative;overflow:hidden;padding:18px!important;border-radius:23px!important;background:linear-gradient(145deg,#fff 0%,#f3f9fd 100%)!important;box-shadow:0 10px 30px rgba(22,66,102,.08)!important}
+    #profile-view .profile-identity-card:after{content:'K';position:absolute;right:13px;bottom:-28px;font-size:112px;line-height:1;font-weight:950;color:rgba(20,126,174,.045);pointer-events:none}
+    #profile-view .profile-identity-inner,#profile-view .profile-id-strip{position:relative;z-index:1}
+    #profile-view .profile-avatar-wrap{width:78px;height:78px;flex-basis:78px;border-radius:23px;padding:3px;box-shadow:0 5px 15px rgba(20,126,174,.15)}
+    #profile-view .profile-large-avatar{border-radius:20px;object-fit:cover}
+    #profile-view .profile-hero-name{font-size:18px;letter-spacing:-.02em;overflow-wrap:anywhere}
+    #profile-view .profile-id-strip{margin-top:16px;background:#fff;border-color:#e3edf4}
+    #profile-view .profile-section-heading{margin-top:24px;font-size:13px}
+    #profile-view .profile-card{border-radius:18px!important}
+    #profile-view .profile-account-card{padding:4px 15px!important}
+    #profile-view .profile-detail-row{min-height:58px;padding:11px 0}
+    #profile-view .profile-detail-icon{width:36px;height:36px;border-radius:12px}
+    #profile-view .profile-detail-label{font-size:10px}
+    #profile-view .profile-detail-row b{font-size:11px;font-weight:850}
+    #profile-view .profile-referral-card{padding:16px!important;border:1px solid #dceaf4!important;background:linear-gradient(145deg,#fff,#f4faff)!important}
+    #profile-view .profile-services-card{padding:4px 15px!important}
+    #profile-view .profile-service-row{min-height:72px}
+    #profile-view .profile-service-icon{width:41px;height:41px;flex-basis:41px;border-radius:14px}
+    #profile-view .profile-service-copy b{font-size:12px}
+    #profile-view .profile-service-copy small{font-size:10px;line-height:1.55}
+    #profile-view .profile-faq{border-radius:15px}
+    @media(max-width:380px){.free-bonus-card{padding:14px}.free-bonus-metrics{gap:5px}.free-bonus-metrics>div{padding:9px 6px}#profile-view{padding-left:12px!important;padding-right:12px!important}}
+
     /* Admin access is fail-closed: ordinary profiles never render an Admin entry. */
     body:not(.admin-authorized) #profile-view #profile-open-admin{display:none!important;visibility:hidden!important;pointer-events:none!important}
     body.admin-authorized #profile-view #profile-open-admin:not(.visible){display:none!important;visibility:hidden!important}
@@ -744,12 +783,6 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       <div class="balance-card-foot"><span>Secure · Separate balances</span><span>✦ KAVAR COIN</span></div>
     </section>
 
-    <section class="stats">
-      <div class="stat"><div class="stat-label">Total Profit</div><div class="stat-value">$0.00</div><div class="stat-foot">KVR · Recorded profit</div></div>
-      <div class="stat"><div class="stat-label">Active Investments</div><div class="stat-value">0</div><div class="stat-foot">Current positions</div></div>
-    </section>
-    <section class="profit-timer" aria-live="polite"><div><div class="timer-label">Time left until profit distribution</div><div class="timer-value" id="profit-countdown">--:--:--</div></div><div class="timer-clock">◷</div></section>
-
     <div class="section-head"><div class="section-title">Quick Actions</div></div>
     <section class="actions">
       <button class="action" data-action="Deposit"><div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v12m-5-5 5 5 5-5"/><path d="M4 8V4h16v4"/></svg></div><span>Deposit</span></button>
@@ -759,20 +792,18 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       <button class="action" data-action="Convert"><div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h14l-3-3m5 13H6l3 3"/><path d="M18 7v4M6 17v-4"/></svg></div><span>Convert</span></button>
     </section>
 
-    <div class="section-head"><div><div class="section-kicker">Explore opportunities</div><div class="section-title">KVR Staking</div></div><button class="section-link" id="plans-info">All plans →</button></div>
-    <section id="dashboard-plans" class="dashboard-plans" aria-label="Available investment plan previews"></section>
-    <div class="small-muted" style="margin:10px 2px 0">KVR is an internal accounting unit only. Daily figures are calculations, not guaranteed payments or external token transfers.</div>
-
-    <div class="section-head"><div class="section-title">Account Profile</div></div>
-    <section class="profile-card">
-      <img id="profile-avatar" class="avatar" alt="Profile photo">
-      <div class="profile-details">
-        <div id="profile-name" class="profile-name">KAVAR COIN Member</div>
-        <div id="profile-username" class="profile-meta">@username</div>
-        <div id="profile-telegram-id" class="profile-meta">Telegram ID: —</div>
-      </div>
-    </section>
-    <div class="notice"><strong>Important Information</strong>Investment activity involves risk, including possible loss of principal. Plan details are informational until approved and enabled by the platform.</div>
+    <div class="free-bonus-wrap">
+      <div class="free-bonus-heading"><span class="free-bonus-heading-icon" aria-hidden="true">✦</span><div><small>WELCOME REWARD · NO INVESTMENT</small><b>Free Welcome Bonus</b></div><span class="free-bonus-gift" aria-hidden="true">🎁</span></div>
+      <article class="free-bonus-card">
+        <div class="free-bonus-top"><span class="free-bonus-pill">100% FREE</span><span class="free-bonus-once">One-time activation</span></div>
+        <div class="free-bonus-amount"><span>$0.10</span><small>worth of KVR every day</small></div>
+        <div class="free-bonus-metrics"><div><b>3</b><small>Referrals required</small></div><div><b>20</b><small>Reward days</small></div><div><b>$2.00</b><small>Total USD value</small></div></div>
+        <div class="free-bonus-progress"><div class="free-bonus-progress-label"><span id="free-plan-ref-count">0 of 3 referrals</span><b id="free-plan-progress-percent">0%</b></div><div class="free-bonus-progress-track"><i id="free-plan-progress-bar"></i></div></div>
+        <p class="free-bonus-status" id="free-plan-status">Invite 3 people with your referral link. They may be active or inactive. No deposit or investment is required.</p>
+        <button type="button" id="free-plan-claim" class="free-bonus-claim" disabled><span aria-hidden="true">🎁</span> <b>Claim Free Plan</b> <span aria-hidden="true">→</span></button>
+        <div class="free-bonus-foot">Rewards are credited in KVR to your internal KAVAR wallet. This is a one-time 20-day welcome program.</div>
+      </article>
+    </div>
 
     <section id="plans-view" class="view staking-workspace">
       <div class="staking-page-head">
@@ -1185,17 +1216,18 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
         return data;
       }
       function setImage(element, url, name) {
+        if(!element)return;
         if (url) { element.src = url; element.onerror = () => { element.removeAttribute("src"); element.classList.add("avatar-fallback"); element.alt = (name || "U").slice(0,1).toUpperCase(); }; }
         else { element.classList.add("avatar-fallback"); element.alt = (name || "U").slice(0,1).toUpperCase(); }
       }
       function renderProfile(profile) {
         currentProfile = profile;
         const name = profile.full_name || "KAVAR COIN Member";
-        $("user-name").textContent = name;
-        $("user-id").textContent = "Telegram ID: " + profile.telegram_id;
-        $("profile-name").textContent = name;
-        $("profile-username").textContent = profile.username ? "@" + profile.username : "Telegram user";
-        $("profile-telegram-id").textContent = "Telegram ID: " + profile.telegram_id;
+        if($("user-name"))$("user-name").textContent = name;
+        if($("user-id"))$("user-id").textContent = "Telegram ID: " + profile.telegram_id;
+        if($("profile-name"))$("profile-name").textContent = name;
+        if($("profile-username"))$("profile-username").textContent = profile.username ? "@" + profile.username : "Telegram user";
+        if($("profile-telegram-id"))$("profile-telegram-id").textContent = "Telegram ID: " + profile.telegram_id;
         setImage($("user-avatar"), profile.photo_url, name);
         setImage($("profile-avatar"), profile.photo_url, name);
       }
@@ -1427,6 +1459,34 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       $("ref-detail-back")?.addEventListener("click",()=>{$("ref-detail-view").hidden=true;$("ref-directory-view").hidden=false;});
       let refSearchTimer=null;$("ref-search")?.addEventListener("input",()=>{refQuery=$("ref-search").value.trim();if(refSearchTimer)clearTimeout(refSearchTimer);refSearchTimer=setTimeout(()=>{refBusy=false;loadAdminReferrals();},220);});
 
+      async function loadFreePlanStatus(){
+        const status=$("free-plan-status"),button=$("free-plan-claim"),countEl=$("free-plan-ref-count"),percentEl=$("free-plan-progress-percent"),bar=$("free-plan-progress-bar");
+        if(!status||!button)return;
+        try{
+          const response=await callApi("free_plan_status"),d=response.data||{},count=Number(d.referral_count||0),required=3,percent=Math.min(100,Math.round(count/required*100));
+          if(countEl)countEl.textContent=`${Math.min(count,required)} of 3 referrals`;
+          if(percentEl)percentEl.textContent=percent+"%";
+          if(bar)bar.style.width=percent+"%";
+          const c=d.claim;
+          if(c){
+            button.disabled=true;button.innerHTML='<span aria-hidden="true">✓</span> <b>Free Plan Activated</b>';
+            const days=Number(c.credited_days||0),total=Number(c.total_days||20),left=Math.max(0,total-days);
+            status.textContent=`Activated once on ${c.started_on}. ${days} of ${total} daily rewards credited; ${left} days remaining. Daily reward: ${Number(c.daily_kvr).toLocaleString(undefined,{maximumFractionDigits:8})} KVR (USD $0.10 equivalent at activation rate).`;
+          }else if(count>=required){
+            button.disabled=false;button.innerHTML='<span aria-hidden="true">🎁</span> <b>Claim Free Plan</b> <span aria-hidden="true">→</span>';
+            status.textContent="Congratulations! You have 3 referrals. Claim your one-time 20-day free reward. No deposit or investment is required.";
+          }else{
+            button.disabled=true;button.innerHTML='<span aria-hidden="true">🎁</span> <b>Invite 3 Referrals to Unlock</b>';
+            status.textContent=`You have ${count} of 3 direct referrals. ${3-count} more needed. Active and inactive referred accounts both count. No deposit or investment is required.`;
+          }
+        }catch(e){button.disabled=true;status.textContent="Free Welcome Bonus status is temporarily unavailable. Please refresh and try again.";console.warn("Free plan status",e.message);}
+      }
+      $("free-plan-claim")?.addEventListener("click",async()=>{
+        const button=$("free-plan-claim");if(button.disabled)return;
+        button.disabled=true;button.textContent="Activating free plan…";
+        try{const result=await callApi("free_plan_claim");if(result?.success===false)throw new Error(result.error||"FREE_PLAN_CLAIM_FAILED");await loadFreePlanStatus();tg?.showAlert("Your one-time 20-day Free Welcome Plan has been activated. Daily KVR rewards begin on the next scheduled distribution day.");}
+        catch(e){await loadFreePlanStatus();tg?.showAlert(e.message==="FREE_PLAN_NEEDS_THREE_REFERRALS"?"You need 3 direct referrals. Active and inactive accounts both count.":"Unable to activate the free plan: "+e.message);}
+      });
       function renderPlans(){
         const rateValue=Number(window.kavarStakingSettings?.usdt_per_kvr??0.000155);
         const plans=currentPlans||[];
@@ -1438,7 +1498,6 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
             <button class="primary staking-plan-action" type="button" data-plan-index="${i}">Review plan &amp; stake <span>→</span></button></article>`;
         };
         $("staking-plans").innerHTML=plans.length?plans.map(makeCard).join(""):'<div class="staking-empty-state"><b>No active staking plans</b><span>New plans will appear here when the administrator enables them.</span></div>';
-        $("dashboard-plans").innerHTML=plans.slice(0,2).map(makeCard).join("")||'<div class="small-muted">No staking plans are currently available.</div>';
         const count=$("staking-plan-count");if(count)count.textContent=plans.length+" active plan"+(plans.length===1?"":"s");
         document.querySelectorAll("[data-plan-index]").forEach(b=>b.addEventListener("click",()=>openStake(Number(b.dataset.planIndex))));
       }
@@ -1699,8 +1758,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
           const active=(result.data.stakes||[]).filter(x=>x.status==="active").length;
           const profit=Number(result.data.calculated_profit_total_kvr??result.data.calculated_profit_total??0);setProfitTarget(result.data.next_profit_at);
           const kvrBalance=Number(result.data.balances?.kvr_main||0),usdtBalance=Number(result.data.balances?.usdt_main||0);if($("kavar-wallet-balance"))$("kavar-wallet-balance").textContent=kvrBalance.toLocaleString(undefined,{maximumFractionDigits:8});if($("usdt-wallet-balance"))$("usdt-wallet-balance").textContent=usdtBalance.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:8});const watermark=$("balance-card-watermark"),brandLogo=document.querySelector(".brand-logo");if(watermark&&brandLogo)watermark.src=brandLogo.src;window.kavarWalletBalances={USDT:usdtBalance,KVR:kvrBalance};
-          document.querySelector(".stats .stat:first-child .stat-value").textContent=profit.toLocaleString(undefined,{maximumFractionDigits:8})+" KVR";
-          document.querySelector(".stats .stat:last-child .stat-value").textContent=String(active);
+          const homeProfit=document.querySelector(".stats .stat:first-child .stat-value"),homeActive=document.querySelector(".stats .stat:last-child .stat-value");if(homeProfit)homeProfit.textContent=profit.toLocaleString(undefined,{maximumFractionDigits:8})+" KVR";if(homeActive)homeActive.textContent=String(active);
           const stakeRows=result.data.stakes||[];
           const accrualRows=result.data.profit_accruals||[];
           const summary=result.data.summary||{};
@@ -1718,6 +1776,7 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
             historyBox.innerHTML=recent.length?recent.map(x=>`<div class="staking-history-row"><span><b>${escapeHtml(x.accrual_date||"—")}</b><small>${escapeHtml(x.status||"recorded")}</small></span><strong>+${Number(x.amount||0).toLocaleString(undefined,{maximumFractionDigits:6})} KVR</strong></div>`).join(""):'<div class="staking-empty-state"><b>No profit records yet</b><span>Daily profit entries will be listed here when recorded.</span></div>';}
 
         }catch(e){console.warn("Staking dashboard:",e.message);}
+        await loadFreePlanStatus();
         try{
           const result=await callApi("referral_dashboard");const d=result.data;
           $("referral-link").value=d.referral_link||"Referral link unavailable";
@@ -1802,9 +1861,9 @@ body.admin-mode #dashboard,body.admin-mode #bottom-nav,body.admin-mode #floating
       let supportSearchTimer=null;$("support-admin-search")?.addEventListener("input",()=>{clearTimeout(supportSearchTimer);supportSearchTimer=setTimeout(loadSupportAdmin,180);});
       $("support-admin-close").addEventListener("click",()=>setSupportStatus("support_admin_close"));
       $("support-admin-reopen").addEventListener("click",()=>setSupportStatus("support_admin_reopen"));
-      $("plans-info").addEventListener("click",()=>switchView("Plans"));
+      $("plans-info")?.addEventListener("click",()=>switchView("Plans"));
       function setReferralIdentity(profile){
-        const botName="InvestoraMiniApp_Bot";
+        const botName="KavarCoinbot";
         const link=profile && profile.telegram_id ? `https://t.me/${botName}?start=ref_${profile.telegram_id}` : "Referral link unavailable";
         $("referral-link").value=link;
       }
