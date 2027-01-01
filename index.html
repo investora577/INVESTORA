@@ -992,6 +992,68 @@ body[data-theme="dark"] #dashboard .kavar-preference-row small{color:#A7B4C5!imp
 body[data-theme="dark"] #dashboard .kavar-theme-choice{color:#A7B4C5!important}
 body[data-theme="dark"] #dashboard .kavar-theme-choice.active{color:#062B20!important}
 body[data-theme="dark"] #dashboard a{color:#38D99A}
+
+
+/* KAVAR PROFILE — clean horizontal information card, responsive on narrow phones. */
+#profile-view .profile-identity-card{
+  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  padding:16px!important;overflow:hidden!important;border-radius:20px!important;
+}
+#profile-view .profile-identity-inner{
+  display:grid!important;grid-template-columns:72px minmax(0,1fr)!important;
+  align-items:center!important;gap:14px!important;width:100%!important;min-width:0!important;
+}
+#profile-view .profile-identity-inner .profile-avatar-wrap{
+  display:block!important;width:72px!important;height:72px!important;min-width:72px!important;
+  max-width:72px!important;flex:none!important;padding:3px!important;border-radius:20px!important;
+}
+#profile-view .profile-identity-inner .profile-large-avatar{
+  display:block!important;width:100%!important;height:100%!important;max-width:100%!important;
+  object-fit:cover!important;border-radius:16px!important;
+}
+#profile-view .profile-identity-inner .profile-hero-details{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;gap:6px!important;width:100%!important;min-width:0!important;
+  max-width:100%!important;flex:none!important;overflow:hidden!important;
+}
+#profile-view .profile-hero-name{
+  display:block!important;width:100%!important;max-width:100%!important;font-size:clamp(16px,4.5vw,21px)!important;
+  line-height:1.3!important;white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere!important;
+}
+#profile-view .profile-hero-username{display:block!important;width:100%!important;max-width:100%!important;font-size:12px!important;line-height:1.4!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#profile-view .profile-connected{display:inline-flex!important;width:max-content!important;max-width:100%!important;white-space:nowrap!important}
+#profile-view .profile-account-inline{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin-top:15px!important;padding-top:12px!important}
+#profile-view .profile-account-inline .profile-section-heading{display:flex!important;width:100%!important;margin:0 0 5px!important;padding:0 0 8px!important;font-size:13px!important;line-height:1.4!important}
+#profile-view .profile-account-inline .profile-detail-row{
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;width:100%!important;min-width:0!important;min-height:48px!important;padding:10px 0!important;
+  border-bottom:1px solid var(--kavar-border,#e2eae6)!important;
+}
+#profile-view .profile-account-inline .profile-detail-row:last-child{border-bottom:0!important}
+#profile-view .profile-account-inline .profile-detail-label{
+  display:block!important;flex:0 0 36%!important;min-width:0!important;font-size:11px!important;line-height:1.4!important;
+  color:var(--kavar-muted,#667789)!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;
+}
+#profile-view .profile-account-inline .profile-detail-row b{
+  display:block!important;flex:1 1 64%!important;min-width:0!important;max-width:64%!important;
+  font-size:12px!important;font-weight:800!important;line-height:1.45!important;text-align:right!important;
+  color:var(--kavar-text,#173047)!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
+}
+#profile-view .profile-account-inline #profile-id-view{direction:ltr!important;unicode-bidi:plaintext!important}
+html[dir="rtl"] #profile-view .profile-account-inline .profile-detail-row{direction:rtl!important}
+html[dir="rtl"] #profile-view .profile-account-inline .profile-detail-row b{text-align:left!important}
+html[dir="rtl"] #profile-view .profile-account-inline #profile-id-view{direction:ltr!important;text-align:left!important}
+body[data-theme="dark"] #profile-view .profile-account-inline .profile-detail-row{border-color:#293B50!important}
+body[data-theme="dark"] #profile-view .profile-account-inline .profile-detail-label{color:#A7B4C5!important}
+body[data-theme="dark"] #profile-view .profile-account-inline .profile-detail-row b{color:#F3F6FA!important}
+@media(max-width:380px){
+  #profile-view .profile-identity-card{padding:13px!important}
+  #profile-view .profile-identity-inner{grid-template-columns:62px minmax(0,1fr)!important;gap:11px!important}
+  #profile-view .profile-identity-inner .profile-avatar-wrap{width:62px!important;height:62px!important;min-width:62px!important;max-width:62px!important}
+  #profile-view .profile-account-inline .profile-detail-row{min-height:45px!important;gap:8px!important;padding:9px 0!important}
+  #profile-view .profile-account-inline .profile-detail-label{flex-basis:35%!important;font-size:10px!important}
+  #profile-view .profile-account-inline .profile-detail-row b{max-width:65%!important;font-size:11px!important}
+}
 </style>
 
 </head>
@@ -1157,12 +1219,13 @@ body[data-theme="dark"] #dashboard a{color:#38D99A}
           <div class="profile-avatar-wrap"><img id="profile-avatar-view" class="profile-large-avatar" alt="Profile photo"></div>
           <div class="profile-hero-details"><div id="profile-name-view" class="profile-hero-name">KAVAR COIN Member</div><div id="profile-username-view" class="profile-hero-username">Telegram user</div><span class="profile-connected"><i></i> Telegram Connected</span></div>
         </div>
-        <div class="profile-id-strip"><span>TELEGRAM USER ID</span><b id="profile-id-view">—</b></div>
         <div class="profile-account-inline">
           <div class="profile-section-heading">Account Information <span class="profile-section-rule"></span></div>
-          <div class="profile-detail-row"><span class="profile-detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.7-3.4 3-5.1 7-5.1s6.3 1.7 7 5.1"/></svg></span><span class="profile-detail-label">Full Name</span><b id="profile-fullname-detail">Telegram Name</b></div>
-          <div class="profile-detail-row"><span class="profile-detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 15.5c-2.5 1.6-6.5.7-6.5-3.2 0-3.5 4.8-4.7 6.5-1.8v3.2c0 1.2.9 1.8 2 1.8"/><path d="M15.5 9.5v4.3"/></svg></span><span class="profile-detail-label">Username</span><b id="profile-username-detail">@username</b></div>
-          <div class="profile-detail-row"><span class="profile-detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="profile-detail-label">Platform</span><b>Telegram Mini App</b></div>
+          <div class="profile-detail-row"><span class="profile-detail-label">Full Name</span><b id="profile-fullname-detail">Telegram Name</b></div>
+          <div class="profile-detail-row"><span class="profile-detail-label">Username</span><b id="profile-username-detail">@username</b></div>
+          <div class="profile-detail-row"><span class="profile-detail-label" data-i18n="Telegram ID">Telegram ID</span><b id="profile-id-view">—</b></div>
+          <div class="profile-detail-row"><span class="profile-detail-label" data-i18n="KVR Balance">KVR Balance</span><b id="profile-kvr-balance">— KVR</b></div>
+          <div class="profile-detail-row"><span class="profile-detail-label">Platform</span><b>Telegram Mini App</b></div>
         </div>
       </div>
       <section class="kavar-preferences-card kavar-preferences-compact" aria-label="App preferences">
@@ -2055,7 +2118,7 @@ body[data-theme="dark"] #dashboard a{color:#38D99A}
           renderPlans();
           const active=(result.data.stakes||[]).filter(x=>x.status==="active").length;
           const profit=Number(result.data.calculated_profit_total_kvr??result.data.calculated_profit_total??0);setProfitTarget(result.data.next_profit_at);
-          const kvrBalance=Number(result.data.balances?.kvr_main||0),usdtBalance=Number(result.data.balances?.usdt_main||0);if($("kavar-wallet-balance"))$("kavar-wallet-balance").textContent=kvrBalance.toLocaleString(undefined,{maximumFractionDigits:8});if($("usdt-wallet-balance"))$("usdt-wallet-balance").textContent=usdtBalance.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:8});const watermark=$("balance-card-watermark"),brandLogo=document.querySelector(".brand-logo");if(watermark&&brandLogo)watermark.src=brandLogo.src;window.kavarWalletBalances={USDT:usdtBalance,KVR:kvrBalance};
+          const kvrBalance=Number(result.data.balances?.kvr_main||0),usdtBalance=Number(result.data.balances?.usdt_main||0);if($("kavar-wallet-balance"))$("kavar-wallet-balance").textContent=kvrBalance.toLocaleString(undefined,{maximumFractionDigits:8});if($("profile-kvr-balance"))$("profile-kvr-balance").textContent=kvrBalance.toLocaleString(undefined,{maximumFractionDigits:8})+" KVR";if($("usdt-wallet-balance"))$("usdt-wallet-balance").textContent=usdtBalance.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:8});const watermark=$("balance-card-watermark"),brandLogo=document.querySelector(".brand-logo");if(watermark&&brandLogo)watermark.src=brandLogo.src;window.kavarWalletBalances={USDT:usdtBalance,KVR:kvrBalance};
           const homeProfit=document.querySelector(".stats .stat:first-child .stat-value"),homeActive=document.querySelector(".stats .stat:last-child .stat-value");if(homeProfit)homeProfit.textContent=profit.toLocaleString(undefined,{maximumFractionDigits:8})+" KVR";if(homeActive)homeActive.textContent=String(active);
           const stakeRows=result.data.stakes||[];
           const accrualRows=result.data.profit_accruals||[];
@@ -2160,7 +2223,7 @@ body[data-theme="dark"] #dashboard a{color:#38D99A}
         $("referral-link").value=link;
       }
       const originalRenderProfile=renderProfile;
-      renderProfile=function(profile){originalRenderProfile(profile);$("profile-name-view").textContent=profile.full_name||"KAVAR COIN Member";$("profile-username-view").textContent=profile.username?"@"+profile.username:"Telegram user";$("profile-id-view").textContent=String(profile.telegram_id||"—");setImage($("profile-avatar-view"),profile.photo_url,profile.full_name);if($("profile-fullname-detail"))$("profile-fullname-detail").textContent=profile.full_name||"Telegram Name";if($("profile-username-detail"))$("profile-username-detail").textContent=profile.username?"@"+profile.username:"Not set";setReferralIdentity(profile);if($("profile-referral-link"))$("profile-referral-link").value=$("referral-link").value;};
+      renderProfile=function(profile){originalRenderProfile(profile);$("profile-name-view").textContent=profile.full_name||"KAVAR COIN Member";$("profile-username-view").textContent=profile.username?"@"+profile.username:"Telegram user";$("profile-id-view").textContent=String(profile.telegram_id||"—");setImage($("profile-avatar-view"),profile.photo_url,profile.full_name);if($("profile-fullname-detail"))$("profile-fullname-detail").textContent=profile.full_name||"Telegram Name";if($("profile-username-detail"))$("profile-username-detail").textContent=profile.username?"@"+profile.username:"Not set";setReferralIdentity(profile);const profileKvrBalance=$("profile-kvr-balance");if(profileKvrBalance&&window.kavarWalletBalances)profileKvrBalance.textContent=Number(window.kavarWalletBalances.KVR||0).toLocaleString(undefined,{maximumFractionDigits:8})+" KVR";if($("profile-referral-link"))$("profile-referral-link").value=$("referral-link").value;};
       async function loadAdminOverview(){try{const r=await callApi("support_admin_overview"),d=r.data||{};$("admin-total-users").textContent=Number(d.total_users||0).toLocaleString();$("admin-active-stakes").textContent=Number(d.active_stakes||0).toLocaleString();$("admin-total-staked").textContent=Number(d.total_staked||0).toFixed(2);$("admin-open-support").textContent=Number(d.open_support||0).toLocaleString();$("admin-referral-total").textContent=Number(d.total_referral_commissions||0).toFixed(2);$("admin-profit-total").textContent=Number(d.calculated_profit||0).toFixed(2);const badge=$("support-admin-unread-badge"),unread=Number(d.unread_support||0);if(badge){badge.textContent=unread>99?"99+":String(unread);badge.hidden=unread<=0;}}catch(e){console.warn("Admin overview",e.message);tg.showAlert("Unable to load admin dashboard: "+e.message);}}
       async function loadAdminMembers(){try{const r=await callApi("support_admin_members"),rows=r.data||[];$("admin-members-list").innerHTML=rows.length?rows.map(m=>`<div class="admin-member-row"><div><b>${escapeSupportText(m.role.toUpperCase())}</b><small>Telegram ID: ${m.telegram_id} · ${supportTime(m.added_at)}</small></div>${currentAdminRole==="owner"&&Number(m.telegram_id)!==8062657182?`<button class="admin-remove-btn" data-remove-admin="${m.telegram_id}" type="button">Remove</button>`:""}</div>`).join(""):'<div class="support-empty">No administrator records.</div>';$("owner-admin-controls").classList.toggle("hidden",currentAdminRole!=="owner");$("admin-members-list").querySelectorAll("[data-remove-admin]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("Remove this administrator?"))return;try{await callApi("support_admin_remove",{targetTelegramId:b.dataset.removeAdmin});await loadAdminMembers();}catch(e){tg.showAlert("Unable to remove administrator: "+e.message);}}));}catch(e){$("admin-members-list").innerHTML='<div class="support-empty">Administrator list unavailable.</div>';console.warn("Admin members",e.message);}}
       let withdrawalSettings={withdrawals_enabled:true,minimum_amount:2.2,fee_percent:10,disabled_message:"Withdrawals are temporarily unavailable. Please try again later."};
@@ -2326,6 +2389,10 @@ body[data-theme="dark"] #dashboard a{color:#38D99A}
       Object.assign(KAVAR_TRANSLATIONS.ps,{"Enter a valid conversion amount.":"د تبادلې سمه اندازه ولیکئ.","Insufficient KVR balance in your internal KAVAR wallet.":"ستاسو په داخلي KAVAR والټ کې کافي KVR نشته.","Enter a valid USDT amount.":"د USDT سمه اندازه ولیکئ.","Enter a valid BSC wallet address.":"د BSC والټ سمه پته ولیکئ.","USDT deposit address copied.":"د USDT ډیپازېټ پته کاپي شوه.","Referral link copied.":"د ریفرل لینک کاپي شو.","Select and copy your referral link.":"خپل د ریفرل لینک وټاکئ او کاپي یې کړئ.","Withdrawals are temporarily unavailable.":"د ویستلو خدمت لنډمهاله بند دی.","Your KAVAR COIN account has been blocked. Access to platform services is disabled. You may contact @KavarCoinSupport on Telegram.":"ستاسو د KAVAR COIN حساب بند شوی دی. د پلېټفارم خدمتونو ته لاسرسی بند دی. د مرستې لپاره په ټیلیګرام کې له @KavarCoinSupport سره اړیکه ونیسئ."});
       Object.assign(KAVAR_TRANSLATIONS.fa,{"Enter a valid conversion amount.":"مقدار معتبر برای تبدیل را وارد کنید.","Insufficient KVR balance in your internal KAVAR wallet.":"موجودی KVR در کیف پول داخلی KAVAR شما کافی نیست.","Enter a valid USDT amount.":"مقدار معتبر USDT را وارد کنید.","Enter a valid BSC wallet address.":"آدرس معتبر کیف پول BSC را وارد کنید.","USDT deposit address copied.":"آدرس واریز USDT کپی شد.","Referral link copied.":"لینک دعوت کپی شد.","Select and copy your referral link.":"لینک دعوت خود را انتخاب و کپی کنید.","Withdrawals are temporarily unavailable.":"برداشت‌ها موقتاً در دسترس نیستند.","Your KAVAR COIN account has been blocked. Access to platform services is disabled. You may contact @KavarCoinSupport on Telegram.":"حساب KAVAR COIN شما مسدود شده است. دسترسی به خدمات پلتفرم غیرفعال است. برای پشتیبانی در تلگرام با @KavarCoinSupport تماس بگیرید."});
       Object.assign(KAVAR_TRANSLATIONS.ur,{"Enter a valid conversion amount.":"تبدیلی کے لیے درست رقم درج کریں۔","Insufficient KVR balance in your internal KAVAR wallet.":"آپ کے اندرونی KAVAR والٹ میں KVR بیلنس ناکافی ہے۔","Enter a valid USDT amount.":"درست USDT رقم درج کریں۔","Enter a valid BSC wallet address.":"درست BSC والٹ ایڈریس درج کریں۔","USDT deposit address copied.":"USDT ڈپازٹ ایڈریس کاپی ہو گیا۔","Referral link copied.":"ریفرل لنک کاپی ہو گیا۔","Select and copy your referral link.":"اپنا ریفرل لنک منتخب کرکے کاپی کریں۔","Withdrawals are temporarily unavailable.":"رقم نکلوانے کی سہولت عارضی طور پر دستیاب نہیں۔","Your KAVAR COIN account has been blocked. Access to platform services is disabled. You may contact @KavarCoinSupport on Telegram.":"آپ کا KAVAR COIN اکاؤنٹ بلاک ہے۔ پلیٹ فارم کی سہولیات تک رسائی بند ہے۔ مدد کے لیے ٹیلیگرام پر @KavarCoinSupport سے رابطہ کریں۔"});
+
+      Object.assign(KAVAR_TRANSLATIONS.ps,{"Telegram ID":"د ټیلیګرام پېژندشمېره","KVR Balance":"د KVR بیلانس"});
+      Object.assign(KAVAR_TRANSLATIONS.fa,{"Telegram ID":"شناسه تلگرام","KVR Balance":"موجودی KVR"});
+      Object.assign(KAVAR_TRANSLATIONS.ur,{"Telegram ID":"ٹیلیگرام آئی ڈی","KVR Balance":"KVR بیلنس"});
 
       Object.assign(KAVAR_TRANSLATIONS.ps,{
         "Staking profit is calculated from the selected plan's fixed rate and duration, and is paid from the KAVAR platform budget according to the plan terms. KVR is the internal accounting unit; USDT is used for deposits and withdrawals.":"د سټېکینګ ګټه د ټاکل شوي پلان د ثابتې سلنې او مودې له مخې محاسبه کېږي او د پلان د شرایطو مطابق د KAVAR د پلېټفارم له بودیجې ورکول کېږي. KVR داخلي حسابي واحد دی؛ USDT د پیسو د جمع کولو او ایستلو لپاره کارېږي.",
