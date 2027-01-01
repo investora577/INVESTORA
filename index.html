@@ -2169,7 +2169,7 @@ body[data-theme="dark"] #profile-view .profile-account-inline .profile-detail-ro
         else if(target){window.scrollTo({top:0,behavior:"auto"});if(tab==="Withdraw")loadWithdrawalStatus();}
       }
       document.addEventListener("click",function(e){const sub=e.target.closest("[data-admin-subpage]");if(sub){showAdminPage(sub.getAttribute("data-admin-subpage"));return;}const btn=e.target.closest("[data-admin-module]");if(!btn)return;const key=btn.getAttribute("data-admin-module");showAdminPage(key);});
-      async function callApi(action, extra={}){const response=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({action,initData,referralStartParam:new URLSearchParams(window.location.search).get("startapp")||"",...extra})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"REQUEST_FAILED");return data;}
+      async function callApi(action, extra={}){const response=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({action,initData,referralStartParam:new URLSearchParams(window.location.search).get("startapp")||"",...extra})});const data=await response.json().catch(()=>({}));if(!response.ok){const reason=[data.error,data.detail].filter(Boolean).join(": ");throw new Error(reason||"REQUEST_FAILED");}return data;}
       let umQuery="",umTotal=0,umSelected=null;
       const umEscape=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
       async function loadUserManagement(){
@@ -2685,15 +2685,25 @@ body[data-theme="dark"] #profile-view .profile-account-inline .profile-detail-ro
         kavarSavePrefs();
       }
       function kavarSetTheme(mode){kavarPrefs.theme=mode;kavarApplyTheme(mode);kavarSavePrefs()}
-      // Delegate in capture phase so language controls continue working when page sections are re-rendered.
+      // Bind both controls directly and through delegation for Telegram WebView compatibility.
+      function kavarBindLanguageControls(){
+        [$("kavar-language-top"),$("kavar-language-profile")].forEach(el=>{
+          if(!el||el.dataset.kavarLanguageBound==="1")return;
+          el.dataset.kavarLanguageBound="1";
+          const apply=()=>{const next=String(el.value||"en");kavarSetLanguage(next);};
+          el.addEventListener("change",apply,{passive:true});
+          el.addEventListener("input",apply,{passive:true});
+        });
+      }
       document.addEventListener("change",e=>{
         const target=e.target;
         if(target&& (target.id==="kavar-language-top"||target.id==="kavar-language-profile"))kavarSetLanguage(target.value);
       },true);
+      kavarBindLanguageControls();
       document.querySelectorAll("[data-theme-choice]").forEach(b=>b.addEventListener("click",()=>kavarSetTheme(b.dataset.themeChoice)));
       $("kavar-theme-top")?.addEventListener("click",()=>kavarSetTheme((document.body.dataset.theme||"light")==="dark"?"light":"dark"));
       if(window.matchMedia){const mq=window.matchMedia("(prefers-color-scheme: dark)");mq.addEventListener?.("change",()=>{if((kavarPrefs.theme||"system")==="system")kavarApplyTheme("system")})}
-      kavarApplyTheme(kavarPrefs.theme||"system");kavarApplyLanguage(kavarPrefs.language||"en");
+      kavarApplyTheme(kavarPrefs.theme||"system");kavarApplyLanguage(kavarPrefs.language||"en");kavarBindLanguageControls();
     })();
 
 </script>
