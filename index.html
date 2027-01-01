@@ -2613,8 +2613,10 @@ body[data-theme="dark"] #profile-view .profile-account-inline .profile-detail-ro
         "Preferences":"ترجیحات","Customize your app experience":"ایپ کی شکل اور زبان تبدیل کریں","Appearance":"ظاہری شکل","Choose light or dark theme":"لائٹ یا ڈارک تھیم منتخب کریں","Light":"لائٹ","Dark":"ڈارک","System":"ڈیوائس کے مطابق","Language":"زبان","Select your preferred language":"اپنی پسند کی زبان منتخب کریں"
       });
 
-      function kavarLoadPrefs(){try{return JSON.parse(localStorage.getItem(KAVAR_PREF_KEY)||"{}")}catch(_){return {}}}
+      function kavarLoadPrefs(){try{const saved=JSON.parse(localStorage.getItem(KAVAR_PREF_KEY)||"{}");return saved&&typeof saved==="object"?saved:{}}catch(_){return {}}}
       let kavarPrefs=kavarLoadPrefs();
+      // New installations always start in English; a language explicitly selected later is preserved.
+      if(!["en","ps","fa","ur"].includes(kavarPrefs.language))kavarPrefs.language="en";
       function kavarSavePrefs(){try{localStorage.setItem(KAVAR_PREF_KEY,JSON.stringify(kavarPrefs))}catch(_){}}
       function kavarApplyTheme(mode){
         const resolved=mode==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):mode;
@@ -2675,10 +2677,19 @@ body[data-theme="dark"] #profile-view .profile-account-inline .profile-detail-ro
       let kavarTranslationObserver=null;
       if(typeof MutationObserver!=="undefined"){kavarTranslationObserver=new MutationObserver(records=>{if(!kavarPrefs.language||kavarPrefs.language==="en")return;let hasCustomerChanges=false;for(const rec of records){for(const node of rec.addedNodes||[]){if(node.nodeType===1){if(node.closest?.("#admin-view")||node.id==="admin-view")continue;hasCustomerChanges=true;break;}if(node.nodeType===3){if(node.parentElement?.closest("#admin-view"))continue;hasCustomerChanges=true;break;}}if(hasCustomerChanges)break;}if(hasCustomerChanges)kavarApplyLanguage(kavarPrefs.language);});kavarTranslationObserver.observe(document.body,{childList:true,subtree:true});}
       if(tg&&typeof tg.showAlert==="function"&&!tg.__kavarI18nWrapped){try{const originalTelegramAlert=tg.showAlert.bind(tg);tg.showAlert=(message,callback)=>{const lang=kavarPrefs.language||"en",translated=KAVAR_TRANSLATIONS[lang]?.[String(message)]||message;return originalTelegramAlert(translated,callback)};tg.__kavarI18nWrapped=true;}catch(_){}}
-      function kavarSetLanguage(lang){kavarApplyLanguage(lang)}
+      function kavarSetLanguage(lang){
+        if(!["en","ps","fa","ur"].includes(lang))lang="en";
+        kavarPrefs.language=lang;
+        kavarApplyLanguage(lang);
+        [$("kavar-language-top"),$("kavar-language-profile")].forEach(el=>{if(el)el.value=lang});
+        kavarSavePrefs();
+      }
       function kavarSetTheme(mode){kavarPrefs.theme=mode;kavarApplyTheme(mode);kavarSavePrefs()}
-      $("kavar-language-top")?.addEventListener("change",e=>kavarSetLanguage(e.target.value));
-      $("kavar-language-profile")?.addEventListener("change",e=>kavarSetLanguage(e.target.value));
+      // Delegate in capture phase so language controls continue working when page sections are re-rendered.
+      document.addEventListener("change",e=>{
+        const target=e.target;
+        if(target&& (target.id==="kavar-language-top"||target.id==="kavar-language-profile"))kavarSetLanguage(target.value);
+      },true);
       document.querySelectorAll("[data-theme-choice]").forEach(b=>b.addEventListener("click",()=>kavarSetTheme(b.dataset.themeChoice)));
       $("kavar-theme-top")?.addEventListener("click",()=>kavarSetTheme((document.body.dataset.theme||"light")==="dark"?"light":"dark"));
       if(window.matchMedia){const mq=window.matchMedia("(prefers-color-scheme: dark)");mq.addEventListener?.("change",()=>{if((kavarPrefs.theme||"system")==="system")kavarApplyTheme("system")})}
